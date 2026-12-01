@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carnet">
 <meta name="theme-color" content="#EEF3F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#060807" media="(prefers-color-scheme: dark)">
@@ -11,6 +11,7 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>@media (display-mode: standalone){body::before{background:linear-gradient(180deg,rgba(6,70,36,.32),rgba(6,70,36,.08)),color-mix(in srgb,var(--bg) 40%,transparent)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}</style>
 <title>Carnet Charles</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Carnet d'entraînement, records et objectifs : méthode Delavier adaptée à la morphologie de Charles.">
@@ -884,6 +885,12 @@ html[data-vt="back"]::view-transition-new(main) { animation-name: vt-in-back; }
   .reveal-wait { opacity: 1; transform: none; }
   ::view-transition-old(main), ::view-transition-new(main) { animation: none; }
 }
+/* Rappel de pesée : en jaune */
+.card.weigh-card { background: color-mix(in srgb, var(--c-yellow) 30%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c-yellow) 55%, transparent); }
+.card.weigh-card .eyebrow { color: #7A5A00; }
+.card.weigh-card p { color: #4A3A08; }
+.card.weigh-card .btn.weigh-btn { background: var(--c-yellow) !important; color: #2E2200 !important; border-color: transparent !important; box-shadow: 0 6px 16px color-mix(in srgb, var(--c-yellow) 45%, transparent); }
+@media (prefers-color-scheme: dark) { .card.weigh-card .eyebrow { color: var(--c-yellow); } .card.weigh-card p { color: inherit; } }
 </style>
 </head><body>
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -2355,8 +2362,8 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     const lastW = body.length ? body[body.length - 1].date : null;
     const gap = lastW ? daysBetween(lastW, t) : null;
     const weighDue = lastW !== t && wk.length < 2 && ([1, 4].includes(dowOf(t)) || gap == null || gap >= 4);
-    const weigh = weighDue ? `<section class="card stack-sm"><div class="row between"><div><div class="eyebrow">Pesée du matin</div><b>${wk.length}/2 cette semaine</b></div><button class="btn sm primary" data-act="bodySheet">${ic('plus')} Me peser</button></div>
-      <p class="small muted" style="margin:0">À jeun, au réveil, avant de manger. ${lastW ? `Dernière pesée : ${esc(fmtDate(lastW, { day: 'numeric', month: 'long' }))}.` : 'Aucune pesée pour l\'instant.'} Sans 2 pesées par semaine, l'appli ne peut pas ajuster tes calories pour l'objectif 74 kg sec.</p></section>` : '';
+    const weigh = weighDue ? `<section class="card stack-sm weigh-card"><div class="row between"><div><div class="eyebrow">Pesée du matin</div><b>${wk.length}/2 cette semaine</b></div><button class="btn sm weigh-btn" data-act="bodySheet">${ic('plus')} Me peser</button></div>
+      <p class="small" style="margin:0">À jeun, au réveil, avant de manger. ${lastW ? `Dernière pesée : ${esc(fmtDate(lastW, { day: 'numeric', month: 'long' }))}.` : 'Aucune pesée pour l\'instant.'} Sans 2 pesées par semaine, l'appli ne peut pas ajuster tes calories pour l'objectif 74 kg sec.</p></section>` : '';
     return `${pageHead('Aujourd\'hui', esc(cap(fmtDate(t))))}
       ${hero}
       ${weigh}
