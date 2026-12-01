@@ -1087,7 +1087,7 @@ const KB = [
 <li><b>Dimanche · Repos.</b></li>
 </ul>
 <p><b>Récupération :</b> aucun muscle n'est travaillé en direct deux jours de suite. Biceps lundi et vendredi, triceps le jeudi, pecs lundi et jeudi, jambes le mercredi, et jamais le dos le lendemain des jambes. L'onglet Progrès › Équilibre le vérifie à chaque modification de ta semaine.</p>
-<p><b>Progression :</b> double progression. Reste sur la même charge tant que toutes les séries n'atteignent pas le haut de la fourchette ; ensuite l'app propose +2,5 kg (haut du corps) ou +5 kg (squat, soulevé de terre, presse, hip thrust). <b>Repos :</b> 3 min sur les gros mouvements, 45 s à 1 min 30 sur l'isolation ; le chrono se règle tout seul.</p>
+<p><b>Progression :</b> double progression accélérée. Dès que toutes tes séries sauf une atteignent le haut de la fourchette, tu montes. Si tu la dépasses de 2 reps ou plus, l'appli calcule un saut plus grand sur ta meilleure série (+10 % maximum). Sinon l'app propose +2,5 kg (haut du corps) ou +5 kg (squat, soulevé de terre, presse, hip thrust). <b>Repos :</b> 3 min sur les gros mouvements, 45 s à 1 min 30 sur l'isolation ; le chrono se règle tout seul.</p>
 <p><b>Déroulé de chaque séance :</b> les mouvements lourds et polyarticulaires d'abord, quand tu es frais : c'est sur les exercices faits en premier que la force progresse le plus, alors que la prise de muscle dépend peu de l'ordre. L'isolation vient ensuite, et les exercices au même poste se suivent : moins de déplacements, et tu gardes ta place quand la salle est pleine. <b>Pas de superset</b> pour l'instant : il faudrait occuper deux machines à la fois. Si un jour la salle est calme, tu peux en activer un dans Modifier › exercice : deux muscles opposés enchaînés série par série, 30 s pour changer de poste, puis un repos calculé pour que chaque muscle garde au moins son repos habituel.</p>
 <p><b>Alternance TNT, automatique :</b> la 7e semaine de chaque cycle, l'app divise tes séries par deux en gardant les charges, pour laisser tendons et système nerveux récupérer. Au début du cycle suivant, elle te propose de changer de variante sur un exercice par séance (jamais tes mouvements de référence). Réglable dans Menu › Réglages.</p>`,
     src: 'Construit à partir de la Méthode Delavier 2 (programme avancé 5 jours, rattrapage des pectoraux, alternance TNT, récupération) et de ton agenda',
@@ -1924,12 +1924,62 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     if (ex.type !== 'wr') return null;
     const top = repsMax(ex.reps); if (!top || top >= 50) return null;
     const last = lastEntryFor(ex.id); if (!last) return null;
-    const done = last.entry.sets.filter((s) => s.done);
-    if (done.length < (ex.sets || 1)) return null;
-    const parts = done.flatMap(partsOf);
-    if (!parts.every((x) => (x.r || 0) >= top)) return null;
-    const w = Math.max(...parts.map((x) => x.w || 0));
-    return w ? w + incOf(ex) : null;
+    const pn = progNext(last.entry, ex);
+    return pn && (pn.kind === 'up' || pn.kind === 'jump') ? pn.w : null;
+  }
+  /* Progression v13 (décembre 2026), pour tous les exercices :
+     - on monte dès que toutes les séries sauf une atteignent le haut de la fourchette (toutes s'il y en a moins de 3) ;
+     - si la moitié des séries dépasse le haut de 2 reps ou plus, le saut est calculé sur la meilleure série
+       (1RM estimé, formule d'Epley) pour retomber au bas de la fourchette + 1, plafonné à +10 % de la charge ;
+     - les reps en réserve (RIR) ne bloquent plus la hausse ;
+     - exercices au poids du corps (dips) : le poids de corps compte dans le calcul, la cible reste le lest. */
+  const isBodyweight = (ex, e) => (ex && ex.equip === 'pdc') || /poids du corps/i.test((ex && ex.name) || (e && e.name) || '');
+  function progNext(e, ex) {
+    const ps = e.sets.flatMap(setDoneParts).filter((x) => (num(x.r) || 0) > 0); if (!ps.length) return null;
+    const reps = ps.map((x) => num(x.r) || 0); const minR = Math.min(...reps);
+    if (e.type !== 'wr') return { r: Math.max(...reps) + 1, kind: 'reps' };
+    const rmin = repsMin(e.treps); const rmax = repsMax(e.treps); const ranged = !!(rmax && rmax < 50);
+    const w = Math.max(...ps.map((x) => num(x.w) || 0));
+    const bw = isBodyweight(ex, e) ? (latestWeight() || S.core.profile.weightKg || 0) : 0;
+    if (!(w > 0 || bw)) return null;
+    const short = ranged ? reps.filter((r) => r < rmax).length : reps.length;
+    const top = ranged && (short === 0 || (reps.length >= 3 && short <= 1));
+    const over = ranged && reps.filter((r) => r >= rmax + 2).length >= Math.ceil(reps.length / 2);
+    let nw = w; let nr = rmin || minR; let kind = 'stay';
+    if (top) {
+      nw = w + incOf(ex); kind = 'up'; nr = rmin || rmax;
+      if (over) {
+        const tr = rmin && rmin + 1 <= rmax ? rmin + 1 : (rmin || rmax);
+        const best = Math.max(...ps.map((x) => e1rm((num(x.w) || 0) + bw, num(x.r) || 0)));
+        const st = loadStep(ex);
+        const j = Math.floor(Math.min(best / (1 + tr / 30), (w + bw) * 1.1) / st) * st - bw;
+        const jr = Math.floor(j / st) * st;
+        if (jr > nw) { nw = jr; kind = 'jump'; }
+        nr = tr;
+      }
+    } else if (rmin && reps.filter((r) => r < rmin).length > reps.length / 2) { nr = rmin; kind = 'hold'; }
+    else if (ranged) nr = Math.min(rmax, minR + 1);
+    return { w: Math.round(nw * 100) / 100, r: nr, from: w, kind, rmax };
+  }
+  /* Une fois : recale les cibles de tous les exercices sur leur dernière séance avec la nouvelle règle. */
+  function retargetV13() {
+    if ((S.core.progV || 0) >= 13) return;
+    const logs = allLogs().filter((l) => !l.deload); const seen = {}; let n = 0;
+    for (let i = logs.length - 1; i >= 0; i--) {
+      (logs[i].entries || []).forEach((e) => {
+        if (seen[e.exId]) return;
+        const fx = findEx(e.exId); const ex = fx ? fx.ex : { name: e.name };
+        const pn = progNext(e, ex); if (!pn) return;
+        seen[e.exId] = true;
+        /* Une charge que tu as donnée toi-même après cette séance, et plus lourde, reste la référence. */
+        const cur = S.core.next[e.exId];
+        if (cur && cur.date && cur.date > logs[i].date && e.type === 'wr' && (num(cur.w) || 0) >= pn.w) return;
+        n++;
+        S.core.next[e.exId] = Object.assign({ date: logs[i].date, from: 'v13' }, e.type === 'wr' ? { w: pn.w, r: pn.r } : { r: pn.r });
+      });
+    }
+    S.core.progV = 13; if (n) S.core.retarget = { date: today(), n };
+    persist(['core']);
   }
   function exHistory(exId) {
     return allLogs().map((l) => {
@@ -3513,21 +3563,14 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     work.forEach((e) => {
       const fx = findEx(e.exId); const ex = fx ? fx.ex : {};
       const ps = e.sets.flatMap(setDoneParts); if (!ps.length) return;
-      const reps = ps.map((x) => num(x.r) || 0); const minR = Math.min(...reps);
-      const rmin = repsMin(e.treps); const rmax = repsMax(e.treps);
-      if (e.type !== 'wr') { next[e.exId] = { r: Math.max(...reps) + 1 }; return; }
-      const w = Math.max(...ps.map((x) => num(x.w) || 0));
+      const pn = progNext(e, ex); if (!pn) return;
+      if (e.type !== 'wr') { next[e.exId] = { r: pn.r }; return; }
       const rirs = ps.map((x) => x.rir).filter((v) => v != null); const avgRir = rirs.length ? rirs.reduce((a, b) => a + b, 0) / rirs.length : null;
-      const allTop = rmax && rmax < 50 && reps.every((r) => r >= rmax);
-      let nw = w; let nr = rmin || minR;
-      if (allTop && (avgRir == null || avgRir >= 1) && w > 0) {
-        nw = w + incOf(ex); nr = rmin || rmax;
-        axes.push({ p: 2, txt: `Monte à ${fmt(nw, 2)} ${wUnit(ex)} au ${lc(e.name)} la prochaine fois : toutes tes séries ont atteint ${rmax} reps.`, src: ['pratique', 'refalo2023'] });
-      } else if (rmin && reps.filter((r) => r < rmin).length > reps.length / 2) {
-        nr = rmin;
-        axes.push({ p: 3, txt: `Reste à ${fmt(w, 2)} ${wUnit(ex)} au ${lc(e.name)} et vise ${rmin} reps sur chaque série avant de monter.`, src: ['pratique'] });
-      } else if (rmax && rmax < 50) nr = Math.min(rmax, minR + 1);
-      if (w > 0) next[e.exId] = { w: nw, r: nr, from: w };
+      const lest = isBodyweight(ex, e) ? ' de lest' : '';
+      if (pn.kind === 'jump') axes.push({ p: 1, txt: `Tu as dépassé la fourchette au ${lc(e.name)} : passe directement à ${fmt(pn.w, 2)} ${wUnit(ex)}${lest} × ${pn.r} (calculé sur ta meilleure série, +10 % max).`, src: ['pratique', 'refalo2023'] });
+      else if (pn.kind === 'up') axes.push({ p: 2, txt: `Monte à ${fmt(pn.w, 2)} ${wUnit(ex)}${lest} au ${lc(e.name)} la prochaine fois : tes séries ont atteint ${pn.rmax} reps.`, src: ['pratique', 'refalo2023'] });
+      else if (pn.kind === 'hold') axes.push({ p: 3, txt: `Reste à ${fmt(pn.from, 2)} ${wUnit(ex)} au ${lc(e.name)} et vise ${pn.r} reps sur chaque série avant de monter.`, src: ['pratique'] });
+      next[e.exId] = { w: pn.w, r: pn.r, from: pn.from };
       if (avgRir != null && avgRir >= 3.5) axes.push({ p: 2, txt: `Au ${lc(e.name)}, tu as fini loin de l'échec (RIR moyen ${fmt(avgRir, 1)}) : rapproche-toi de 1 à 3 reps en réserve.`, src: ['refalo2023', 'zourdos2016'] });
     });
     gaps.filter((x) => x.g.pct >= 10).forEach((x) => axes.push({ p: 1, txt: `Écart gauche / droite de ${fmt(x.g.pct, 0)} % au ${lc(x.e.name)} : commence par le côté ${SIDE_LABEL[x.g.weak]} (le plus faible) et aligne les reps de l'autre côté dessus.`, src: ['bishop2018', 'delavier2'] }));
@@ -4062,6 +4105,8 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
       const dt = addDays(t, n);
       if (backAfterLegs(dt)) { out.unshift(alertRow('orange', 'swap', 'Dos le lendemain des jambes', `${esc(cap(fmtDate(dt, { weekday: 'long', day: 'numeric' })))}, ta séance de dos tombe juste après les jambes : lombaires et ischios seront encore fatigués par le semi soulevé de terre. Décale l'une des deux d'un jour.`, `<button class="btn sm" data-act="moveSheet" data-date="${dt}">${ic('swap')} Décaler le dos</button>`)); break; }
     }
+    const rt = S.core.retarget;
+    if (rt && rt.date && daysBetween(rt.date, t) <= 7) out.push(alertRow('accent', 'reset', 'Progression accélérée', `Nouvelle règle pour tous tes exercices : tu montes dès que toutes tes séries sauf une atteignent le haut de la fourchette, et si tu la dépasses de 2 reps ou plus, le saut est calculé sur ta meilleure série (+10 % maximum). Les reps en réserve ne bloquent plus la hausse. Tes cibles ont été recalées sur ta dernière séance de chaque exercice (${rt.n}).`, '<button class="link" data-act="retargetOk">OK</button>'));
     const cy = cycleNow(t);
     if (cy && cy.deload) out.push(alertRow('blue', 'moon', 'Semaine légère · fin du cycle', `Moitié des séries, mêmes charges : tendons et articulations récupèrent avant de repartir plus fort. L'app réduit les séries toute seule. ${srcChips(['delavier2', 'pratique'])}`, '<button class="link" data-act="deloadSkip">Pas cette semaine</button>'));
     else if (S.core.cycle && S.core.cycle.force === mondayOf(t)) out.push(alertRow('blue', 'moon', 'Semaine légère', 'Moitié des séries, mêmes charges, pour casser le plateau. L\'appli réduit les séries toute seule.', '<button class="link" data-act="deloadUnforce">Annuler</button>'));
@@ -4274,6 +4319,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
       persist(['core']); render(); HAPTIC.success();
       const cs = curStep(); if (cs && cs.e) toast(`Ensuite : ${shortEx(cs.e.name)}`);
     },
+    retargetOk: () => { if (S.core.retarget) S.core.retarget.date = '2000-01-01'; persist(['core']); render(); },
     keyGo: () => {
       const act = S.core.active; UI.keyPend = null; if (!act) { closeSheet(); return; }
       const k = keyOpen(act); closeSheet();
@@ -4838,6 +4884,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   /* ===================== Démarrage ===================== */
   applyTheme();
   ensureCycle();
+  retargetV13();
   render();
   const topEl = $('.top');
   if (topEl && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', `${topEl.offsetHeight}px`)).observe(topEl);
