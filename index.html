@@ -1,20 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Carnet">
-<meta name="theme-color" content="#F6F2E6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0906" media="(prefers-color-scheme: dark)">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon-jaune.png">
-<link rel="icon" type="image/png" href="icons/icon-192-jaune.png">
-<meta name="robots" content="noindex, nofollow">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<style>@media (display-mode: standalone){body::before{background:linear-gradient(180deg,rgba(90,62,0,.32),rgba(90,62,0,.08)),color-mix(in srgb,var(--bg) 40%,transparent)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}</style>
-<title>Carnet Charles</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Carnet d'entraînement, records et objectifs : méthode Delavier adaptée à la morphologie de Charles.">
+
 <style>
 /* Layout : une colonne étroite et aérée ; un seul jaune vif pour agir et pour dire « fait » ;
    des anneaux pour tout ce qui se mesure (semaine, repos, score). Onglets fixes en bas. */
@@ -1459,8 +1443,8 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     return [
       { id: 'g1', type: 'poids', label: '74 kg sec', target: 74, start: 70, unit: 'kg', deadline: '2027-06-30', suggested: true },
       { id: 'g6', type: 'mesure', field: 'taille', label: 'Tour de taille stable (perte de gras)', target: null, start: null, unit: 'cm', deadline: '', lower: true, suggested: true },
-      { id: 'g2', type: 'pr', exId: 'p-incline', label: 'Développé incliné', target: 70, start: 60, unit: 'kg', deadline: '2027-03-31', suggested: true },
-      { id: 'g7', type: 'pr', exId: 'j-squat', label: 'Squat', target: 120, start: 100, unit: 'kg', deadline: '2027-06-30', suggested: true },
+      { id: 'g2', type: 'pr', exId: 'p-incline', label: 'Développé incliné', target: 80, start: 60, unit: 'kg', deadline: '2027-06-30', suggested: true },
+      { id: 'g7', type: 'pr', exId: 'j-squat', label: 'Squat', target: 140, start: 100, unit: 'kg', deadline: '2027-06-30', suggested: true },
       { id: 'g8', type: 'habit', muscle: 'cardio', label: 'Marches inclinées cette semaine', target: 5, start: 0, unit: 'marches', deadline: '', suggested: true },
       { id: 'g5', type: 'mesure', field: 'poitrine', label: 'Tour de poitrine', target: null, start: null, unit: 'cm', deadline: '', suggested: true },
     ];
@@ -1987,6 +1971,18 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
       });
     }
     S.core.progV = 13; if (n) S.core.retarget = { date: today(), n };
+    persist(['core']);
+  }
+  /* Une fois : objectifs de juin 2027 donnés par Charles (incliné 80 kg, squat 140 kg). */
+  function goalsV14() {
+    if ((S.core.goalsV || 0) >= 14) return;
+    const want = { 'p-incline': { id: 'g2', label: 'Développé incliné', target: 80, start: 60 }, 'j-squat': { id: 'g7', label: 'Squat', target: 140, start: 100 } };
+    Object.keys(want).forEach((exId) => {
+      const w = want[exId]; const g = S.core.goals.find((x) => x.type === 'pr' && x.exId === exId);
+      if (g) { g.target = w.target; g.deadline = '2027-06-30'; }
+      else S.core.goals.push({ id: w.id, type: 'pr', exId, label: w.label, target: w.target, start: w.start, unit: 'kg', deadline: '2027-06-30', suggested: true });
+    });
+    S.core.goalsV = 14; S.core.updatedAt = Date.now();
     persist(['core']);
   }
   function exHistory(exId) {
@@ -4893,6 +4889,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   applyTheme();
   ensureCycle();
   retargetV13();
+  goalsV14();
   render();
   const topEl = $('.top');
   if (topEl && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', `${topEl.offsetHeight}px`)).observe(topEl);
