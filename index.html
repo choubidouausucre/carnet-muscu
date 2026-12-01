@@ -960,7 +960,7 @@ function EX(id, name, muscle, sets, reps, type, pr, extra) {
 }
 
 /* Version du programme : à incrémenter quand le programme par défaut change (migration des données déjà enregistrées). */
-const PROGRAM_VERSION = 11;
+const PROGRAM_VERSION = 12;
 
 /* Objectif : recomposition jusqu'à 74 kg sec + progression des charges.
    Calé sur l'emploi du temps : cours Efrei jusqu'à 17 h 10, créneaux salle de 1 h 30 (lun, mer, jeu 19 h ; sam 14 h),
@@ -975,6 +975,7 @@ const PROGRAM_VERSION = 11;
    v8 : abdos supprimés à ta demande (exercices, objectif, fiche). La marge du lundi et du vendredi va au haut des pecs :
         une série de plus au vis-à-vis poulie basse et au développé incliné haltères (pecs 11 / 1 / 12 = 24 séries).
    v9 : le pec fly (écartés machine) porte son nom courant ; réactivé ou remis s'il manquait.
+   v12 : dos le vendredi, pecs volume le jeudi (un jour entre jambes et dos) ; exercice principal de chaque séance marqué key.
    rest = repos conseillé en secondes, inc = palier de progression en kg, minutes/speed = cardio. */
 const WALK = (id, minutes, tip) => EX(id, `Marche inclinée · ${minutes} min · inclinaison 12 · 5 km/h`, 'cardio', 1, `${minutes} min`, 'time', null, { minutes, speed: 5, rest: 0, tip: tip || 'Après la muscu, jamais avant : tu gardes ta force pour les charges. Ne tiens pas les barres du tapis, sinon la dépense chute. Environ 250 à 300 kcal pour 30 min à ton poids (estimation).' });
 
@@ -984,11 +985,11 @@ const DEFAULT_PROGRAM = [
     warmup: '5 min de vélo ou de rameur léger, rotations externes à l\'élastique, curl marteau léger (tendon du long biceps), puis 2 séries de montée sur l\'incliné. Ceinture sur l\'incliné : elle rigidifie la cage thoracique.',
     note: 'Séance lourde des pecs : c\'est ici que tes charges doivent monter. 6 à 8 reps sur l\'incliné, 3 min de repos. Haut des pecs en priorité.',
     exercises: [
-      EX('p-incline', 'Développé incliné Smith ou barre (banc 20–30°)', 'pecs', 4, '6-8', 'wr', 60, { rest: 180, tip: '<b>Ton mouvement de force pour le haut des pecs.</b> Étude citée par Delavier (Barnett 1995) : à 40°, l\'incliné réduit l\'activation du grand pectoral d\'environ 30 % et augmente celle de l\'avant d\'épaule de 75 %. Donc banc bas (20–30°), omoplates serrées et basses, banc élargi avec 3–5 tapis (clavicules larges). Quand tes 4 séries atteignent 8 reps, +2,5 kg.' }),
+      EX('p-incline', 'Développé incliné Smith ou barre (banc 20–30°)', 'pecs', 4, '6-8', 'wr', 60, { key: true, rest: 180, tip: '<b>Ton mouvement de force pour le haut des pecs.</b> Étude citée par Delavier (Barnett 1995) : à 40°, l\'incliné réduit l\'activation du grand pectoral d\'environ 30 % et augmente celle de l\'avant d\'épaule de 75 %. Donc banc bas (20–30°), omoplates serrées et basses, banc élargi avec 3–5 tapis (clavicules larges). Quand tes 4 séries atteignent 8 reps, +2,5 kg.' }),
       EX('p-conv', 'Développé machine convergente unilatéral', 'pecs', 3, '8-12', 'wr', 35, { perSide: true, rest: 90, tip: 'Tourne buste et genoux de 30 à 45° du côté du bras qui pousse : la convergence augmente et le centre des pecs travaille. Assis, les omoplates restent mieux en place que sur un banc.' }),
       EX('p-xover', 'Vis-à-vis poulie basse → haute, unilatéral', 'pecs', 4, '12-15', 'wr', null, { src: 'delavier', perSide: true, rest: 60, tip: '<b>Ton exercice haut de pecs n°1.</b> Pour Delavier, le haut des pecs répond surtout à la poulie vis-à-vis, et l\'unilatéral empêche l\'épaule de partir vers l\'avant. Poulie basse, une main à la fois : monte en diagonale jusque devant le menton en croisant légèrement la ligne médiane, tiens 2 s.' }),
       EX('e-lat', 'Élévation latérale à la poulie', 'epaules', 3, '12-15', 'wr', 17.5, { perSide: true, rest: 60, tip: 'Seul exercice d\'épaules de la séance : l\'avant d\'épaule a déjà travaillé sur tous les développés. La poulie garde la tension en bas.' }),
-      EX('e-curlm', 'Biceps curl machine', 'biceps', 2, '10-12', 'wr', 45, { rest: 60, tip: 'Tension continue : ne redescends pas jusqu\'au relâchement complet. Placé le lundi pour que les biceps aient 72 h avant le jeudi, au lieu de travailler jeudi puis vendredi.' }),
+      EX('e-curlm', 'Biceps curl machine', 'biceps', 2, '10-12', 'wr', 45, { rest: 60, tip: 'Tension continue : ne redescends pas jusqu\'au relâchement complet. Placé le lundi : les biceps ont 4 jours avant le vendredi.' }),
       WALK('w-lun', 20),
     ],
   },
@@ -998,7 +999,7 @@ const DEFAULT_PROGRAM = [
     note: 'Le squat est ton mouvement test : il doit monter régulièrement. On finit par la série de 100 du haut des pecs, à mi-chemin entre tes deux séances pecs.',
     exercises: [
       EX('j-velo', 'Échauffement vélo', 'cardio', 1, '5 min', 'time', null, { minutes: 5, rest: 0, tip: 'Monte progressivement l\'intensité.' }),
-      EX('j-squat', 'Squat', 'quadris', 4, '6-8', 'wr', 100, { rest: 180, inc: 5, tip: '<b>Ton mouvement de force jambes.</b> Delavier conseille de faire tourner squat, presse et hack squat : ici le squat reste la référence et la presse passe au samedi. Quand tes 4 séries atteignent 8 reps : +5 kg.' }),
+      EX('j-squat', 'Squat', 'quadris', 4, '6-8', 'wr', 100, { key: true, rest: 180, inc: 5, tip: '<b>Ton mouvement de force jambes.</b> Delavier conseille de faire tourner squat, presse et hack squat : ici le squat reste la référence et la presse passe au samedi. Quand tes 4 séries atteignent 8 reps : +5 kg.' }),
       EX('d-sdt', 'Semi soulevé de terre', 'ischios', 3, '5-8', 'wr', 170, { rest: 180, inc: 5, tip: 'Il travaille surtout ischios, fessiers et lombaires ; ton dos est déjà dominant. Dos neutre, ceinture sur les séries lourdes.' }),
       EX('j-legext', 'Leg extension', 'quadris', 3, '10-15', 'wr', 85, { rest: 60, tip: 'Après le squat, pas avant : Delavier explique que la préfatigue d\'un gros muscle fait surtout perdre de la force sur l\'exercice de base. Tiens 1 s en haut.' }),
       EX('j-legcurl', 'Leg curl assis', 'ischios', 3, '10-12', 'wr', null, { src: 'delavier', rest: 60, tip: 'Les ischios plient la jambe (ici) et relèvent le buste (semi soulevé de terre) : Delavier conseille de travailler les deux fonctions.' }),
@@ -1008,11 +1009,11 @@ const DEFAULT_PROGRAM = [
     ],
   },
   {
-    id: 'pull', title: 'Dos + biceps', dow: [4], time: '19 h – 20 h 30', plate: 'blue', kind: 'muscu',
+    id: 'pull', title: 'Dos + biceps', dow: [5], time: '18 h 30 – 20 h (avant le live)', plate: 'blue', kind: 'muscu',
     warmup: '5 min de rameur léger, rotations externes à l\'élastique, 2 séries légères de tirage.',
-    note: 'Dos en entretien : peu de séries mais lourdes et propres. Tes lombaires ont travaillé la veille au semi soulevé de terre : au tirage horizontal, buste calé, pas d\'élan.',
+    note: 'Dos en entretien : peu de séries mais lourdes et propres. Placé le vendredi : un jour de repos après le semi soulevé de terre du mercredi, tes lombaires arrivent fraîches. Au tirage horizontal, buste calé, pas d\'élan.',
     exercises: [
-      EX('d-tractions', 'Tractions lestées / tirage vertical', 'dos', 3, '6-10', 'wr', 70, { rest: 150, tip: 'Bloque 2 s en contraction, ne relâche pas complètement en haut. Tu progresses ici en charge, pas en nombre de séries.' }),
+      EX('d-tractions', 'Tractions lestées / tirage vertical', 'dos', 3, '6-10', 'wr', 70, { key: true, rest: 150, tip: 'Bloque 2 s en contraction, ne relâche pas complètement en haut. Tu progresses ici en charge, pas en nombre de séries.' }),
       EX('d-horizontal', 'Tirage horizontal machine', 'dos', 3, '8-12', 'wr', 65, { rest: 120, tip: 'Bloque la poignée contre le ventre 2 à 3 s avant de revenir (tension continue).' }),
       EX('d-pullover', 'Pull-over poulie', 'dos', 2, '12-15', 'wr', 27.5, { rest: 60, tip: 'Isolation du grand dorsal, bras quasi tendus.' }),
       EX('e-oiseau', 'Face pull / oiseau (arrière d\'épaule)', 'epaules', 3, '15', 'wr', null, { src: 'delavier', rest: 60, tip: 'Remplace l\'élévation frontale. Arrière d\'épaule = posture et omoplates mieux tenues, donc des pecs qui travaillent mieux aux développés.' }),
@@ -1023,11 +1024,11 @@ const DEFAULT_PROGRAM = [
     ],
   },
   {
-    id: 'pecs2', title: 'Pecs volume + triceps', dow: [5], time: '18 h 30 – 20 h (avant le live)', plate: 'pink', kind: 'muscu',
+    id: 'pecs2', title: 'Pecs volume + triceps', dow: [4], time: '19 h – 20 h 30', plate: 'pink', kind: 'muscu',
     warmup: '5 min de vélo ou de rameur léger, rotations à l\'élastique, curl marteau léger, puis 2 séries légères de développé haltères.',
-    note: 'Séance volume : charges moyennes, contraction et sensations, 4 jours après la séance de force. Créneau proposé avant ton live de 21 h.',
+    note: 'Séance volume : charges moyennes, contraction et sensations, 3 jours après la séance de force. Commence toujours par le développé incliné haltères, avant le pec fly et les dips.',
     exercises: [
-      EX('v-incl', 'Développé incliné haltères (30°)', 'pecs', 4, '10-12', 'wr', null, { src: 'delavier', rest: 120, tip: 'Charge moyenne, mains qui se rapprochent en haut. Arrête à l\'échec sensitif. Ne descends pas les haltères au maximum : le haut des pecs est le plus exposé aux déchirures.' }),
+      EX('v-incl', 'Développé incliné haltères (30°)', 'pecs', 4, '10-12', 'wr', null, { src: 'delavier', key: true, rest: 120, tip: 'Charge moyenne, mains qui se rapprochent en haut. Arrête à l\'échec sensitif. Ne descends pas les haltères au maximum : le haut des pecs est le plus exposé aux déchirures.' }),
       EX('p-dips', 'Dips lestés ou machine', 'pecs', 3, '8-10', 'wr', 70, { rest: 120, tip: 'Déplacés du lundi au vendredi : le lundi garde 11 séries de pecs et ta séance tient dans le créneau. Buste penché en avant pour les pecs. Réduis l\'amplitude si l\'avant d\'épaule tire. Variante relance : superlent, 4 reps en montant en 10 s.' }),
       EX('p-ecartes', 'Pec fly (écartés machine)', 'pecs', 3, '12-15', 'wr', 60, { rest: 60, tip: 'Le pec fly, aussi appelé pec deck ou butterfly. Postfatigue juste après le développé : croise presque les bras et tiens 2 s la contraction.' }),
       EX('v-xover', 'Vis-à-vis mains croisées (intérieur des pecs)', 'pecs', 2, '15-20', 'wr', null, { src: 'delavier', rest: 60, tip: 'Plus les mains se rapprochent et se croisent, plus le centre des pecs travaille (Méthode 3). Léger, contraction maximale.' }),
@@ -1080,12 +1081,12 @@ const KB = [
 <li><b>Lundi 19 h · Pecs force + épaules + biceps.</b> Pecs frais après le dimanche : c'est là que les charges montent (incliné 4 × 6–8, 3 min de repos). Haut des pecs en priorité, 11 séries de pecs : l'incliné lourd, puis la convergente (un autre développé, avant l'isolation), puis les deux exercices à la poulie à la suite (4 séries de vis-à-vis, puis les élévations latérales). Enfin 2 séries de curl : les biceps ont ensuite 72 h avant le jeudi.</li>
 <li><b>Mardi · Repos</b> (tournage). Récupération active : marche dehors si tu veux.</li>
 <li><b>Mercredi 19 h · Jambes force + rappel pecs.</b> Squat, semi soulevé de terre, puis leg extension et leg curl l'un après l'autre (quadriceps puis ischios), mollets, puis la série de 100 du haut des pecs.</li>
-<li><b>Jeudi 19 h · Dos + biceps.</b> Dos en entretien une fois par semaine avec des charges lourdes, arrière d'épaule pour la posture. Les lombaires ont travaillé la veille au semi soulevé de terre : buste calé au tirage.</li>
-<li><b>Vendredi 18 h 30 · Pecs volume + triceps.</b> Créneau proposé avant ton live : charges moyennes, sensations, 4 jours après la séance de force. 12 séries de pecs, dips compris, dont 4 de développé incliné haltères pour le haut ; puis les deux extensions triceps et les avant-bras en léger, curl puis extension de poignet.</li>
-<li><b>Samedi 14 h · Jambes volume + fessiers.</b> Remplace le CrossFit : presse, hip thrust, fentes, ischios, adducteurs, mollets assis. 72 h après le squat.</li>
+<li><b>Jeudi 19 h · Pecs volume + triceps.</b> Charges moyennes, sensations, 3 jours après la séance de force. Le développé incliné haltères d'abord, puis dips, pec fly et vis-à-vis ; épaules et triceps ensuite.</li>
+<li><b>Vendredi 18 h 30 · Dos + biceps.</b> Avant ton live. Dos en entretien une fois par semaine avec des charges lourdes, arrière d'épaule pour la posture. Un jour de repos après le semi soulevé de terre du mercredi : tes lombaires et ton dos arrivent frais.</li>
+<li><b>Samedi · Repos.</b></li>
 <li><b>Dimanche · Repos.</b></li>
 </ul>
-<p><b>Récupération :</b> aucun muscle n'est travaillé en direct deux jours de suite. Biceps lundi et jeudi, triceps le vendredi, pecs lundi et vendredi (plus la série de 100 du mercredi), jambes mercredi et samedi. L'onglet Progrès › Équilibre le vérifie à chaque modification de ta semaine.</p>
+<p><b>Récupération :</b> aucun muscle n'est travaillé en direct deux jours de suite. Biceps lundi et vendredi, triceps le jeudi, pecs lundi et jeudi, jambes le mercredi, et jamais le dos le lendemain des jambes. L'onglet Progrès › Équilibre le vérifie à chaque modification de ta semaine.</p>
 <p><b>Progression :</b> double progression. Reste sur la même charge tant que toutes les séries n'atteignent pas le haut de la fourchette ; ensuite l'app propose +2,5 kg (haut du corps) ou +5 kg (squat, soulevé de terre, presse, hip thrust). <b>Repos :</b> 3 min sur les gros mouvements, 45 s à 1 min 30 sur l'isolation ; le chrono se règle tout seul.</p>
 <p><b>Déroulé de chaque séance :</b> les mouvements lourds et polyarticulaires d'abord, quand tu es frais : c'est sur les exercices faits en premier que la force progresse le plus, alors que la prise de muscle dépend peu de l'ordre. L'isolation vient ensuite, et les exercices au même poste se suivent : moins de déplacements, et tu gardes ta place quand la salle est pleine. <b>Pas de superset</b> pour l'instant : il faudrait occuper deux machines à la fois. Si un jour la salle est calme, tu peux en activer un dans Modifier › exercice : deux muscles opposés enchaînés série par série, 30 s pour changer de poste, puis un repos calculé pour que chaque muscle garde au moins son repos habituel.</p>
 <p><b>Alternance TNT, automatique :</b> la 7e semaine de chaque cycle, l'app divise tes séries par deux en gardant les charges, pour laisser tendons et système nerveux récupérer. Au début du cycle suivant, elle te propose de changer de variante sur un exercice par séance (jamais tes mouvements de référence). Réglable dans Menu › Réglages.</p>`,
@@ -1567,6 +1568,31 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
       }
       (out.program || []).forEach((d) => { if (d.id === 'jambes2') d.hidden = true; });
       out.programVersion = 11; out.updatedAt = Date.now();
+    }
+    if ((out.programVersion || 1) < 12) {
+      /* v12 : exercice principal de chaque séance marqué, dos le vendredi et pecs volume le jeudi (un jour entre jambes et dos).
+         Les séances déjà prévues cette semaine gardent leur jour : le changement vaut à partir de la semaine prochaine. */
+      const KEYS = ['p-incline', 'j-squat', 'd-tractions', 'v-incl'];
+      (out.program || []).forEach((d) => (d.exercises || []).forEach((e) => { if (KEYS.includes(e.id) && e.key == null) e.key = true; }));
+      const pl = (out.program || []).find((d) => d.id === 'pull'); const pv = (out.program || []).find((d) => d.id === 'pecs2');
+      const same = (a, b) => JSON.stringify(a || []) === JSON.stringify(b || []);
+      if (pl && pv && same(pl.dow, [4]) && same(pv.dow, [5])) {
+        const t0 = today(); const sh = (out.shift = out.shift || {});
+        const mon = mondayOf(t0);
+        /* On garde l'ancien jour du dos cette semaine seulement s'il ne tombe pas le lendemain des jambes. */
+        const wed = addDays(mon, 2); const legsDay = (out.program || []).find((d) => (d.dow || []).includes(3));
+        const wedId = Object.prototype.hasOwnProperty.call(sh, wed) ? sh[wed] : (legsDay ? legsDay.id : '');
+        const keep = !/^jambes/.test(wedId || '') && addDays(mon, 3) >= t0;
+        if (keep) [[addDays(mon, 3), 'pull'], [addDays(mon, 4), 'pecs2']].forEach(([dt, id]) => { if (!Object.prototype.hasOwnProperty.call(sh, dt)) sh[dt] = id; });
+        pl.dow = [5]; pv.dow = [4];
+        if (/^19 h/.test(pl.time || '')) pl.time = '18 h 30 – 20 h (avant le live)';
+        if (/avant le live/.test(pv.time || '')) pv.time = '19 h – 20 h 30';
+        if (pl.alt && same(pl.alt.dow, [4]) && pv.alt && same(pv.alt.dow, [5])) { pl.alt.dow = [5]; pv.alt.dow = [4]; const tt = pl.alt.time; pl.alt.time = pv.alt.time; pv.alt.time = tt; }
+        if (/ont travaillé la veille au semi soulevé/.test(pl.note || '')) pl.note = 'Dos en entretien : peu de séries mais lourdes et propres. Placé le vendredi : un jour de repos après le semi soulevé de terre du mercredi, tes lombaires arrivent fraîches. Au tirage horizontal, buste calé, pas d\'élan.';
+        if (/4 jours après la séance de force/.test(pv.note || '')) pv.note = 'Séance volume : charges moyennes, contraction et sensations, 3 jours après la séance de force. Commence toujours par le développé incliné haltères, avant le pec fly et les dips.';
+        out.rebalance = { v: 12, date: t0, keep };
+      }
+      out.programVersion = 12; out.updatedAt = Date.now();
     }
 
     /* Une couleur par séance : 2e séance pecs en rose, 2e séance jambes en orange. */
@@ -2247,7 +2273,8 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
         `<button class="btn primary" data-act="openTrain" data-day="${act.dayId}">${ic('play')} Reprendre la séance</button>`, ringSVG(doneSets(act), totalSets(act), 'séries'));
     } else if (d) {
       const exs = d.exercises.filter((e) => e.enabled); const sets = exs.reduce((a, e) => a + (e.sets || 0), 0);
-      hero = heroHTML(d, `Séance du jour${isShifted(t) ? ' · décalée' : ''}${timeAt(d, t) ? ` · ${esc(timeAt(d, t))}` : ''}`, `${exs.length} exercices · ${sets} séries · ≈ ${hm(dayMinutes(d))}<br>${esc(S.core.profile.gym)}`,
+      const bal = !doneToday && backAfterLegs(t) ? '<br><b>Jambes hier :</b> ton dos et tes lombaires ne sont pas frais. Décale à demain si tu peux.' : '';
+      hero = heroHTML(d, `Séance du jour${isShifted(t) ? ' · décalée' : ''}${timeAt(d, t) ? ` · ${esc(timeAt(d, t))}` : ''}`, `${exs.length} exercices · ${sets} séries · ≈ ${hm(dayMinutes(d))}<br>${esc(S.core.profile.gym)}${bal}`,
         doneToday ? `<span class="tag good">${ic('check')} Séance enregistrée</span><button class="btn" data-act="openTrain" data-day="${d.id}">Voir</button>`
           : `<button class="btn primary" data-act="startSession" data-day="${d.id}">${ic('play')} Démarrer</button><button class="btn" data-act="openTrain" data-day="${d.id}">Programme</button><button class="btn" data-act="moveSheet" data-date="${t}">${ic('swap')} Décaler</button>`, weekRing);
     } else if (pauseOn(t)) {
@@ -2274,8 +2301,15 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     const tip = TIPS[Math.floor(parseISO(t).getTime() / 864e5) % TIPS.length];
 
     const alerts = homeAlerts();
+    /* Pesée : 2 par semaine, le matin à jeun. Rappel le lundi et le jeudi, ou dès que la semaine en compte moins de 2 après 4 jours sans pesée. */
+    const lastW = body.length ? body[body.length - 1].date : null;
+    const gap = lastW ? daysBetween(lastW, t) : null;
+    const weighDue = lastW !== t && wk.length < 2 && ([1, 4].includes(dowOf(t)) || gap == null || gap >= 4);
+    const weigh = weighDue ? `<section class="card stack-sm"><div class="row between"><div><div class="eyebrow">Pesée du matin</div><b>${wk.length}/2 cette semaine</b></div><button class="btn sm primary" data-act="bodySheet">${ic('plus')} Me peser</button></div>
+      <p class="small muted" style="margin:0">À jeun, au réveil, avant de manger. ${lastW ? `Dernière pesée : ${esc(fmtDate(lastW, { day: 'numeric', month: 'long' }))}.` : 'Aucune pesée pour l\'instant.'} Sans 2 pesées par semaine, l'appli ne peut pas ajuster tes calories pour l'objectif 74 kg sec.</p></section>` : '';
     return `${pageHead('Aujourd\'hui', esc(cap(fmtDate(t))))}
       ${hero}
+      ${weigh}
       <section class="sec">${secHead(`Ma semaine${weekKind(t) ? ` <span class="count">${weekKind(t) === 'S' ? 'école' : 'entreprise'}</span>` : ''}`, '<button class="link" data-act="openCalendar">Calendrier ›</button>')}<div class="week">${week}</div><span class="hint">Touche un jour pour voir le détail ou décaler la séance d'un ou deux jours.</span></section>
       <section class="sec">${secHead('Suivi')}<div class="grid2">
         ${stepsCard()}
@@ -3124,6 +3158,29 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     return { exId: ex.id, name: ex.name, muscle: ex.muscle, type: ex.type, uni, first: uni ? firstSideFor(ex.id) : null, tw, treps: ex.reps, tr: nx && nx.r ? nx.r : null, warm, sets, ss: !!ex0.ss };
   }
   const entryStarted = (e) => e.sets.some((s) => s.done || (s.L && (s.L.done || s.R.done))) || (e.warm || []).some((w) => w.done);
+  /* Exercice principal (key) : tant qu'aucune de ses séries n'est faite, il passe avant les autres. */
+  const workStarted = (e) => e.sets.some((s) => s.done || (s.L && (s.L.done || s.R.done)));
+  function keyOpen(act) {
+    if (!act || act.keyOk) return -1;
+    const k = act.entries.findIndex((e) => { const fx = findEx(String(e.exId).split('@')[0]); return !!(fx && fx.ex.key); });
+    if (k < 0) return -1; const e = act.entries[k];
+    if (e.sets.every((s) => s.skip) || workStarted(e)) return -1;
+    return k;
+  }
+  /* Vrai si l'étape visée passe avant l'exercice principal : on ouvre alors la fiche de confirmation. */
+  function keyGate(act, key, then) {
+    const k = keyOpen(act); if (k < 0 || !key || key === 'end') return false;
+    const ei = +String(key).split(':')[1]; const e = act.entries[ei];
+    if (ei === k || !e || e.type === 'time') return false;
+    UI.keyPend = { key, then }; keySheet(act, k, false); return true;
+  }
+  function keySheet(act, k, skip) {
+    const e = act.entries[k];
+    openSheet('keyGuard', `${sheetHead(skip ? 'Passer l\'exercice principal ?' : 'Exercice principal d\'abord')}
+      <p style="margin:0"><b>${esc(e.name)}</b> est ton exercice principal aujourd'hui. Il passe en premier, quand tu es frais : fait après d'autres exercices, il perd de la force et tes charges n'avancent plus.</p>
+      <button class="btn primary block" data-act="keyGo">${ic('play')} Commencer par ${esc(shortEx(e.name))}</button>
+      <button class="btn block" data-act="keyAnyway">${skip ? 'Le passer quand même' : 'Poste pris : faire autre chose d\'abord'}</button>`);
+  }
   /* Après un changement d'ordre, la chauffe suit : un muscle déjà chaud n'en refait qu'une courte. */
   function rewarm(act) {
     const warmed = new Set();
@@ -3782,7 +3839,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
       if (cs.i > 0) cs.act.at = stepKey(cs.steps[cs.i - 1]);
       persist(['core']); render(); window.scrollTo(0, 0);
     },
-    stepJump: (el) => { const act = S.core.active; if (!act) return; act.at = el.dataset.key; if (act.rest) act.rest.key = act.at; persist(['core']); closeSheet(); render(); window.scrollTo(0, 0); },
+    stepJump: (el) => { const act = S.core.active; if (!act) return; if (keyGate(act, el.dataset.key, 'jump')) return; act.at = el.dataset.key; if (act.rest) act.rest.key = act.at; persist(['core']); closeSheet(); render(); window.scrollTo(0, 0); },
     stepInc: (el) => {
       const cs = curStep(); if (!cs || !cs.data) return; const f = el.dataset.f;
       const inp = $(`#sv-${f}`); const base = num(cs.data[f]) != null ? num(cs.data[f]) : num(inp && inp.placeholder) || 0;
@@ -3799,6 +3856,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     },
     stepSkipEx: () => {
       const cs = curStep(); if (!cs || !cs.e) return;
+      if (cs.st.ei === keyOpen(cs.act)) { UI.keyPend = { then: 'skip' }; keySheet(cs.act, cs.st.ei, true); return; }
       cs.e.sets.forEach((s) => { if (!s.done && !(s.L && (s.L.done || s.R.done))) s.skip = true; });
       (cs.e.warm || []).forEach((w) => { if (!w.done) w.done = false; });
       const cur = cs.st.ei; const mate = ssPairs(cs.act.entries)[cur];
@@ -4000,13 +4058,17 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   const alertRow = (tone, icon, title, text, action) => `<div class="alert-row"><span class="alert-ico ${tone}">${ic(icon)}</span><div class="grow stack-xs"><b>${title}</b><p>${text}</p>${action ? `<div class="row wrap">${action}</div>` : ''}</div></div>`;
   function homeAlerts() {
     const out = moreAlerts(); const t = today();
+    for (let n = 1; n <= 6; n++) {
+      const dt = addDays(t, n);
+      if (backAfterLegs(dt)) { out.unshift(alertRow('orange', 'swap', 'Dos le lendemain des jambes', `${esc(cap(fmtDate(dt, { weekday: 'long', day: 'numeric' })))}, ta séance de dos tombe juste après les jambes : lombaires et ischios seront encore fatigués par le semi soulevé de terre. Décale l'une des deux d'un jour.`, `<button class="btn sm" data-act="moveSheet" data-date="${dt}">${ic('swap')} Décaler le dos</button>`)); break; }
+    }
     const cy = cycleNow(t);
     if (cy && cy.deload) out.push(alertRow('blue', 'moon', 'Semaine légère · fin du cycle', `Moitié des séries, mêmes charges : tendons et articulations récupèrent avant de repartir plus fort. L'app réduit les séries toute seule. ${srcChips(['delavier2', 'pratique'])}`, '<button class="link" data-act="deloadSkip">Pas cette semaine</button>'));
     else if (S.core.cycle && S.core.cycle.force === mondayOf(t)) out.push(alertRow('blue', 'moon', 'Semaine légère', 'Moitié des séries, mêmes charges, pour casser le plateau. L\'appli réduit les séries toute seule.', '<button class="link" data-act="deloadUnforce">Annuler</button>'));
     if (rotationPending()) out.push(alertRow('accent', 'reset', 'Nouveau cycle', 'Je te propose de changer de variante sur quelques exercices pour relancer les sensations.', '<button class="btn sm" data-act="rotOpen">Voir les propositions</button>'));
     const rb = S.core.rebalance;
     if (rb && rb.date && daysBetween(rb.date, t) <= 7) {
-      const txt = rb.v >= 9 ? flyNote(rb) : rb.v >= 8
+      const txt = rb.v >= 12 ? 'Nouvelle semaine type : pecs volume le jeudi, dos le vendredi avant le live. Il y a maintenant un jour de repos entre les jambes et le dos, et les pecs gardent 3 jours entre force et volume.' + (rb.keep ? ' Cette semaine reste comme prévue, le changement démarre lundi prochain.' : '') + ' Pendant la séance, l\'exercice principal (incliné, squat, tirage vertical) passe en premier : l\'appli te le rappelle si tu en choisis un autre avant.' : rb.v >= 9 ? flyNote(rb) : rb.v >= 8
         ? 'Abdos supprimés pour de bon : leurs 5 exercices, l\'objectif « séances avec abdos » et leur fiche disparaissent. Tes séances déjà faites restent dans l\'historique. À la place, le haut des pecs, ton point faible : une série de plus au vis-à-vis poulie basse du lundi et au développé incliné haltères du vendredi (24 séries de pecs par semaine, le haut de ta zone). Environ 3 min de plus ces deux jours, toujours dans le créneau.'
         : rb.v >= 7
         ? 'Plus de superset : avec la salle pleine, garder deux postes à la fois n\'est pas tenable. Leg extension puis leg curl (mercredi) et les deux exercices de poignet (vendredi) se font l\'un après l\'autre, avec leur repos normal. Le reste ne change pas : abdos retirés (réactivables dans Modifier) et, le lundi, le développé convergent avant le vis-à-vis pour enchaîner les deux exercices à la poulie. Rien n\'est supprimé, tes charges restent.'
@@ -4015,8 +4077,8 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
         : rb.v >= 5
         ? 'Moins de fatigue d\'un jour à l\'autre : le curl machine passe du vendredi au lundi (biceps lundi + jeudi, plus jeudi puis vendredi), les extensions triceps du lundi au vendredi, et les relevés de jambes du vendredi sont désactivés pour que les abdos ne travaillent plus trois jours d\'affilée (une série de plus le lundi et le samedi). Rien n\'est supprimé, tes charges restent.'
         : 'Chaque séance tient maintenant dans ton créneau et chaque muscle est dans sa zone hebdo : les dips passent du lundi au vendredi, le développé décliné, le développé épaules et la planche sont désactivés (rien n\'est supprimé, tes charges restent), fentes à 2 séries et marche du jeudi à 20 min.';
-      const flyFx = rb.v >= 9 ? findEx('p-ecartes') : null;
-      out.push(alertRow('accent', 'reset', rb.v >= 9 ? 'Pec fly' : 'Programme rééquilibré', txt, rb.v >= 9 ? (flyFx ? `<button class="link" data-act="openTrain" data-day="${flyFx.day.id}">Voir la séance ›</button>` : '') : '<button class="link" data-tab="progress" data-sub="balance">Voir l\'équilibre ›</button>'));
+      const flyFx = rb.v >= 9 && rb.v < 12 ? findEx('p-ecartes') : null;
+      out.push(alertRow('accent', 'reset', rb.v >= 12 ? 'Semaine réorganisée' : rb.v >= 9 ? 'Pec fly' : 'Programme rééquilibré', txt, rb.v >= 12 ? '<button class="link" data-act="openPlan">Voir le planning ›</button>' : rb.v >= 9 ? (flyFx ? `<button class="link" data-act="openTrain" data-day="${flyFx.day.id}">Voir la séance ›</button>` : '') : '<button class="link" data-tab="progress" data-sub="balance">Voir l\'équilibre ›</button>'));
     }
     const hasData = allLogs().length > 0;
     if (hasData && (!S.core.lastBackup || daysBetween(S.core.lastBackup, t) >= 7)) out.push(alertRow('green', 'save', 'Sauvegarde de la semaine', `${S.core.lastBackup ? `Dernière : ${esc(fmtDate(S.core.lastBackup, { day: 'numeric', month: 'long' }))}` : 'Jamais faite'}. Tes données ne vivent que sur ce téléphone.`, `<button class="btn sm primary" data-act="backupNow">${ic('save')} Enregistrer dans Fichiers / iCloud</button>`));
@@ -4148,6 +4210,15 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     for (let i = 0; i < 14; i++) { const d = addDays(today(), i); const sd = sessionDayFor(d); if (sd && sd.id === dayId && !logsOn(d).length) return d; }
     return null;
   }
+  /* Jambes la veille d'une séance de dos : lombaires et ischios encore fatigués par le semi soulevé de terre. */
+  const isLegs = (d) => !!d && dayMuscles(d).has('quadris');
+  const isBack = (d) => !!d && dayMuscles(d).has('dos');
+  function legsOn(date) {
+    const lg = logsOn(date); if (lg.length) return lg.some((l) => isLegs(dayById(l.dayId)));
+    const a = S.core.active; if (a && a.date === date) return isLegs(dayById(a.dayId));
+    return date >= today() && isLegs(sessionDayFor(date));
+  }
+  const backAfterLegs = (date) => isBack(sessionDayFor(date)) && !logsOn(date).length && legsOn(addDays(date, -1));
   function moveOptions(from) {
     const a = sessionDayFor(from); if (!a) return [];
     const t = today(); const am = dayMuscles(a);
@@ -4162,6 +4233,8 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
         const common = [...dayMuscles(o)].filter((m) => am.has(m));
         if (common.length) clash.push(`${common.map((m) => (MSHORT[m] || m).toLowerCase()).join(', ')} aussi ${lbl}`);
       });
+      if (isBack(a) && isLegs(plan(addDays(to, -1)))) clash.push('dos le lendemain des jambes');
+      if (isLegs(a) && isBack(plan(addDays(to, 1)))) clash.push('dos le lendemain');
       return { n, to, b, why, clash };
     });
   }
@@ -4178,7 +4251,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     openSheet('move', `${sheetHead('Décaler la séance')}
       <div class="row"><span class="plate lg p-${a.plate}"></span><div class="grow"><b>${esc(a.title)}</b><div class="hint">Prévue ${esc(fmtDate(from))}${isShifted(from) ? ' · déjà décalée' : ''}</div></div></div>
       <div class="mv-grid">${moveOptions(from).map(card).join('')}</div>
-      <p class="hint" style="margin:0">Le décalage vaut pour cette date seulement, ta semaine type ne change pas. Si le jour choisi a déjà une séance, les deux s'échangent. En orange : un muscle qui serait travaillé deux jours de suite.</p>
+      <p class="hint" style="margin:0">Le décalage vaut pour cette date seulement, ta semaine type ne change pas. Si le jour choisi a déjà une séance, les deux s'échangent. En orange : un muscle qui serait travaillé deux jours de suite, ou le dos le lendemain des jambes.</p>
       ${anyShift ? `<button class="btn ghost" data-act="moveReset" data-date="${from}">${ic('reset')} Remettre la semaine comme prévu</button>` : ''}`);
   }
   function flyNote(rb) {
@@ -4196,9 +4269,23 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     /* Choisir l'exercice suivant pendant le repos : seul le « à suivre » change. */
     restPick: (el) => {
       const act = S.core.active; if (!act) return;
+      if (keyGate(act, el.dataset.key, 'pick')) return;
       act.at = el.dataset.key; if (act.rest) act.rest.key = act.at;
       persist(['core']); render(); HAPTIC.success();
       const cs = curStep(); if (cs && cs.e) toast(`Ensuite : ${shortEx(cs.e.name)}`);
+    },
+    keyGo: () => {
+      const act = S.core.active; UI.keyPend = null; if (!act) { closeSheet(); return; }
+      const k = keyOpen(act); closeSheet();
+      if (k >= 0) { const steps = buildSteps(act); const st = steps.find((x) => x.ei === k && x.k !== 'end' && !(stepData(act, x) || {}).done); if (st) { act.at = stepKey(st); if (act.rest) act.rest.key = act.at; } }
+      persist(['core']); render(); window.scrollTo(0, 0);
+    },
+    keyAnyway: () => {
+      const act = S.core.active; const p = UI.keyPend; UI.keyPend = null; closeSheet(); if (!act || !p) return;
+      act.keyOk = true; persist(['core']);
+      if (p.then === 'skip') ACT.stepSkipEx();
+      else if (p.then === 'jump') ACT.stepJump({ dataset: { key: p.key } });
+      else ACT.restPick({ dataset: { key: p.key } });
     },
     moveSheet: (el) => moveSheet(el.dataset.date),
     movePick: (el) => {
