@@ -4,26 +4,26 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carnet">
-<meta name="theme-color" content="#EEF3F0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#060807" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F6F2E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0906" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<style>@media (display-mode: standalone){body::before{background:linear-gradient(180deg,rgba(6,70,36,.32),rgba(6,70,36,.08)),color-mix(in srgb,var(--bg) 40%,transparent)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}</style>
+<style>@media (display-mode: standalone){body::before{background:linear-gradient(180deg,rgba(90,62,0,.32),rgba(90,62,0,.08)),color-mix(in srgb,var(--bg) 40%,transparent)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}</style>
 <title>Carnet Charles</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Carnet d'entraînement, records et objectifs : méthode Delavier adaptée à la morphologie de Charles.">
 <style>
-/* Layout : une colonne étroite et aérée sur fond blanc ; un seul vert vif pour agir et pour dire « fait » ;
+/* Layout : une colonne étroite et aérée ; un seul jaune vif pour agir et pour dire « fait » ;
    des anneaux pour tout ce qui se mesure (semaine, repos, score). Onglets fixes en bas. */
 :root {
   --bg: #FFFFFF; --surface: #F4F6F5; --surface-2: #EAEEEC; --sunken: #E1E6E3; --raised: #FFFFFF; --btn: #EEF1EF;
   --ink: #101513; --ink-2: #47514C; --ink-3: #66706B;
   --line: #E6EAE8; --line-strong: #D3DAD6;
-  --accent: #1FCF6B; --accent-ink: #052612; --accent-soft: #E2F8EB;
-  --good: #088542; --warn: #B5560A; --bad: #D4283A;
+  --accent: #FFC400; --accent-ink: #2A1F00; --accent-soft: #FFF4CC;
+  --good: #8A6200; --warn: #B5560A; --bad: #D4283A;
   /* une pastille de couleur par séance */
   --c-red: #FF453A; --c-blue: #0A84FF; --c-yellow: #F2B200; --c-green: #12A594; --c-orange: #FF8A1F; --c-pink: #F0508F; --c-grey: #A7AFAB;
   /* muscles : palette à part */
@@ -39,8 +39,8 @@
     --bg: #0A0C0B; --surface: #141816; --surface-2: #1D2320; --sunken: #262D29; --raised: #232A26; --btn: #1A1F1D;
     --ink: #F2F6F4; --ink-2: #B5BFBA; --ink-3: #8C9691;
     --line: #212724; --line-strong: #323A36;
-    --accent: #2FE07D; --accent-ink: #04200F; --accent-soft: #0F2E1D;
-    --good: #3DDC84; --warn: #FFA24A; --bad: #FF6B6B;
+    --accent: #FFD60A; --accent-ink: #1F1700; --accent-soft: #2E2600;
+    --good: #FFD60A; --warn: #FFA24A; --bad: #FF6B6B;
     --c-red: #FF6961; --c-blue: #409CFF; --c-yellow: #FFD426; --c-green: #2DD4BF; --c-orange: #FFA24A; --c-pink: #FF6FA8; --c-grey: #6E7873;
     --m-pecs: #FF6FA8; --m-abdos: #D8C24A; --m-dos: #6AA5FF; --m-epaules: #B197FF; --m-bras: #FFB648; --m-jambes: #3FD0D0; --m-cardio: #6E7873;
     --shadow: 0 24px 60px -16px rgba(0, 0, 0, .7);
@@ -51,8 +51,8 @@
   --bg: #0A0C0B; --surface: #141816; --surface-2: #1D2320; --sunken: #262D29; --raised: #232A26; --btn: #1A1F1D;
   --ink: #F2F6F4; --ink-2: #B5BFBA; --ink-3: #8C9691;
   --line: #212724; --line-strong: #323A36;
-  --accent: #2FE07D; --accent-ink: #04200F; --accent-soft: #0F2E1D;
-  --good: #3DDC84; --warn: #FFA24A; --bad: #FF6B6B;
+  --accent: #FFD60A; --accent-ink: #1F1700; --accent-soft: #2E2600;
+  --good: #FFD60A; --warn: #FFA24A; --bad: #FF6B6B;
   --c-red: #FF6961; --c-blue: #409CFF; --c-yellow: #FFD426; --c-green: #2DD4BF; --c-orange: #FFA24A; --c-pink: #FF6FA8; --c-grey: #6E7873;
   --m-pecs: #FF6FA8; --m-abdos: #D8C24A; --m-dos: #6AA5FF; --m-epaules: #B197FF; --m-bras: #FFB648; --m-jambes: #3FD0D0; --m-cardio: #6E7873;
   --shadow: 0 24px 60px -16px rgba(0, 0, 0, .7);
@@ -681,24 +681,24 @@ body.go::after {
 :root {
   --f-display: -apple-system, "SF Pro Display", BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --f-body: -apple-system, "SF Pro Text", BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --bg: #EEF3F0;
-  --accent: #30C85E; --accent-ink: #FFFFFF; --accent-soft: rgba(52, 199, 89, .16); --good: #1E8E44;
+  --bg: #F6F2E6;
+  --accent: #FFC400; --accent-ink: #2A1F00; --accent-soft: rgba(255, 196, 0, .2); --good: #8A6200;
   --c-red: #FF3B30; --c-blue: #007AFF; --c-yellow: #FFCC00; --c-green: #00C7BE; --c-orange: #FF9500; --c-pink: #FF2D55; --c-grey: #8E8E93;
   --glass: rgba(255, 255, 255, .56); --glass-hi: rgba(255, 255, 255, .74); --glass-lo: rgba(255, 255, 255, .34);
   --glass-edge: rgba(255, 255, 255, .85); --glass-rim: rgba(255, 255, 255, .55);
-  --glass-shadow: 0 10px 34px -12px rgba(20, 40, 30, .22), 0 2px 6px -2px rgba(20, 40, 30, .08);
+  --glass-shadow: 0 10px 34px -12px rgba(50, 38, 10, .22), 0 2px 6px -2px rgba(50, 38, 10, .08);
   --glass-blur: saturate(190%) blur(26px);
   --surface: var(--glass); --surface-2: rgba(120, 130, 125, .12); --sunken: rgba(120, 130, 125, .18);
   --raised: rgba(255, 255, 255, .62); --btn: rgba(255, 255, 255, .5);
   --line: rgba(60, 70, 65, .12); --line-strong: rgba(60, 70, 65, .2);
   --ink: #0B0F0D; --ink-2: #3C4440; --ink-3: #5F6864;
-  --blob-1: rgba(52, 199, 89, .42); --blob-2: rgba(0, 199, 190, .34); --blob-3: rgba(0, 122, 255, .22); --blob-4: rgba(255, 204, 0, .2);
+  --blob-1: rgba(255, 204, 0, .45); --blob-2: rgba(255, 149, 0, .28); --blob-3: rgba(255, 226, 110, .36); --blob-4: rgba(255, 107, 53, .14);
   --r: 26px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #060807;
-    --accent: #30D158; --accent-ink: #03140A; --accent-soft: rgba(48, 209, 88, .2); --good: #4BE07A;
+    --bg: #0A0906;
+    --accent: #FFD60A; --accent-ink: #1F1700; --accent-soft: rgba(255, 214, 10, .2); --good: #FFD60A;
     --c-red: #FF453A; --c-blue: #0A84FF; --c-yellow: #FFD60A; --c-green: #63E6E2; --c-orange: #FF9F0A; --c-pink: #FF375F; --c-grey: #8E8E93;
     --glass: rgba(38, 44, 41, .5); --glass-hi: rgba(52, 58, 55, .66); --glass-lo: rgba(30, 34, 32, .3);
     --glass-edge: rgba(255, 255, 255, .2); --glass-rim: rgba(255, 255, 255, .08);
@@ -707,12 +707,12 @@ body.go::after {
     --raised: rgba(255, 255, 255, .1); --btn: rgba(255, 255, 255, .1);
     --line: rgba(255, 255, 255, .09); --line-strong: rgba(255, 255, 255, .16);
     --ink: #F5F7F6; --ink-2: #C3CAC6; --ink-3: #959E99;
-    --blob-1: rgba(48, 209, 88, .3); --blob-2: rgba(0, 160, 155, .26); --blob-3: rgba(10, 90, 255, .22); --blob-4: rgba(255, 190, 0, .1);
+    --blob-1: rgba(255, 204, 0, .26); --blob-2: rgba(255, 149, 0, .2); --blob-3: rgba(200, 150, 0, .18); --blob-4: rgba(255, 107, 53, .1);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #060807;
-  --accent: #30D158; --accent-ink: #03140A; --accent-soft: rgba(48, 209, 88, .2); --good: #4BE07A;
+  --bg: #0A0906;
+  --accent: #FFD60A; --accent-ink: #1F1700; --accent-soft: rgba(255, 214, 10, .2); --good: #FFD60A;
   --c-red: #FF453A; --c-blue: #0A84FF; --c-yellow: #FFD60A; --c-green: #63E6E2; --c-orange: #FF9F0A; --c-pink: #FF375F; --c-grey: #8E8E93;
   --glass: rgba(38, 44, 41, .5); --glass-hi: rgba(52, 58, 55, .66); --glass-lo: rgba(30, 34, 32, .3);
   --glass-edge: rgba(255, 255, 255, .2); --glass-rim: rgba(255, 255, 255, .08);
@@ -721,7 +721,7 @@ body.go::after {
   --raised: rgba(255, 255, 255, .1); --btn: rgba(255, 255, 255, .1);
   --line: rgba(255, 255, 255, .09); --line-strong: rgba(255, 255, 255, .16);
   --ink: #F5F7F6; --ink-2: #C3CAC6; --ink-3: #959E99;
-  --blob-1: rgba(48, 209, 88, .3); --blob-2: rgba(0, 160, 155, .26); --blob-3: rgba(10, 90, 255, .22); --blob-4: rgba(255, 190, 0, .1);
+  --blob-1: rgba(255, 204, 0, .26); --blob-2: rgba(255, 149, 0, .2); --blob-3: rgba(200, 150, 0, .18); --blob-4: rgba(255, 107, 53, .1);
 }
 
 /* Le fond : de grandes taches de couleur floues qui dérivent lentement, pour que le verre ait quelque chose à réfracter */
@@ -890,7 +890,8 @@ html[data-vt="back"]::view-transition-new(main) { animation-name: vt-in-back; }
 .card.weigh-card .eyebrow { color: #7A5A00; }
 .card.weigh-card p { color: #4A3A08; }
 .card.weigh-card .btn.weigh-btn { background: var(--c-yellow) !important; color: #2E2200 !important; border-color: transparent !important; box-shadow: 0 6px 16px color-mix(in srgb, var(--c-yellow) 45%, transparent); }
-@media (prefers-color-scheme: dark) { .card.weigh-card .eyebrow { color: var(--c-yellow); } .card.weigh-card p { color: inherit; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card.weigh-card .eyebrow { color: var(--c-yellow); } :root:not([data-theme="light"]) .card.weigh-card p { color: inherit; } }
+:root[data-theme="dark"] .card.weigh-card .eyebrow { color: var(--c-yellow); } :root[data-theme="dark"] .card.weigh-card p { color: inherit; }
 </style>
 </head><body>
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -4230,7 +4231,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     const dpr = Math.min(2, window.devicePixelRatio || 1); const W = window.innerWidth; const H = window.innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
     const css = getComputedStyle(document.documentElement);
-    const cols = ['--accent', '--accent', '--ink', '--c-yellow', '--c-blue'].map((k) => css.getPropertyValue(k).trim() || '#1FCF6B');
+    const cols = ['--accent', '--accent', '--ink', '--c-yellow', '--c-blue'].map((k) => css.getPropertyValue(k).trim() || '#FFC400');
     const ps = Array.from({ length: 110 }, (_, i) => {
       const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6; const sp = 7 + Math.random() * 10;
       return { x: W / 2 + (Math.random() - 0.5) * 70, y: H * 0.42, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 4 + Math.random() * 5, rot: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.4, c: cols[i % cols.length], disc: i % 3 === 0 };
