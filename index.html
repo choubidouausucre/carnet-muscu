@@ -1,4 +1,20 @@
-
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carnet">
+<meta name="theme-color" content="#F6F2E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0906" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-jaune.png">
+<link rel="icon" type="image/png" href="icons/icon-192-jaune.png">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>@media (display-mode: standalone){body::before{background:linear-gradient(180deg,rgba(90,62,0,.32),rgba(90,62,0,.08)),color-mix(in srgb,var(--bg) 40%,transparent)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}</style>
+<title>Carnet Charles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Carnet d'entraînement, records et objectifs : méthode Delavier adaptée à la morphologie de Charles.">
 <style>
 /* Layout : une colonne étroite et aérée ; un seul jaune vif pour agir et pour dire « fait » ;
    des anneaux pour tout ce qui se mesure (semaine, repos, score). Onglets fixes en bas. */
@@ -1453,7 +1469,8 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     const program = clone(DEFAULT_PROGRAM);
     program.forEach((d) => { if ((d.dow || []).length > 1) d.pick = d.dow[0]; });
     return {
-      schema: SCHEMA, programVersion: PROGRAM_VERSION, updatedAt: 0,
+      /* 9 et non PROGRAM_VERSION : une installation neuve rejoue les mises à jour v10 et suivantes (charges du 26/11, une seule séance jambes…). */
+      schema: SCHEMA, programVersion: 9, updatedAt: 0,
       profile: { name: 'Charles', heightCm: 173.5, weightKg: 70, age: 21, ageConfirmed: false, bodyFat: null, gym: 'Fitness Park du Chesnay' },
       settings: { restSec: 180, autoRest: true, perExerciseRest: true, sound: true, countBeep: true, haptics: true, theme: 'auto' },
       program,
@@ -1464,6 +1481,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     };
   }
   function emptyMonth() { return { logs: [], body: [], journal: {}, prs: [], health: {}, updatedAt: 0 }; }
+  let FIX_SAVE = false;
   function normalizeCore(c) {
     const d = defaultCore();
     c = c || {};
@@ -1484,7 +1502,9 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
       out.program.forEach((d) => d.exercises.forEach((e) => { if (prs[e.id] != null) e.pr = prs[e.id]; }));
       out.goals = defaultGoals();
       out.profile.goal = 'recompo74';
-      out.programVersion = PROGRAM_VERSION;
+      /* Installation neuve : on part du programme de base et on rejoue les mises à jour v10 et suivantes
+         (charges du 26/11, une seule séance jambes, dos le vendredi…), sinon un nouvel écran d'accueil repart de zéro. */
+      out.programVersion = 9;
       out.updatedAt = Date.now();
     }
     if ((out.programVersion || 1) < 4) {
@@ -1525,6 +1545,13 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
       out.programVersion = 9;
       out.updatedAt = Date.now();
     }
+    /* Réparation du 2/12 : un écran d'accueil installé le 1/12 est parti du programme de base sans les mises à jour v10+
+       (samedi jambes, anciennes charges). Si la séance du samedi est encore active, on rejoue ces mises à jour une fois. */
+    if (!c.fix1202 && (out.programVersion || 1) >= 10) {
+      const j2 = (out.program || []).find((d) => d.id === 'jambes2');
+      if (j2 && !j2.hidden && (j2.dow || []).length) out.programVersion = 9;
+    }
+    out.fix1202 = true;
     if ((out.programVersion || 1) < 11) {
       (out.program || []).forEach((d) => { if (d.id === 'jambes2' && !(d.dow || []).length) d.hidden = true; });
       if (out.programVersion >= 10) { out.programVersion = 11; out.updatedAt = Date.now(); }
@@ -1750,6 +1777,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
         if (o && o.core) {
           const months = {};
           Object.keys(o.months || {}).forEach((k) => { months[k] = normalizeMonth(o.months[k]); });
+          if (o.core && !o.core.fix1202) FIX_SAVE = true;
           return { core: normalizeCore(o.core), months };
         }
       } catch (e) { /* données illisibles : on repart des valeurs par défaut */ }
@@ -4891,6 +4919,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   retargetV13();
   goalsV14();
   render();
+  if (FIX_SAVE) { FIX_SAVE = false; persist(['core']); }
   const topEl = $('.top');
   if (topEl && window.ResizeObserver) new ResizeObserver(() => document.documentElement.style.setProperty('--top-h', `${topEl.offsetHeight}px`)).observe(topEl);
   setInterval(tick, 250);
