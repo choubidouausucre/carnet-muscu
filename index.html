@@ -4,25 +4,25 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carnet">
-<meta name="theme-color" content="#F8F1F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#09080D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EEF6FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#060A0E" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon-rose.png">
-<link rel="icon" type="image/png" href="icons/icon-192-rose.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-ciel.png">
+<link rel="icon" type="image/png" href="icons/icon-192-ciel.png">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<style>@media (display-mode: standalone){body::before{background:linear-gradient(180deg,rgba(120,30,80,.22),rgba(40,110,160,.06)),color-mix(in srgb,var(--bg) 40%,transparent)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}</style>
+<style>@media (display-mode: standalone){body::before{background:linear-gradient(180deg,rgba(10,70,110,.22),rgba(10,70,110,.05)),color-mix(in srgb,var(--bg) 40%,transparent)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}</style>
 <title>Carnet Charles</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Carnet d'entraînement, records et objectifs : méthode Delavier adaptée à la morphologie de Charles.">
 <style>
-/* Layout : une colonne étroite et aérée ; du rose pour agir, du bleu ciel pour guider et pour dire « fait » ;
+/* Layout : une colonne étroite et aérée ; un seul bleu ciel pour agir, guider et dire « fait » et pour dire « fait » ;
    des anneaux pour tout ce qui se mesure (semaine, repos, score). Onglets fixes en bas. */
 :root {
   --bg: #FFFFFF; --surface: #F4F6F5; --surface-2: #EAEEEC; --sunken: #E1E6E3; --raised: #FFFFFF; --btn: #EEF1EF;
   --ink: #101513; --ink-2: #47514C; --ink-3: #66706B;
   --line: #E6EAE8; --line-strong: #D3DAD6;
-  --accent: #FF3D8B; --accent-ink: #FFFFFF; --accent-soft: #FFE3EF;
+  --accent: #4CC2F5; --accent-ink: #03263A; --accent-soft: #DDF3FD;
   --good: #0A7FBF; --warn: #B5560A; --bad: #D4283A;
   /* une pastille de couleur par séance */
   --c-red: #FF453A; --c-blue: #0A84FF; --c-yellow: #F2B200; --c-green: #12A594; --c-orange: #FF8A1F; --c-pink: #F0508F; --c-grey: #A7AFAB;
@@ -39,7 +39,7 @@
     --bg: #0A0C0B; --surface: #141816; --surface-2: #1D2320; --sunken: #262D29; --raised: #232A26; --btn: #1A1F1D;
     --ink: #F2F6F4; --ink-2: #B5BFBA; --ink-3: #8C9691;
     --line: #212724; --line-strong: #323A36;
-    --accent: #FF6FAE; --accent-ink: #2A0614; --accent-soft: #3A1426;
+    --accent: #64D2FF; --accent-ink: #03202E; --accent-soft: #0E2A38;
     --good: #7FD4FF; --warn: #FFA24A; --bad: #FF6B6B;
     --c-red: #FF6961; --c-blue: #409CFF; --c-yellow: #FFD426; --c-green: #2DD4BF; --c-orange: #FFA24A; --c-pink: #FF6FA8; --c-grey: #6E7873;
     --m-pecs: #FF6FA8; --m-abdos: #D8C24A; --m-dos: #6AA5FF; --m-epaules: #B197FF; --m-bras: #FFB648; --m-jambes: #3FD0D0; --m-cardio: #6E7873;
@@ -51,7 +51,7 @@
   --bg: #0A0C0B; --surface: #141816; --surface-2: #1D2320; --sunken: #262D29; --raised: #232A26; --btn: #1A1F1D;
   --ink: #F2F6F4; --ink-2: #B5BFBA; --ink-3: #8C9691;
   --line: #212724; --line-strong: #323A36;
-  --accent: #FF6FAE; --accent-ink: #2A0614; --accent-soft: #3A1426;
+  --accent: #64D2FF; --accent-ink: #03202E; --accent-soft: #0E2A38;
   --good: #7FD4FF; --warn: #FFA24A; --bad: #FF6B6B;
   --c-red: #FF6961; --c-blue: #409CFF; --c-yellow: #FFD426; --c-green: #2DD4BF; --c-orange: #FFA24A; --c-pink: #FF6FA8; --c-grey: #6E7873;
   --m-pecs: #FF6FA8; --m-abdos: #D8C24A; --m-dos: #6AA5FF; --m-epaules: #B197FF; --m-bras: #FFB648; --m-jambes: #3FD0D0; --m-cardio: #6E7873;
@@ -681,24 +681,24 @@ body.go::after {
 :root {
   --f-display: -apple-system, "SF Pro Display", BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --f-body: -apple-system, "SF Pro Text", BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --bg: #F8F1F7;
-  --accent: #FF3D8B; --accent-ink: #FFFFFF; --accent-soft: rgba(255, 61, 139, .15); --good: #0A7FBF; --sky: #5AC8FA; --sky-soft: rgba(90, 200, 250, .2);
+  --bg: #EEF6FB;
+  --accent: #4CC2F5; --accent-ink: #03263A; --accent-soft: rgba(76, 194, 245, .18); --good: #0A7FBF; --sky: #5AC8FA; --sky-soft: rgba(90, 200, 250, .2);
   --c-red: #FF3B30; --c-blue: #007AFF; --c-yellow: #FFCC00; --c-green: #00C7BE; --c-orange: #FF9500; --c-pink: #FF2D55; --c-grey: #8E8E93;
   --glass: rgba(255, 255, 255, .56); --glass-hi: rgba(255, 255, 255, .74); --glass-lo: rgba(255, 255, 255, .34);
   --glass-edge: rgba(255, 255, 255, .85); --glass-rim: rgba(255, 255, 255, .55);
-  --glass-shadow: 0 10px 34px -12px rgba(70, 30, 60, .2), 0 2px 6px -2px rgba(40, 40, 80, .08);
+  --glass-shadow: 0 10px 34px -12px rgba(20, 50, 80, .2), 0 2px 6px -2px rgba(20, 50, 80, .08);
   --glass-blur: saturate(190%) blur(26px);
   --surface: var(--glass); --surface-2: rgba(120, 130, 125, .12); --sunken: rgba(120, 130, 125, .18);
   --raised: rgba(255, 255, 255, .62); --btn: rgba(255, 255, 255, .5);
   --line: rgba(60, 70, 65, .12); --line-strong: rgba(60, 70, 65, .2);
   --ink: #0B0F0D; --ink-2: #3C4440; --ink-3: #5F6864;
-  --blob-1: rgba(255, 92, 160, .38); --blob-2: rgba(90, 200, 250, .42); --blob-3: rgba(255, 170, 210, .34); --blob-4: rgba(140, 215, 255, .3);
+  --blob-1: rgba(90, 200, 250, .42); --blob-2: rgba(130, 220, 255, .36); --blob-3: rgba(60, 160, 240, .26); --blob-4: rgba(190, 235, 255, .5);
   --r: 26px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #09080D;
-    --accent: #FF6FAE; --accent-ink: #2A0614; --accent-soft: rgba(255, 111, 174, .2); --good: #7FD4FF; --sky: #64D2FF; --sky-soft: rgba(100, 210, 255, .18);
+    --bg: #060A0E;
+    --accent: #64D2FF; --accent-ink: #03202E; --accent-soft: rgba(100, 210, 255, .2); --good: #7FD4FF; --sky: #64D2FF; --sky-soft: rgba(100, 210, 255, .18);
     --c-red: #FF453A; --c-blue: #0A84FF; --c-yellow: #FFD60A; --c-green: #63E6E2; --c-orange: #FF9F0A; --c-pink: #FF375F; --c-grey: #8E8E93;
     --glass: rgba(38, 44, 41, .5); --glass-hi: rgba(52, 58, 55, .66); --glass-lo: rgba(30, 34, 32, .3);
     --glass-edge: rgba(255, 255, 255, .2); --glass-rim: rgba(255, 255, 255, .08);
@@ -707,12 +707,12 @@ body.go::after {
     --raised: rgba(255, 255, 255, .1); --btn: rgba(255, 255, 255, .1);
     --line: rgba(255, 255, 255, .09); --line-strong: rgba(255, 255, 255, .16);
     --ink: #F5F7F6; --ink-2: #C3CAC6; --ink-3: #959E99;
-    --blob-1: rgba(255, 60, 140, .26); --blob-2: rgba(60, 170, 240, .26); --blob-3: rgba(180, 60, 130, .18); --blob-4: rgba(80, 190, 255, .14);
+    --blob-1: rgba(60, 170, 240, .28); --blob-2: rgba(40, 120, 200, .22); --blob-3: rgba(90, 200, 250, .16); --blob-4: rgba(20, 80, 160, .18);
   }
 }
 :root[data-theme="dark"] {
-  --bg: #09080D;
-  --accent: #FF6FAE; --accent-ink: #2A0614; --accent-soft: rgba(255, 111, 174, .2); --good: #7FD4FF; --sky: #64D2FF; --sky-soft: rgba(100, 210, 255, .18);
+  --bg: #060A0E;
+  --accent: #64D2FF; --accent-ink: #03202E; --accent-soft: rgba(100, 210, 255, .2); --good: #7FD4FF; --sky: #64D2FF; --sky-soft: rgba(100, 210, 255, .18);
   --c-red: #FF453A; --c-blue: #0A84FF; --c-yellow: #FFD60A; --c-green: #63E6E2; --c-orange: #FF9F0A; --c-pink: #FF375F; --c-grey: #8E8E93;
   --glass: rgba(38, 44, 41, .5); --glass-hi: rgba(52, 58, 55, .66); --glass-lo: rgba(30, 34, 32, .3);
   --glass-edge: rgba(255, 255, 255, .2); --glass-rim: rgba(255, 255, 255, .08);
@@ -721,7 +721,7 @@ body.go::after {
   --raised: rgba(255, 255, 255, .1); --btn: rgba(255, 255, 255, .1);
   --line: rgba(255, 255, 255, .09); --line-strong: rgba(255, 255, 255, .16);
   --ink: #F5F7F6; --ink-2: #C3CAC6; --ink-3: #959E99;
-  --blob-1: rgba(255, 60, 140, .26); --blob-2: rgba(60, 170, 240, .26); --blob-3: rgba(180, 60, 130, .18); --blob-4: rgba(80, 190, 255, .14);
+  --blob-1: rgba(60, 170, 240, .28); --blob-2: rgba(40, 120, 200, .22); --blob-3: rgba(90, 200, 250, .16); --blob-4: rgba(20, 80, 160, .18);
 }
 
 /* Le fond : de grandes taches de couleur floues qui dérivent lentement, pour que le verre ait quelque chose à réfracter */
@@ -886,11 +886,11 @@ html[data-vt="back"]::view-transition-new(main) { animation-name: vt-in-back; }
   ::view-transition-old(main), ::view-transition-new(main) { animation: none; }
 }
 
-/* Rose et bleu ciel : le rose pour agir et dire « fait », le bleu ciel pour guider (onglet actif, liens, progression). */
+/* Bleu ciel partout : un ton vif pour agir, un ton profond pour le texte. */
 .tab-ind { background: var(--sky-soft) !important; box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 0 0 1px color-mix(in srgb, var(--sky) 35%, transparent) !important; }
 .tab[aria-current="page"], .link, a, .hero .eyebrow, .q-go, .mv-n { color: var(--good); }
-.step-prog i, .restbar-fill, .bar > i { background: linear-gradient(90deg, var(--sky), var(--accent)); }
-.hero { background: linear-gradient(150deg, var(--glass-hi), color-mix(in srgb, var(--accent) 12%, var(--glass)) 45%, color-mix(in srgb, var(--sky) 18%, var(--glass-lo))); }
+.step-prog i, .restbar-fill, .bar > i { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, #fff), var(--accent)); }
+.hero { background: linear-gradient(150deg, var(--glass-hi), color-mix(in srgb, var(--accent) 14%, var(--glass)) 45%, color-mix(in srgb, var(--accent) 22%, var(--glass-lo))); }
 .hero-ring .track { stroke: var(--sky-soft); }
 .timer-pill.running { background: var(--sky-soft); color: var(--good); }
 /* Rappel de pesée : en bleu ciel */
@@ -4263,7 +4263,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     const dpr = Math.min(2, window.devicePixelRatio || 1); const W = window.innerWidth; const H = window.innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.scale(dpr, dpr);
     const css = getComputedStyle(document.documentElement);
-    const cols = ['--accent', '--accent', '--sky', '--sky', '--ink'].map((k) => css.getPropertyValue(k).trim() || '#FF3D8B');
+    const cols = ['--accent', '--accent', '--sky', '--good', '--ink'].map((k) => css.getPropertyValue(k).trim() || '#4CC2F5');
     const ps = Array.from({ length: 110 }, (_, i) => {
       const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.6; const sp = 7 + Math.random() * 10;
       return { x: W / 2 + (Math.random() - 0.5) * 70, y: H * 0.42, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 4 + Math.random() * 5, rot: Math.random() * 6.3, vr: (Math.random() - 0.5) * 0.4, c: cols[i % cols.length], disc: i % 3 === 0 };
