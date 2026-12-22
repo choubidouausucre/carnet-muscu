@@ -5,10 +5,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carnet">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#070A0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon-ciel.png">
-<link rel="icon" type="image/png" href="icons/icon-192-ciel.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-rouge.png">
+<link rel="icon" type="image/png" href="icons/icon-192-rouge.png">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Carnet Charles</title>
@@ -1004,6 +1004,169 @@ html[data-vt="back"]::view-transition-new(main) { animation-name: vt-in-back; }
   .view.enter > *, .view.enter[data-anim] > * { animation: v2-fade .2s ease backwards !important; }
   @keyframes v2-fade { from { opacity: 0; } }
 }
+/* ======================================================================
+   Suisse sport : blanc pur, noir, un seul rouge pour agir. Blocs pleine largeur bord à bord,
+   angles droits, titres énormes et serrés, filets noirs pour séparer. Plus aucune carte arrondie.
+   ====================================================================== */
+:root {
+  --f-display: -apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --f-body: -apple-system, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --f-num: -apple-system, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --bg: #FFFFFF; --surface: #F2F2F2; --surface-2: #E4E4E4; --sunken: #D6D6D6; --raised: #FFFFFF; --btn: #F2F2F2;
+  --ink: #0A0A0A; --ink-2: #333333; --ink-3: #666666;
+  --line: #E2E2E2; --line-strong: #0A0A0A;
+  --accent: #E8202A; --accent-ink: #FFFFFF; --accent-soft: #FDE6E6; --good: #C8141E; --sky: #E8202A; --sky-soft: #FDE6E6;
+  --warn: #B34700; --bad: #C8141E;
+  --hero-bg: #E8202A; --hero-ink: #FFFFFF; --hero-ink-2: rgba(255, 255, 255, .88); --hero-ink-3: rgba(255, 255, 255, .72); --hero-raised: rgba(0, 0, 0, .16); --hero-good: #FFFFFF;
+  --shadow: 0 0 0 2px #0A0A0A;
+  --r: 0px; --r-sm: 0px;
+  --gut: max(20px, env(safe-area-inset-left, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000; --surface: #121212; --surface-2: #1F1F1F; --sunken: #2B2B2B; --raised: #000000; --btn: #1A1A1A;
+    --ink: #FFFFFF; --ink-2: #CFCFCF; --ink-3: #9A9A9A;
+    --line: #222222; --line-strong: #FFFFFF;
+    --accent: #FF3B30; --accent-ink: #FFFFFF; --accent-soft: #3A0E0C; --good: #FF6259; --sky: #FF3B30; --sky-soft: #3A0E0C;
+    --warn: #FF9F45; --bad: #FF6259;
+    --hero-bg: #FF3B30; --hero-raised: rgba(0, 0, 0, .2);
+    --shadow: 0 0 0 2px #FFFFFF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000000; --surface: #121212; --surface-2: #1F1F1F; --sunken: #2B2B2B; --raised: #000000; --btn: #1A1A1A;
+  --ink: #FFFFFF; --ink-2: #CFCFCF; --ink-3: #9A9A9A;
+  --line: #222222; --line-strong: #FFFFFF;
+  --accent: #FF3B30; --accent-ink: #FFFFFF; --accent-soft: #3A0E0C; --good: #FF6259; --sky: #FF3B30; --sky-soft: #3A0E0C;
+  --warn: #FF9F45; --bad: #FF6259;
+  --hero-bg: #FF3B30; --hero-raised: rgba(0, 0, 0, .2);
+  --shadow: 0 0 0 2px #FFFFFF;
+  color-scheme: dark;
+}
+
+/* Angles droits partout */
+.card, .hero, .tile, .step-card, .mv, .swap-now, .sub-block, .ex-last, .tip, .notice, .sheet, .toast, .btn, .chip, .seg, .seg button, .tag, .mchip, .eqchip, .facts span, .input, .icon-btn, .timer-pill, .stepper button, .rir button, .rpe-btn, .choice, .day b, .cal .c, .shortcuts button, .rest-nudge button, .pr-btn, .alert-ico, .story-img, .pr-flash, .toast-undo, .foot-links button, .src, .step-kind, .swap-n, .kp .ico, .bar, .bar > i, .step-prog, .step-prog i, .restbar-track, .restbar-fill, .bal .track, .bal .fill, .tile .bar { border-radius: 0 !important; }
+.check, .switch, .switch::after, .plate, .mdot, .live-dot, .sync-dot { border-radius: 50%; }
+.switch { border-radius: 999px !important; } .switch::after { border-radius: 50% !important; }
+
+/* Blocs pleine largeur : chaque bloc touche les deux bords de l'écran */
+.view > .hero, .view > .sec > .card, .view > .sec > .tiles, .view > details.card, .view > .card, .view > .step, .view > .step-card,
+.view > .sec > .alerts, .view > .sec > .list-card, .view > .sec > .grid2 {
+  margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut);
+}
+.view { gap: 0; padding-top: 0; }
+.view > * + * { margin-top: 0; }
+.view > .sec { padding-block: 26px 0; gap: 14px; border-top: 2px solid var(--line-strong); margin-top: 26px; }
+.view > .sec:first-of-type { margin-top: 26px; }
+.card { background: var(--surface); padding-block: 18px; }
+.view > .sec > .card + .card, .view > .sec > .stack > .card + .card { border-top: 1px solid var(--line); }
+
+/* Titres : énormes, serrés, noirs */
+.page-head { padding-top: 10px; padding-bottom: 18px; }
+.page-head h1, .home-head h1 { font-family: var(--f-display); font-size: clamp(40px, 12vw, 52px); font-weight: 800; letter-spacing: -.045em; line-height: .95; }
+.home-head { padding: 10px 0 18px; gap: 6px; }
+.home-head .eyebrow, .page-head p { font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.sec-h h2 { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.sec-h .link { font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.eyebrow { letter-spacing: .02em; }
+
+/* Bloc du jour : bande rouge bord à bord */
+.hero { padding-block: 26px 22px; background: var(--hero-bg); }
+.hero .eyebrow { color: #fff; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 12.5px; }
+.hero h1 { font-size: clamp(36px, 11vw, 46px); font-weight: 800; letter-spacing: -.04em; line-height: .98; margin: 10px 0 10px; }
+.hero p { color: var(--hero-ink-2); }
+.hero p b { color: #fff; }
+.hero .btn.primary { background: #fff; color: var(--hero-bg); }
+.hero .btn:not(.primary) { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.hero .hero-ring .track { stroke: rgba(255, 255, 255, .25); }
+.hero .hero-ring .prog { stroke: #fff; }
+.hero .live-dot { background: #fff; }
+.hero .plate { box-shadow: 0 0 0 2px #fff; }
+.hero-week { border-top: 2px solid rgba(255, 255, 255, .35); }
+.hero-week .day { color: var(--hero-ink-3); }
+.hero-week .day b { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .45); color: #fff; }
+.hero-week .day.today b { background: #fff; color: var(--hero-bg); box-shadow: none; }
+.hero-week .day.done b { background: #0A0A0A; color: #fff; box-shadow: none; }
+
+/* Boutons : rectangles pleins, libellés en capitales */
+.btn { min-height: 48px; font-weight: 700; letter-spacing: .02em; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn:not(.primary):not(.ghost):not(.danger-fill):not(.dark) { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
+.card .btn:not(.primary):not(.dark):not(.ghost):not(.danger-fill), .sheet .btn:not(.primary):not(.dark):not(.ghost):not(.danger-fill) { background: transparent; }
+.big-btn { min-height: 64px; font-size: 18px; text-transform: uppercase; letter-spacing: .06em; }
+.chip { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); font-weight: 600; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); padding: 0; gap: 0; }
+.seg button { padding: 10px 12px; font-weight: 600; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); box-shadow: none; }
+.icon-btn, .timer-pill { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.timer-pill.running { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.tag { background: var(--surface-2); font-weight: 600; }
+
+/* À faire : lignes séparées par des filets, sans icône ronde */
+.alerts { padding-block: 0; }
+.alert-row { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.alert-ico { background: transparent; width: 26px; height: 26px; color: var(--accent); }
+.alerts .alert-row b { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+
+/* Mes chiffres : grille de cases séparées par des filets, bord à bord */
+.tiles { gap: 1px; background: var(--line); padding-inline: 0 !important; border-block: 1px solid var(--line); }
+.tile { background: var(--bg); padding: 18px var(--gut) 20px; }
+.tiles .tile:nth-child(odd) { padding-right: 14px; }
+.tiles .tile:nth-child(even) { padding-left: 16px; }
+.tile-k { text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; font-weight: 700; }
+.tile-v { font-size: 40px; font-weight: 800; letter-spacing: -.04em; }
+.tile .bar { height: 4px; background: var(--surface-2); }
+.tile .bar > i { background: var(--accent); }
+.tip-line { border-top: 2px solid var(--line-strong); background: var(--bg) !important; margin-top: 26px !important; }
+.foot-links { padding-block: 18px 8px; }
+.foot-links button { box-shadow: none; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; font-weight: 700; }
+
+/* Semaine, chiffres, anneaux */
+.day b { background: var(--surface); }
+.day.today b { background: var(--ink); color: var(--bg); }
+.day.done b { background: var(--accent); color: var(--accent-ink); }
+.stat .v, .num-h { font-weight: 800; letter-spacing: -.04em; }
+.ring .prog, .rest-ring .prog { stroke: var(--accent); stroke-linecap: butt; }
+.score-ring .fg.good, .mini-ring .fg.good { stroke: var(--accent); }
+
+/* Séance : bande grise bord à bord, nom de l'exercice en très grand */
+.step-card { background: var(--surface); padding-block: 24px; }
+.step-name { font-size: clamp(32px, 10vw, 42px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.step-kind { background: var(--ink); color: var(--bg); text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; }
+.stepper button { background: var(--bg) !important; box-shadow: inset 0 0 0 2px var(--ink); font-weight: 600; }
+.stepper .input { font-size: 40px; font-weight: 800; letter-spacing: -.04em; }
+.step-prog { height: 4px; } .step-prog i { background: var(--accent); }
+.view > .step > .btn.big-btn, .step > .btn.block.big-btn { margin-inline: calc(-1 * var(--gut)); width: calc(100% + 2 * var(--gut)); }
+.btn.morph { margin-inline: auto !important; }
+.rest-time { font-weight: 800; letter-spacing: -.05em; }
+
+/* Barre d'onglets : filet noir épais, onglet actif signalé par une barre rouge en haut */
+.tabs { border-top: 2px solid var(--line-strong); }
+.tabs-inner { padding: 0; }
+.tab-ind { top: -2px; bottom: auto; height: 4px; }
+.tab-ind::after { width: 100%; height: 4px; background: var(--accent); }
+.tab { text-transform: uppercase; letter-spacing: .06em; font-size: 10.5px; font-weight: 700; }
+.tab[aria-current="page"] { color: var(--ink); }
+.tab[aria-current="page"] svg { fill: none; color: var(--accent); }
+
+/* Feuilles : bloc plein, filet noir en haut */
+.sheet { box-shadow: 0 -2px 0 var(--line-strong); }
+.grabber { border-radius: 0; height: 4px; background: var(--ink); }
+.sheet-head h2 { font-size: 30px; font-weight: 800; letter-spacing: -.035em; }
+.toast { background: var(--ink); color: var(--bg); }
+.pr-flash { background: var(--accent); color: #fff; }
+.pr-flash .pr-k, .pr-flash .pr-n { color: rgba(255, 255, 255, .9); }
+.pr-flash b { font-size: 64px; }
+.okburst { border-radius: 0; background: var(--accent); color: #fff; }
+.card.legs-card, .card.weigh-card { background: var(--surface); }
+.top { border-bottom: 0; }
+.top.scrolled { box-shadow: 0 2px 0 var(--line-strong); }
+.logo .lg-track { stroke: var(--surface-2); } .logo .lg-ring { stroke: var(--accent); stroke-linecap: butt; }
+.step > .step-card, .step > .card, .rest-screen > .card, .rest-screen > .next-card { margin-inline: calc(-1 * var(--gut)); padding-inline: var(--gut); }
+.rest-actions .btn { font-size: 14px; letter-spacing: .03em; text-transform: uppercase; }
+.rest-nudge button { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line-strong); }
 </style>
 </head><body>
 <div class="app">
