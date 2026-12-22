@@ -1,7 +1,7 @@
 {
   "name": "Carnet Charles",
   "short_name": "Carnet",
-  "description": "Séances, records, chrono et objectifs, méthode Delavier.",
+  "description": "Séances, records, repos et objectifs.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
@@ -10,17 +10,17 @@
   "theme_color": "#FFFFFF",
   "icons": [
     {
-      "src": "icons/icon-192-rouge.png",
+      "src": "icons/icon-192-onde.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icons/icon-512-rouge.png",
+      "src": "icons/icon-512-onde.png",
       "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "icons/icon-512-rouge.png",
+      "src": "icons/icon-512-onde.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
