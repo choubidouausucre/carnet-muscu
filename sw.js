@@ -1,5 +1,5 @@
 // Garde l'appli dans le téléphone : elle s'ouvre tout de suite, même sans réseau (salle en sous-sol).
-const CACHE = 'carnet-20261222091118';
+const CACHE = 'carnet-20261222091715';
 const SHELL = ['./', './archivo.woff2', './manifest.webmanifest', './icons/icon-192-onde.png', './icons/apple-touch-icon-onde.png'];
 const fresh = (u) => new Request(u, { cache: 'reload' });
 self.addEventListener('install', (e) => {
