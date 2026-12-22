@@ -4,14 +4,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carnet">
-<meta name="theme-color" content="#EEF6FB" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#060A0E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#070A0D" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-ciel.png">
 <link rel="icon" type="image/png" href="icons/icon-192-ciel.png">
 <meta name="robots" content="noindex, nofollow">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<style>@media (display-mode: standalone){body::before{background:linear-gradient(180deg,rgba(10,70,110,.22),rgba(10,70,110,.05)),color-mix(in srgb,var(--bg) 40%,transparent)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}}</style>
 <title>Carnet Charles</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Carnet d'entraînement, records et objectifs : méthode Delavier adaptée à la morphologie de Charles.">
@@ -144,7 +143,6 @@ h1, h2, h3 { text-wrap: balance; margin: 0; }
 .tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
   background: color-mix(in srgb, var(--bg) 88%, transparent);
-  -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   padding-left: max(8px, env(safe-area-inset-left, 0px));
@@ -675,141 +673,125 @@ body.go::after {
 }
 
 /* ======================================================================
-   Liquid Glass (Apple, iOS 26) : surfaces de verre translucide posées sur un fond coloré flou,
-   bord lumineux en haut, ombre douce ; barre d'onglets en capsule flottante ; polices système Apple.
+   Sport net : fond blanc franc, cartes pleines sans flou ni reflet, gros chiffres arrondis,
+   un seul bleu ciel pour agir. Le bloc du jour est foncé pour sortir du lot, comme un écran de montre.
    ====================================================================== */
 :root {
   --f-display: -apple-system, "SF Pro Display", BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
   --f-body: -apple-system, "SF Pro Text", BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
-  --bg: #EEF6FB;
-  --accent: #4CC2F5; --accent-ink: #03263A; --accent-soft: rgba(76, 194, 245, .18); --good: #0A7FBF; --sky: #5AC8FA; --sky-soft: rgba(90, 200, 250, .2);
-  --c-red: #FF3B30; --c-blue: #007AFF; --c-yellow: #FFCC00; --c-green: #00C7BE; --c-orange: #FF9500; --c-pink: #FF2D55; --c-grey: #8E8E93;
-  --glass: rgba(255, 255, 255, .56); --glass-hi: rgba(255, 255, 255, .74); --glass-lo: rgba(255, 255, 255, .34);
-  --glass-edge: rgba(255, 255, 255, .85); --glass-rim: rgba(255, 255, 255, .55);
-  --glass-shadow: 0 10px 34px -12px rgba(20, 50, 80, .2), 0 2px 6px -2px rgba(20, 50, 80, .08);
-  --glass-blur: saturate(190%) blur(26px);
-  --surface: var(--glass); --surface-2: rgba(120, 130, 125, .12); --sunken: rgba(120, 130, 125, .18);
-  --raised: rgba(255, 255, 255, .62); --btn: rgba(255, 255, 255, .5);
-  --line: rgba(60, 70, 65, .12); --line-strong: rgba(60, 70, 65, .2);
-  --ink: #0B0F0D; --ink-2: #3C4440; --ink-3: #5F6864;
-  --blob-1: rgba(90, 200, 250, .42); --blob-2: rgba(130, 220, 255, .36); --blob-3: rgba(60, 160, 240, .26); --blob-4: rgba(190, 235, 255, .5);
-  --r: 26px;
+  --f-num: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --bg: #FFFFFF; --surface: #F1F5F8; --surface-2: #E4EBF1; --sunken: #DAE3EA; --raised: #FFFFFF; --btn: #EAF0F5;
+  --ink: #0A1218; --ink-2: #3F4C57; --ink-3: #5C6975;
+  --line: #E2E8EE; --line-strong: #CCD5DD;
+  --accent: #4CC2F5; --accent-ink: #03263A; --accent-soft: #DDF2FC; --good: #0A78B4; --sky: #4CC2F5; --sky-soft: #DDF2FC;
+  --warn: #B5560A; --bad: #D4283A;
+  --c-red: #FF3B30; --c-blue: #007AFF; --c-yellow: #E0A800; --c-green: #00A99F; --c-orange: #FF9500; --c-pink: #FF2D55; --c-grey: #8E8E93;
+  --hero-bg: #0A1218; --hero-ink: #F4F8FB; --hero-ink-2: #B7C4CF; --hero-ink-3: #8C9AA6; --hero-raised: rgba(255, 255, 255, .1); --hero-good: #7FD4FF;
+  --shadow: 0 20px 50px -18px rgba(10, 18, 24, .3);
+  --r: 22px; --r-sm: 14px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #060A0E;
-    --accent: #64D2FF; --accent-ink: #03202E; --accent-soft: rgba(100, 210, 255, .2); --good: #7FD4FF; --sky: #64D2FF; --sky-soft: rgba(100, 210, 255, .18);
+    --bg: #070A0D; --surface: #12181E; --surface-2: #1C242C; --sunken: #26303A; --raised: #1A2229; --btn: #1A2229;
+    --ink: #F4F7FA; --ink-2: #B9C3CC; --ink-3: #8D98A3;
+    --line: #1E262E; --line-strong: #2C3741;
+    --accent: #64D2FF; --accent-ink: #03202E; --accent-soft: #0C2A3A; --good: #7FD4FF; --sky: #64D2FF; --sky-soft: #0C2A3A;
+    --warn: #FFA24A; --bad: #FF6B6B;
     --c-red: #FF453A; --c-blue: #0A84FF; --c-yellow: #FFD60A; --c-green: #63E6E2; --c-orange: #FF9F0A; --c-pink: #FF375F; --c-grey: #8E8E93;
-    --glass: rgba(38, 44, 41, .5); --glass-hi: rgba(52, 58, 55, .66); --glass-lo: rgba(30, 34, 32, .3);
-    --glass-edge: rgba(255, 255, 255, .2); --glass-rim: rgba(255, 255, 255, .08);
-    --glass-shadow: 0 14px 40px -14px rgba(0, 0, 0, .7), 0 2px 6px -2px rgba(0, 0, 0, .4);
-    --surface: var(--glass); --surface-2: rgba(255, 255, 255, .08); --sunken: rgba(255, 255, 255, .12);
-    --raised: rgba(255, 255, 255, .1); --btn: rgba(255, 255, 255, .1);
-    --line: rgba(255, 255, 255, .09); --line-strong: rgba(255, 255, 255, .16);
-    --ink: #F5F7F6; --ink-2: #C3CAC6; --ink-3: #959E99;
-    --blob-1: rgba(60, 170, 240, .28); --blob-2: rgba(40, 120, 200, .22); --blob-3: rgba(90, 200, 250, .16); --blob-4: rgba(20, 80, 160, .18);
+    --hero-bg: #12222E; --hero-ink: #F4F8FB; --hero-ink-2: #B7C4CF; --hero-ink-3: #8C9AA6; --hero-raised: rgba(255, 255, 255, .09); --hero-good: #7FD4FF;
+    --shadow: 0 20px 50px -16px rgba(0, 0, 0, .75);
+    color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #060A0E;
-  --accent: #64D2FF; --accent-ink: #03202E; --accent-soft: rgba(100, 210, 255, .2); --good: #7FD4FF; --sky: #64D2FF; --sky-soft: rgba(100, 210, 255, .18);
+  --bg: #070A0D; --surface: #12181E; --surface-2: #1C242C; --sunken: #26303A; --raised: #1A2229; --btn: #1A2229;
+  --ink: #F4F7FA; --ink-2: #B9C3CC; --ink-3: #8D98A3;
+  --line: #1E262E; --line-strong: #2C3741;
+  --accent: #64D2FF; --accent-ink: #03202E; --accent-soft: #0C2A3A; --good: #7FD4FF; --sky: #64D2FF; --sky-soft: #0C2A3A;
+  --warn: #FFA24A; --bad: #FF6B6B;
   --c-red: #FF453A; --c-blue: #0A84FF; --c-yellow: #FFD60A; --c-green: #63E6E2; --c-orange: #FF9F0A; --c-pink: #FF375F; --c-grey: #8E8E93;
-  --glass: rgba(38, 44, 41, .5); --glass-hi: rgba(52, 58, 55, .66); --glass-lo: rgba(30, 34, 32, .3);
-  --glass-edge: rgba(255, 255, 255, .2); --glass-rim: rgba(255, 255, 255, .08);
-  --glass-shadow: 0 14px 40px -14px rgba(0, 0, 0, .7), 0 2px 6px -2px rgba(0, 0, 0, .4);
-  --surface: var(--glass); --surface-2: rgba(255, 255, 255, .08); --sunken: rgba(255, 255, 255, .12);
-  --raised: rgba(255, 255, 255, .1); --btn: rgba(255, 255, 255, .1);
-  --line: rgba(255, 255, 255, .09); --line-strong: rgba(255, 255, 255, .16);
-  --ink: #F5F7F6; --ink-2: #C3CAC6; --ink-3: #959E99;
-  --blob-1: rgba(60, 170, 240, .28); --blob-2: rgba(40, 120, 200, .22); --blob-3: rgba(90, 200, 250, .16); --blob-4: rgba(20, 80, 160, .18);
+  --hero-bg: #12222E; --hero-ink: #F4F8FB; --hero-ink-2: #B7C4CF; --hero-ink-3: #8C9AA6; --hero-raised: rgba(255, 255, 255, .09); --hero-good: #7FD4FF;
+  --shadow: 0 20px 50px -16px rgba(0, 0, 0, .75);
+  color-scheme: dark;
 }
 
-/* Le fond : de grandes taches de couleur floues qui dérivent lentement, pour que le verre ait quelque chose à réfracter */
-.bgfx { position: fixed; inset: -20vmax; z-index: -1; pointer-events: none; filter: blur(60px); }
-.bgfx i { position: absolute; border-radius: 50%; animation: drift 38s ease-in-out infinite alternate; }
-.bgfx i:nth-child(1) { width: 70vmax; height: 70vmax; left: -6vmax; top: -10vmax; background: var(--blob-1); }
-.bgfx i:nth-child(2) { width: 60vmax; height: 60vmax; right: -8vmax; top: 18vmax; background: var(--blob-2); animation-duration: 46s; animation-delay: -12s; }
-.bgfx i:nth-child(3) { width: 64vmax; height: 64vmax; left: 4vmax; bottom: -14vmax; background: var(--blob-3); animation-duration: 52s; animation-delay: -24s; }
-.bgfx i:nth-child(4) { width: 40vmax; height: 40vmax; right: 14vmax; bottom: 10vmax; background: var(--blob-4); animation-duration: 42s; animation-delay: -6s; }
-@keyframes drift { 50% { transform: translate(6vmax, 4vmax) scale(1.08); } 100% { transform: translate(-4vmax, 8vmax) scale(.95); } }
+/* Surfaces pleines : ni flou, ni reflet, ni bordure */
+.card, .step-card, .shortcuts button, .mv, .swap-now { background: var(--surface); border: 0; box-shadow: none; }
+.card .card, .sheet .card { background: var(--raised); }
+.sheet .card .card { background: var(--surface); }
+.step-card { border-radius: 26px; }
 
-/* Le verre */
-.card, .step-card, .hero, .shortcuts button, .mv, .swap-now, .tabs-inner, .sheet, .toast, .timer-pill, .icon-btn, .btn:not(.primary):not(.ghost):not(.danger-fill):not(.dark), .chip, .seg, .rest-nudge button, .stepper button, .rir button, .rpe-btn, .choice, .day b {
-  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+/* Bloc du jour : foncé, chiffres blancs, anneau bleu ciel */
+.hero {
+  --ink: var(--hero-ink); --ink-2: var(--hero-ink-2); --ink-3: var(--hero-ink-3); --raised: var(--hero-raised); --btn: var(--hero-raised); --good: var(--hero-good);
+  background: var(--hero-bg); color: var(--ink); border-radius: 28px;
 }
-.card, .step-card, .hero, .shortcuts button, .mv, .swap-now {
-  background: linear-gradient(160deg, var(--glass-hi), var(--glass) 38%, var(--glass-lo));
-  border: 1px solid var(--glass-rim);
-  box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 -1px 0 var(--glass-rim), var(--glass-shadow);
-}
-.card .card, .sheet .card { box-shadow: inset 0 1px 0 var(--glass-edge); background: var(--raised); -webkit-backdrop-filter: none; backdrop-filter: none; }
-.hero { background: linear-gradient(160deg, var(--glass-hi), color-mix(in srgb, var(--accent) 16%, var(--glass)) 55%, var(--glass-lo)); border-radius: 32px; }
-.tip-card { background: linear-gradient(160deg, var(--glass-hi), var(--glass)); }
+.hero .hero-ring .track { stroke: rgba(255, 255, 255, .14); }
+.hero .btn:not(.primary) { background: var(--hero-raised); color: var(--hero-ink); }
 
-/* Contrôles : capsules de verre */
-.icon-btn, .timer-pill, .chip, .rest-nudge button, .stepper button, .rir button, .rpe-btn, .choice,
-.btn:not(.primary):not(.ghost):not(.danger-fill):not(.dark) {
-  background: var(--btn); border: 1px solid var(--glass-rim); box-shadow: inset 0 1px 0 var(--glass-edge), 0 4px 14px -8px rgba(0, 0, 0, .25);
+/* Gros chiffres arrondis et gras, faciles à lire entre deux séries */
+.stat .v, .num-h, .hr-t b, .stepper .input, .stepper-wrap > .big-input, .rpe-btn b, .score-ring text, .mini-ring text, .chrono .ring text, .rest-time, .day b, .grid3.rr .stat .v, .qty, .facts b, .pr-btn b, .mv-n {
+  font-family: var(--f-num); font-variant-numeric: tabular-nums;
 }
-.card .btn:not(.primary):not(.dark):not(.ghost):not(.danger-fill), .hero .btn:not(.primary), .sheet .btn:not(.primary):not(.dark):not(.ghost):not(.danger-fill) { background: var(--raised); }
-.btn.primary, .timer-pill.done, .check[aria-checked="true"], .switch[aria-checked="true"] {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent) 55%, color-mix(in srgb, var(--accent) 88%, #000));
-  color: var(--accent-ink); border: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(0, 0, 0, .12), 0 8px 22px -10px color-mix(in srgb, var(--accent) 80%, transparent);
-}
-.timer-pill.running { background: var(--accent-soft); color: var(--good); }
-.chip[aria-pressed="true"], .rir button[aria-pressed="true"], .rpe-btn[aria-pressed="true"], .choice[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: transparent; }
-.seg { background: var(--btn); border: 1px solid var(--glass-rim); border-radius: 999px; padding: 3px; }
-.seg button { border-radius: 999px; }
-.seg button[aria-pressed="true"] { background: var(--glass-hi); box-shadow: inset 0 1px 0 var(--glass-edge), 0 3px 10px -4px rgba(0, 0, 0, .25); }
-.input, select.input, textarea.input { background: var(--raised); border: 1px solid var(--glass-rim); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .06); }
+.stat .v, .num-h, .hr-t b { font-weight: 700; letter-spacing: -.02em; }
+.stepper .input, .stepper-wrap > .big-input { font-weight: 700; }
+.rest-time { font-weight: 600; letter-spacing: -.03em; }
+.chrono .ring text { font-weight: 600; }
+.score-ring text { font-weight: 700; }
+
+/* Titres : gras, compacts */
+.page-head h1 { font-weight: 800; font-size: 34px; letter-spacing: -.025em; }
+.hero h1, .step-name, .day-title, .feel-q, .report-title, .next-card h3 { font-weight: 700; letter-spacing: -.02em; }
+.sec-h h2 { font-weight: 700; font-size: 21px; letter-spacing: -.015em; }
+.sheet-head h2, .brand-t b { font-weight: 700; }
+
+/* Boutons : pleins, sans dégradé */
+.btn.primary, .timer-pill.done, .check[aria-checked="true"], .switch[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); border: 0; box-shadow: none; }
+.btn.primary { font-weight: 700; }
+.chip[aria-pressed="true"], .rir button[aria-pressed="true"], .rpe-btn[aria-pressed="true"], .choice[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.seg { border-radius: 12px; }
+.seg button[aria-pressed="true"] { background: var(--raised); box-shadow: 0 1px 3px rgba(10, 18, 24, .12); }
+.input, select.input, textarea.input { border: 1.5px solid transparent; }
 .input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 .stepper .input { background: transparent; border-color: transparent; box-shadow: none; }
+.stepper button, .rir button, .rpe-btn, .choice { background: var(--raised); }
+.step-card .stepper button { background: var(--bg); }
 
-/* En-tête : verre sur toute la largeur */
-body::before, .top { background: color-mix(in srgb, var(--bg) 40%, transparent); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
-.top { margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding-inline: max(20px, env(safe-area-inset-left, 0px)); border-bottom: 1px solid var(--glass-rim); }
-
-/* Onglets : une capsule flottante, avec une goutte de verre qui glisse sous l'onglet actif */
-.tabs { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); pointer-events: none; }
-.tabs-inner {
-  pointer-events: auto; max-width: 420px; height: 64px; padding: 5px; border-radius: 999px;
-  background: linear-gradient(160deg, var(--glass-hi), var(--glass)); border: 1px solid var(--glass-rim);
-  box-shadow: inset 0 1px 0 var(--glass-edge), 0 18px 40px -14px rgba(0, 0, 0, .35);
-}
+/* En-tête et barre d'onglets : pleines, séparées par un filet */
+body::before, .top { background: var(--bg); }
+.top { margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px))); padding-inline: max(20px, env(safe-area-inset-left, 0px)); }
+.top.scrolled { box-shadow: 0 1px 0 var(--line); }
+.tabs { background: var(--bg); border-top: 1px solid var(--line); }
+.tabs-inner { height: 62px; padding: 6px 0; }
 .tab-ind {
-  top: 5px; bottom: 5px; left: 5px; height: auto; width: calc((100% - 10px) / 3); border-radius: 999px;
-  background: var(--accent-soft); box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent);
-  transition: transform .5s cubic-bezier(.3, 1.45, .45, 1);
+  top: 6px; bottom: 6px; left: 0; height: auto; width: calc(100% / 3); pointer-events: none;
+  display: flex; justify-content: center; background: none; box-shadow: none; transition: none; will-change: transform;
 }
-.tab-ind::after { display: none; }
-.tab { position: relative; z-index: 1; border-radius: 999px; }
+.tab-ind::after { content: ""; display: block; width: 64px; height: 100%; margin: 0; border-radius: 999px; background: var(--accent-soft); }
+.tab { position: relative; z-index: 1; }
 .tab[aria-current="page"] { color: var(--good); }
+.tab[aria-current="page"] svg { fill: color-mix(in srgb, var(--accent) 30%, transparent); }
 
-/* Feuilles, toasts : verre épais */
-.sheet {
-  background: linear-gradient(170deg, var(--glass-hi), var(--glass)); -webkit-backdrop-filter: saturate(190%) blur(40px); backdrop-filter: saturate(190%) blur(40px);
-  border: 1px solid var(--glass-rim); border-bottom: 0; box-shadow: inset 0 1px 0 var(--glass-edge), 0 -20px 60px -20px rgba(0, 0, 0, .35);
-  border-radius: 34px 34px 0 0;
-}
-.sheet .input { background: var(--raised); }
-.scrim { background: rgba(0, 0, 0, .18); }
-.toast { background: var(--glass-hi); color: var(--ink); border: 1px solid var(--glass-rim); box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow); }
+/* Feuilles et toasts : pleins */
+.sheet { background: var(--bg); border-radius: 28px 28px 0 0; box-shadow: var(--shadow); }
+.scrim { background: rgba(4, 10, 14, .42); }
+.toast { background: var(--ink); color: var(--bg); box-shadow: var(--shadow); }
 
-/* Typo Apple : grands titres gras, compacts */
-.page-head h1 { font-weight: 700; font-size: 34px; letter-spacing: -.02em; }
-.hero h1, .step-name, .day-title, .feel-q, .report-title { font-weight: 700; letter-spacing: -.02em; }
-.sec-h h2 { font-weight: 700; font-size: 22px; letter-spacing: -.015em; }
-.sheet-head h2 { font-weight: 700; }
-.brand-t b { font-weight: 700; }
-.rest-time { font-weight: 200; letter-spacing: -.03em; }
-.day b { background: var(--btn); border: 1px solid var(--glass-rim); }
-.day.today b { background: var(--ink); color: var(--bg); border-color: transparent; }
-.day.done b { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-.ring .track, .rest-ring .track, .score-ring .bg, .mini-ring .bg { stroke: var(--sunken); }
-.bar, .step-prog, .restbar-track, .bal .track { background: var(--sunken); }
+/* Semaine : ronds pleins */
+.day b { background: var(--surface); }
+.day.today b { background: var(--ink); color: var(--bg); }
+.day.done b { background: var(--accent); color: var(--accent-ink); }
+.ring .track, .rest-ring .track, .score-ring .bg, .mini-ring .bg { stroke: var(--surface-2); }
+.bar, .step-prog, .restbar-track, .bal .track { background: var(--surface-2); }
+.step-prog i, .restbar-fill, .bar > i { background: var(--accent); }
+.timer-pill.running { background: var(--accent-soft); color: var(--good); }
 
-@media (prefers-reduced-motion: reduce) { .bgfx i { animation: none; } }
+/* Rappel de pesée */
+.card.weigh-card { background: var(--accent-soft); }
+.card.weigh-card .eyebrow { color: var(--good); }
+.card.weigh-card .btn.weigh-btn:not(.primary) { background: var(--accent); color: var(--accent-ink); }
+.grid3 .stat .v { font-size: clamp(22px, 6.6vw, 28px); }
+.grid3 .stat { overflow-wrap: anywhere; }
 
 /* ======================================================================
    Mouvement : ressorts partout, transitions entre onglets, goutte liquide, feuilles qu'on tire au doigt.
@@ -828,7 +810,7 @@ body::before, .top { background: color-mix(in srgb, var(--bg) 40%, transparent);
 
 /* Entrée des écrans : montée + léger flou qui se dissipe, en cascade */
 .view.enter > * { animation: rise-in .7s var(--ease-out) backwards; }
-@keyframes rise-in { from { opacity: 0; transform: translateY(22px) scale(.97); filter: blur(6px); } 60% { filter: blur(0); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
 .view.enter[data-anim="step"] > *, .view.enter[data-anim="feel"] > * { animation: slide-spring .6s var(--spring-soft) backwards; }
 @keyframes slide-spring { from { opacity: 0; transform: translateX(46px) scale(.96); } to { opacity: 1; transform: none; } }
 .view.enter[data-dir="back"][data-anim="step"] > * { animation-name: slide-spring-back; }
@@ -863,8 +845,6 @@ body::before, .top { background: color-mix(in srgb, var(--bg) 40%, transparent);
 /* Toast : arrive en ressort */
 .toast { transition: transform .5s var(--spring), opacity .25s ease; }
 
-/* Le fond respire un peu plus vite pendant une séance */
-body.playing .bgfx i { animation-duration: 18s; }
 
 /* Transitions natives entre onglets (Safari 18+) : glissement dans le sens du trajet */
 ::view-transition-old(main), ::view-transition-new(main) { animation-duration: .5s; animation-timing-function: var(--ease-out); }
@@ -886,23 +866,146 @@ html[data-vt="back"]::view-transition-new(main) { animation-name: vt-in-back; }
   ::view-transition-old(main), ::view-transition-new(main) { animation: none; }
 }
 
-/* Bleu ciel partout : un ton vif pour agir, un ton profond pour le texte. */
-.tab-ind { background: var(--sky-soft) !important; box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 0 0 1px color-mix(in srgb, var(--sky) 35%, transparent) !important; }
-.tab[aria-current="page"], .link, a, .hero .eyebrow, .q-go, .mv-n { color: var(--good); }
-.step-prog i, .restbar-fill, .bar > i { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 55%, #fff), var(--accent)); }
-.hero { background: linear-gradient(150deg, var(--glass-hi), color-mix(in srgb, var(--accent) 14%, var(--glass)) 45%, color-mix(in srgb, var(--accent) 22%, var(--glass-lo))); }
-.hero-ring .track { stroke: var(--sky-soft); }
-.timer-pill.running { background: var(--sky-soft); color: var(--good); }
-/* Rappel de pesée : en bleu ciel */
-.card.weigh-card { background: color-mix(in srgb, var(--sky) 26%, var(--surface)); border: 1px solid color-mix(in srgb, var(--sky) 50%, transparent); }
-.card.weigh-card .eyebrow { color: #0A6A9E; }
-.card.weigh-card p { color: #123A52; }
-.card.weigh-card .btn.weigh-btn { background: var(--sky) !important; color: #052235 !important; border-color: transparent !important; box-shadow: 0 6px 16px color-mix(in srgb, var(--sky) 45%, transparent); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .card.weigh-card .eyebrow { color: var(--sky); } :root:not([data-theme="light"]) .card.weigh-card p { color: inherit; } }
-:root[data-theme="dark"] .card.weigh-card .eyebrow { color: var(--sky); } :root[data-theme="dark"] .card.weigh-card p { color: inherit; }
+
+/* Champs dans la carte d'exercice : fond blanc pour qu'ils se voient sur le gris */
+.step-card .input { background: var(--bg); }
+.step-card .stepper .input { background: transparent; }
+.step-card .stepper .input:focus { background: var(--bg); }
+.btn.sm, .weigh-btn { white-space: nowrap; }
+/* Accueil retravaillé : un bloc du jour avec la semaine dedans, une liste « À faire », des tuiles chiffrées */
+.home-head { display: grid; gap: 2px; padding-top: 4px; }
+.home-head h1 { font-size: 30px; font-weight: 800; letter-spacing: -.025em; line-height: 1.1; }
+.hero-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .1); clear: both; }
+.hero-week .day { gap: 5px; color: var(--hero-ink-3); }
+.hero-week .day b { width: 34px; height: 34px; font-size: 15px; background: var(--hero-raised); color: var(--hero-ink); }
+.hero-week .day.today b { background: var(--hero-ink); color: var(--hero-bg); }
+.hero-week .day.done b { background: var(--accent); color: var(--accent-ink); }
+.hero-week .plate { width: 6px; height: 6px; }
+.hero-week .day.moved b::after { background: var(--hero-bg); box-shadow: none; }
+.alerts .alert-row { padding: 14px 0; gap: 12px; }
+.alerts .alert-row b { font-size: 15.5px; }
+.alerts .alert-row p { font-size: 13.5px; color: var(--ink-3); }
+.alerts .alert-row .row { margin-top: 8px; }
+.alert-ico { background: var(--bg); }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tile { display: grid; align-content: start; gap: 6px; text-align: left; padding: 14px 14px 15px; border: 0; border-radius: 20px; background: var(--surface); color: inherit; min-width: 0; }
+.tile-k { font-size: 12.5px; font-weight: 500; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile-v { font-family: var(--f-num); font-size: 28px; font-weight: 700; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tile-v small { font-family: var(--f-body); font-size: 13px; font-weight: 500; color: var(--ink-3); letter-spacing: 0; }
+.tile-s { font-size: 12px; color: var(--ink-3); }
+.tile .bar { height: 5px; margin-top: 2px; }
+.tip-line { padding: 14px 16px; }
+.tip-line summary { list-style: none; display: grid; gap: 3px; }
+.tip-line summary::-webkit-details-marker { display: none; }
+.tip-short { font-size: 14.5px; color: var(--ink-2); }
+.tip-line[open] .tip-short { display: none; }
+.tip-line p { margin: 8px 0 10px; font-size: 15px; line-height: 1.5; }
+.foot-links { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.foot-links button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 10px 12px; font-size: 13.5px; font-weight: 500; color: var(--ink-3); border-radius: 999px; }
+.foot-links button svg { width: 16px; height: 16px; }
+.view { gap: 26px; }
+.more-todo summary { list-style: none; padding: 14px 0 6px; font-size: 14px; font-weight: 600; color: var(--good); border-top: 1px solid var(--line); }
+.more-todo summary::-webkit-details-marker { display: none; }
+.more-todo[open] summary { display: none; }
+.more-todo > .alert-row:first-of-type { border-top: 1px solid var(--line); }
+/* Toast avec Annuler */
+.toast.has-act { pointer-events: auto; display: flex; align-items: center; gap: 14px; padding: 7px 7px 7px 18px; text-align: left; }
+.toast.alarm { background: var(--bad); color: #fff; }
+.toast.has-act { width: max-content; }
+.toast.has-act span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pr-flash b { white-space: nowrap; }
+.toast-undo { flex: none; border: 0; border-radius: 999px; padding: 9px 16px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 14px; }
+/* Indicateur de sauvegarde : le point clignote une fois à chaque enregistrement */
+.sync-dot.off { background: var(--warn); }
+#topSub.saved .sync-dot { animation: saved-ping .9s ease-out; }
+@keyframes saved-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 70%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
+/* Valider qui devient une coche */
+.btn.morph { width: 58px; min-width: 58px; padding: 0; margin-inline: auto; display: grid; place-items: center; transition: width .22s var(--ease-out), transform .22s var(--spring); transform: scale(1.06); }
+.btn.big-btn.block.morph { width: 58px; }
+.btn.morph svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; animation: tick-draw .2s .02s ease-out forwards; }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+/* Record en pleine séance */
+.pr-flash {
+  position: fixed; left: 50%; top: 34%; z-index: 72; transform: translate(-50%, -50%); pointer-events: none;
+  display: grid; justify-items: center; gap: 4px; padding: 22px 30px; border-radius: 28px; text-align: center;
+  background: var(--hero-bg); color: var(--hero-ink); box-shadow: var(--shadow);
+  animation: pr-in 2.4s var(--spring) forwards;
+}
+.pr-flash .pr-k { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--hero-good); }
+.pr-flash b { font-family: var(--f-num); font-size: 54px; font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.pr-flash .pr-n { font-size: 14px; color: var(--hero-ink-2); max-width: 70vw; }
+@keyframes pr-in { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.6); } 14% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); } 22% { transform: translate(-50%, -50%) scale(1); } 82% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -54%) scale(.96); } }
+/* Alerte jambes */
+.card.legs-card { background: color-mix(in srgb, var(--warn) 11%, var(--surface)); }
+.card.legs-card .eyebrow { color: var(--warn); font-weight: 600; }
+.legs-gap { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.legs-gap .num { font-family: var(--f-num); }
+@media (prefers-reduced-motion: reduce) { .pr-flash { animation: none; opacity: 1; } }
+/* ======================================================================
+   Animations v2 : moins mais mieux. Courbe de sortie douce pour tout ce qui entre,
+   retour au doigt immédiat, pas de rebond sauf sur un geste lancé.
+   ====================================================================== */
+:root { --e-out: cubic-bezier(.23, 1, .32, 1); --e-sheet: cubic-bezier(.32, .72, 0, 1); --e-io: cubic-bezier(.77, 0, .175, 1); }
+.btn, .chip, .icon-btn, .day, .choice, .rpe-btn, .mv, .timer-pill, .shortcuts button, .stepper button, .rir button, .seg button, .rest-nudge button, .cal .c, .q-row, .hist-main, .tile, .foot-links button, .tab {
+  transition: transform .16s var(--e-out), background-color .2s ease, color .2s ease, opacity .2s ease;
+}
+.btn:active, .chip:active, .icon-btn:active, .choice:active, .rpe-btn:active, .mv:active, .timer-pill:active, .stepper button:active, .rir button:active, .rest-nudge button:active, .q-row:active, .hist-main:active, .tile:active, .foot-links button:active { transform: scale(.97); transition-duration: .1s; }
+.day:active b { transform: scale(.92); }
+.tab:active svg { transform: scale(.88); }
+.card[data-act]:active, .hero:active { transform: none; }
+@media (hover: hover) { .tile:hover, .btn:not(.primary):hover { filter: brightness(.98); } }
+
+/* Entrée d'un écran : le contenu monte de 10 px en 320 ms, sans cascade sur chaque ligne */
+.view.enter > * { animation: v2-in .32s var(--e-out) backwards; }
+.view.enter > :nth-child(2) { animation-delay: .03s; }
+.view.enter > :nth-child(3) { animation-delay: .06s; }
+.view.enter > :nth-child(n+4) { animation-delay: .09s; }
+.view.enter .card > *, .view.enter .list > *, .view.enter .q-list > *, .view.enter .alerts > * { animation: none; }
+@keyframes v2-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.view.enter .hero h1 { animation: none; }
+.view.enter .hero-ring { animation: v2-pop .5s .08s var(--e-out) backwards; }
+@keyframes v2-pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+.view.enter .hero-week .day b { animation: v2-pop .4s var(--e-out) backwards; }
+.view.enter .hero-week .day:nth-child(1) b { animation-delay: .12s; } .view.enter .hero-week .day:nth-child(2) b { animation-delay: .15s; }
+.view.enter .hero-week .day:nth-child(3) b { animation-delay: .18s; } .view.enter .hero-week .day:nth-child(4) b { animation-delay: .21s; }
+.view.enter .hero-week .day:nth-child(5) b { animation-delay: .24s; } .view.enter .hero-week .day:nth-child(6) b { animation-delay: .27s; }
+.view.enter .hero-week .day:nth-child(7) b { animation-delay: .3s; }
+.view.enter .tile .bar > i, .view.enter .bar > i { animation: grow .8s .2s var(--e-out) backwards; }
+.reveal-wait { opacity: 1 !important; transform: none !important; }
+
+/* Pas à pas en séance : la série suivante arrive par la droite, la précédente revient par la gauche */
+.view.enter[data-anim="step"] > *, .view.enter[data-anim="feel"] > * { animation: v2-step .3s var(--e-out) backwards; }
+.view.enter[data-dir="back"][data-anim="step"] > * { animation-name: v2-step-back; }
+@keyframes v2-step { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes v2-step-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+.view.enter .rest-dial { animation: v2-pop .45s var(--e-out) backwards; }
+
+/* Changement d'onglet : fondu court avec 8 px de glissement et un léger flou de 2 px */
+::view-transition-old(main), ::view-transition-new(main) { animation-duration: .25s; animation-timing-function: var(--e-out); }
+@keyframes vt-out { to { opacity: 0; transform: translateX(-8px) scale(.99); filter: blur(2px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateX(8px) scale(.99); filter: blur(2px); } }
+@keyframes vt-out-back { to { opacity: 0; transform: translateX(8px) scale(.99); filter: blur(2px); } }
+@keyframes vt-in-back { from { opacity: 0; transform: translateX(-8px) scale(.99); filter: blur(2px); } }
+
+/* Feuilles : montent et redescendent par le même chemin, courbe d'iOS */
+.sheet { transition: transform .5s var(--e-sheet); }
+.sheet.dragging { transition: none; }
+.scrim { transition: opacity .5s var(--e-sheet); }
+.sheet.opening.show .sheet-inner > * { animation: v2-in .4s .08s var(--e-out) backwards; }
+.sheet.opening.show .sheet-inner > :nth-child(n+2) { animation-delay: .1s; }
+
+/* Toast : arrive du bas, 8 px et 97 % */
+.toast { transform: translate(-50%, 8px) scale(.97); transition: transform .25s var(--e-out), opacity .2s ease; }
+.toast.show { transform: translate(-50%, 0) scale(1); }
+
+/* Anneau de repos et barres : suivent le temps sans à-coup */
+.ring .prog, .rest-ring .prog { transition: stroke-dashoffset .25s linear, stroke .3s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .view.enter > *, .view.enter[data-anim] > * { animation: v2-fade .2s ease backwards !important; }
+  @keyframes v2-fade { from { opacity: 0; } }
+}
 </style>
 </head><body>
-<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="app">
   <header class="top">
     <button class="brand" data-tab="home" aria-label="Carnet Charles, retour à l'accueil">
@@ -1460,7 +1563,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   const SCHEMA = 1;
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* stockage indisponible : l'app fonctionne en mémoire */ } },
+    set(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; /* stockage plein ou bloqué : l'app continue en mémoire */ } },
   };
 
   function defaultGoals() {
@@ -1796,7 +1899,14 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   let S = loadState();
   const dirty = new Set();
   let saveTimer = null;
-  const saveLocal = () => store.set(LS_KEY, JSON.stringify(S));
+  const SAVE = { at: 0, fail: false };
+  function saveLocal() {
+    const ok = store.set(LS_KEY, JSON.stringify(S));
+    const was = SAVE.fail; SAVE.fail = !ok; if (ok) SAVE.at = Date.now();
+    try { const el = document.getElementById('topSub'); if (el) { el.innerHTML = subLine(); if (ok) { el.classList.remove('saved'); void el.offsetWidth; el.classList.add('saved'); } } } catch (e) { /* écran pas encore prêt */ }
+    if (!ok && !was && typeof toast === 'function') setTimeout(() => toast('Sauvegarde impossible sur ce téléphone : exporte tes données depuis Sauvegarde', { alarm: true, ms: 7000 }), 0);
+    return ok;
+  }
   const mk = (date) => 'm:' + monthKey(date);
   function month(date) { const k = monthKey(date); if (!S.months[k]) S.months[k] = emptyMonth(); return S.months[k]; }
   function touch(key) {
@@ -1820,8 +1930,11 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   function subLine() {
     const st = Remote.status;
     const dot = st === 'ok' ? 'ok' : st === 'err' ? 'err' : '';
-    const lbl = { ok: 'synchronisé', sync: 'synchronisation…', err: 'synchro en pause', local: 'sur cet appareil' }[st];
-    return `<span class="sync-dot ${dot}"></span>${lbl}`;
+    if (SAVE.fail) return '<span class="sync-dot err"></span>sauvegarde impossible';
+    if (navigator.onLine === false) return '<span class="sync-dot off"></span>hors ligne · gardé sur ce téléphone';
+    let lbl = { ok: 'synchronisé', sync: 'synchronisation…', err: 'synchro en pause', local: 'sur cet appareil' }[st];
+    if (st !== 'sync' && SAVE.at) lbl = `${st === 'ok' ? 'synchronisé' : 'enregistré'} à ${new Date(SAVE.at).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+    return `<span class="sync-dot ${st === 'local' ? 'ok' : dot}"></span>${lbl}`;
   }
   function setSync(st) { Remote.status = st; const el = $('#topSub'); if (el) el.innerHTML = subLine(); }
   async function initRemote() {
@@ -2158,7 +2271,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     /* Compte à rebours sonore : un bip à 10 s, puis 3, 2, 1. */
     if (T.state === 'run' && S.core.settings.countBeep !== false && T.dur >= 20) {
       const sec = Math.ceil((T.end - Date.now()) / 1000);
-      if (sec !== T.lastSec) { T.lastSec = sec; if (sec === 10 || (sec >= 1 && sec <= 3)) beep(sec === 10 ? 660 : 880, sec === 10 ? 0.22 : 0.1); }
+      if (sec !== T.lastSec) { T.lastSec = sec; if (sec === 10 || (sec >= 1 && sec <= 3)) beep(sec === 10 ? 660 : 880, sec === 10 ? 0.22 : 0.1); if (sec >= 1 && sec <= 3) HAPTIC.tick(); }
     }
     if (T.state === 'run' && Date.now() >= T.end) {
       T.state = 'done'; T.doneAt = Date.now(); saveTimerState(); ring(); flashGo(); HAPTIC.warn(); toast('Repos terminé, à toi');
@@ -2247,9 +2360,21 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     progressTab: 'history', calMonth: monthKey(today()), sheet: null, kbQuery: '',
   };
   let toastT = null;
-  function toast(msg) {
-    const el = $('#toast'); el.textContent = msg; el.classList.add('show');
-    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600);
+  let toastN = 0;
+  /* Un message court en bas de l'écran ; avec opt.undo, un bouton Annuler reste 5 s. */
+  function toast(msg, opt) {
+    toastN++;
+    const el = $('#toast'); el.textContent = '';
+    const sp = document.createElement('span'); sp.textContent = msg; el.appendChild(sp);
+    const undo = opt && opt.undo;
+    if (undo) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'toast-undo'; b.textContent = 'Annuler';
+      b.addEventListener('click', (e) => { e.stopPropagation(); clearTimeout(toastT); el.classList.remove('show', 'has-act'); undo(); });
+      el.appendChild(b);
+    }
+    el.classList.toggle('has-act', !!undo); el.classList.toggle('alarm', !!(opt && opt.alarm));
+    el.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show', 'has-act'), opt && opt.ms ? opt.ms : undo ? 5000 : 2600);
   }
   function openSheet(name, html, reopen) {
     UI.sheet = name; UI.reopen = reopen || null;
@@ -2343,10 +2468,11 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     const p = total ? clamp(done / total, 0, 1) : 0;
     return `<span class="hero-ring" role="img" aria-label="${done} sur ${total} ${esc(label)}"><svg viewBox="0 0 80 80" aria-hidden="true"><circle class="track" cx="40" cy="40" r="34"/>${p > 0 ? `<circle class="prog" cx="40" cy="40" r="34" pathLength="1" style="--p:${p.toFixed(3)}" transform="rotate(-90 40 40)"/>` : ''}</svg><span class="hr-t"><b>${done}/${total}</b><small>${esc(label)}</small></span></span>`;
   }
+  let HERO_FOOT = '';
   function heroHTML(d, eyebrow, sub, actions, ring, title) {
     return `<section class="hero">${ring || ''}
       <div class="eyebrow">${d ? `<span class="plate p-${d.plate}"></span>` : ''}${eyebrow}</div><h1>${esc(title || (d ? d.title : 'Repos'))}</h1><p>${sub}</p>
-      ${actions ? `<div class="hero-actions">${actions}</div>` : ''}</section>`;
+      ${actions ? `<div class="hero-actions">${actions}</div>` : ''}${HERO_FOOT}</section>`;
   }
   function renderHome() {
     const t = today(); const d = sessionDayFor(t); const act = S.core.active;
@@ -2356,6 +2482,10 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     /* Séances prévues cette semaine ; une séance faite un jour de repos remplace une séance prévue, elle ne s'ajoute pas. */
     const wkPlan = Math.max(wdays.filter((x) => sessionDayFor(x)).length, wkDone);
     const weekRing = ringSVG(wkDone, wkPlan, 'semaine');
+    HERO_FOOT = `<div class="hero-week" role="group" aria-label="Ma semaine">${wdays.map((di) => {
+      const sd = sessionDayFor(di); const done = logsOn(di).length > 0;
+      return `<button class="day ${di === t ? 'today' : ''} ${done ? 'done' : ''} ${isShifted(di) ? 'moved' : ''}" data-act="dayDetail" data-date="${di}" aria-label="${esc(cap(fmtDate(di)))}${sd ? `, ${esc(shortTitle(sd))}` : ', repos'}${done ? ', séance faite' : ''}"><span>${DOW_S[dowOf(di)].slice(0, 1)}</span><b>${parseISO(di).getDate()}</b><span class="plate p-${sd ? sd.plate : 'grey'}${sd ? '' : ' off'}"></span></button>`;
+    }).join('')}</div>`;
     let hero;
     if (act) {
       const ad = dayById(act.dayId) || d;
@@ -2395,24 +2525,25 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     const lastW = body.length ? body[body.length - 1].date : null;
     const gap = lastW ? daysBetween(lastW, t) : null;
     const weighDue = lastW !== t && wk.length < 2 && ([1, 4].includes(dowOf(t)) || gap == null || gap >= 4);
-    const weigh = weighDue ? `<section class="card stack-sm weigh-card"><div class="row between"><div><div class="eyebrow">Pesée du matin</div><b>${wk.length}/2 cette semaine</b></div><button class="btn sm weigh-btn" data-act="bodySheet">${ic('plus')} Me peser</button></div>
+    const weigh = weighDue ? `<section class="card stack-sm weigh-card"><div class="row between"><div><div class="eyebrow">Pesée du matin</div><b>${gap != null && gap >= 14 ? `Pas de pesée depuis <span class="num">${gap}</span> jours` : `${wk.length}/2 cette semaine`}</b></div><button class="btn sm weigh-btn" data-act="bodySheet">${ic('plus')} Me peser</button></div>
       <p class="small" style="margin:0">À jeun, au réveil, avant de manger. ${lastW ? `Dernière pesée : ${esc(fmtDate(lastW, { day: 'numeric', month: 'long' }))}.` : 'Aucune pesée pour l\'instant.'} Sans 2 pesées par semaine, l'appli ne peut pas ajuster tes calories pour l'objectif 74 kg sec.</p></section>` : '';
-    return `${pageHead('Aujourd\'hui', esc(cap(fmtDate(t))))}
+    HERO_FOOT = '';
+    /* À faire : jambes en retard, pesée, alertes du programme, dans une seule liste. */
+    const todoRows = [legsRow(), weighDue ? alertRow('blue', 'scale', gap != null && gap >= 14 ? `Pas de pesée depuis ${gap} jours` : `Pesée du matin · ${wk.length}/2 cette semaine`, 'À jeun, au réveil. Deux par semaine pour suivre l\'objectif 74 kg sec.', `<button class="btn sm primary" data-act="bodySheet">${ic('plus')} Me peser</button>`) : ''].filter(Boolean).concat(alerts || []);
+    const todo = todoRows.slice(0, 3).join('') + (todoRows.length > 3 ? `<details class="more-todo"><summary>${todoRows.length - 3} autre${todoRows.length > 4 ? 's' : ''} point${todoRows.length > 4 ? 's' : ''} à voir</summary>${todoRows.slice(3).join('')}</details>` : '');
+    const n = stepsOf(t); const sg = stepGoal();
+    const gl = shownGoals().filter((g) => g.type === 'pr').slice(0, 2);
+    const gTile = (g) => { const { cur, pct, target } = goalProgress(g); return `<button class="tile" data-tab="progress" data-sub="goals"><span class="tile-k">${esc(g.label)}</span><span class="tile-v">${cur != null ? fmt(cur, 1) : '—'}<small> / ${target != null ? fmt(target, 1) : '?'} kg</small></span>${bar('', pct || 0, 1)}</button>`; };
+    return `<header class="home-head"><span class="eyebrow">${esc(cap(fmtDate(t)))}</span><h1>Salut ${esc((S.core.profile.name || 'Charles').split(' ')[0])}</h1></header>
       ${hero}
-      ${weigh}
-      <section class="sec">${secHead(`Ma semaine${weekKind(t) ? ` <span class="count">${weekKind(t) === 'S' ? 'école' : 'entreprise'}</span>` : ''}`, '<button class="link" data-act="openCalendar">Calendrier ›</button>')}<div class="week">${week}</div><span class="hint">Touche un jour pour voir le détail ou décaler la séance d'un ou deux jours.</span></section>
-      <section class="sec">${secHead('Suivi')}<div class="grid2">
-        ${stepsCard()}
-        <div class="card stack-sm"><div class="eyebrow">Poids</div><div class="stat"><span class="v">${w ? fmt(w, 1) : '—'}<small>kg</small></span><span class="k">${delta != null ? `${delta >= 0 ? '+' : ''}${fmt(delta, 1)} kg depuis le début` : `${wk.length} pesée(s) cette semaine`}</span></div><button class="btn sm" data-act="bodySheet">${ic('plus')} Pesée</button></div>
+      ${todo ? `<section class="sec">${secHead('À faire')}<div class="card alerts">${todo}</div></section>` : ''}
+      <section class="sec">${secHead('Mes chiffres', '<button class="link" data-tab="progress" data-sub="goals">Objectifs ›</button>')}<div class="tiles">
+        <button class="tile" data-act="bodySheet"><span class="tile-k">Poids</span><span class="tile-v">${w ? fmt(w, 1) : '—'}<small> kg</small></span><span class="tile-s">${lastW ? `pesé le ${esc(fmtDate(lastW, { day: 'numeric', month: 'short' }))}` : 'aucune pesée'}</span></button>
+        <button class="tile" data-act="stepsSheet"><span class="tile-k">Pas aujourd'hui</span><span class="tile-v">${n != null ? fmtInt(n) : '—'}<small> / ${fmtInt(sg)}</small></span>${bar('', n != null ? clamp(n / sg, 0, 1) : 0, 1)}</button>
+        ${gl.map(gTile).join('')}
       </div></section>
-      <section class="sec">${secHead('Objectifs', '<button class="link" data-tab="progress" data-sub="goals">Tout voir ›</button>')}<div class="card stack">${goals || '<p class="muted small">Aucun objectif.</p>'}</div></section>
-      <section class="sec">${secHead('Conseil Delavier du jour')}<div class="card tip-card stack-sm"><p style="margin:0">${esc(tip)}</p><button class="link" data-act="openMethod" style="justify-self:start">Ouvrir la méthode ›</button></div></section>
-      ${alerts ? `<section class="sec">${secHead('À voir')}<div class="card alerts">${alerts}</div></section>` : ''}
-      <nav class="shortcuts" aria-label="Raccourcis">
-        <button data-act="openMethod">${ic('book')}<span>Méthode</span></button>
-        <button data-act="openProfile">${ic('user')}<span>Profil</span></button>
-        <button data-act="openBackup">${ic('save')}<span>Sauvegarde</span></button>
-      </nav>`;
+      <details class="card tip-line"><summary><span class="eyebrow">Conseil du jour</span><span class="tip-short">${esc(String(tip).split(/(?<=[.!?])\s/)[0])}</span></summary><p>${esc(tip)}</p><button class="link" data-act="openMethod">Ouvrir la méthode ›</button></details>
+      <nav class="foot-links" aria-label="Raccourcis"><button data-act="openMethod">${ic('book')} Méthode</button><button data-act="openProfile">${ic('user')} Profil</button><button data-act="openBackup">${ic('save')} Sauvegarde</button></nav>`;
   }
   function goalRow(g) {
     const { cur, pct, target } = goalProgress(g);
@@ -2805,7 +2936,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   function dayDetailSheet(date) {
     const logs = logsOn(date); const sd = sessionDayFor(date);
     const body = (S.months[monthKey(date)] || { body: [] }).body.find((x) => x.date === date);
-    const sess = logs.map((l) => `<div class="card flat stack-sm"><div class="row between"><b>${esc(l.title)}${l.report ? ` · <button class="link" data-act="openReport" data-id="${l.id}">bilan ${l.report.score}/100 ›</button>` : ''}</b><span class="hint">${hm((l.endedAt - l.startedAt) / 60000)}</span></div>${l.entries.map((e) => `<div class="small"><b>${esc(e.name)}</b> · ${esc(setsSummary(e))}</div>`).join('')}${l.note ? `<div class="small muted">${esc(l.note)}</div>` : ''}${UI.confirm === 'delLog:' + l.id ? `<div class="row wrap"><button class="btn sm danger" data-act="deleteLog" data-id="${l.id}" data-date="${date}" data-sure="1">Supprimer la séance</button><button class="btn sm" data-act="confirmOff">Annuler</button></div>` : `<button class="link" data-act="deleteLog" data-id="${l.id}" data-date="${date}" style="justify-self:start;color:var(--ink-3)">Supprimer</button>`}</div>`).join('');
+    const sess = logs.map((l) => `<div class="card flat stack-sm"><div class="row between"><b>${esc(l.title)}${l.report ? ` · <button class="link" data-act="openReport" data-id="${l.id}">bilan ${l.report.score}/100 ›</button>` : ''}</b><span class="hint">${logMinutes(l) ? hm(logMinutes(l)) : ''}</span></div>${l.entries.map((e) => `<div class="small"><b>${esc(e.name)}</b> · ${esc(setsSummary(e))}</div>`).join('')}${l.note ? `<div class="small muted">${esc(l.note)}</div>` : ''}${UI.confirm === 'delLog:' + l.id ? `<div class="row wrap"><button class="btn sm danger" data-act="deleteLog" data-id="${l.id}" data-date="${date}" data-sure="1">Supprimer la séance</button><button class="btn sm" data-act="confirmOff">Annuler</button></div>` : `<button class="link" data-act="deleteLog" data-id="${l.id}" data-date="${date}" style="justify-self:start;color:var(--ink-3)">Supprimer</button>`}</div>`).join('');
     const canStart = !logs.length && sd && date === today() && !S.core.active;
     openSheet('day', `${sheetHead(cap(fmtDate(date)))}
       <div class="row"><span class="plate p-${sd ? sd.plate : 'grey'}"></span><b>${sd ? esc(sd.title) : 'Repos'}</b>${isShifted(date) ? '<span class="tag uv">décalée</span>' : ''}</div>
@@ -3489,7 +3620,8 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   }
 
   /* ===================== Fin de séance : enregistrement + bilan ===================== */
-  function finishSession() {
+  function finishSession(opt) {
+    const auto = !!(opt && opt.auto);
     const act = S.core.active; if (!act) return;
     const date = act.date; const m = month(date);
     const prev = allLogs().filter((l) => l.dayId === act.dayId && l.id !== act.id).pop() || null;
@@ -3515,7 +3647,8 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
         newPRs.push({ exId: e.exId, name: e.name, value: maxW, prev: prevPR });
       }
     });
-    const log = { id: act.id, date, dayId: act.dayId, title: act.title, startedAt: act.startedAt, endedAt: Date.now(), entries, note: act.note || '', deload: !!act.deload };
+    const lastAt = lastActivity(act.entries); const endAt = auto && lastAt ? lastAt + 5 * 60000 : Date.now();
+    const log = { id: act.id, date, dayId: act.dayId, title: act.title, startedAt: act.startedAt, endedAt: endAt, entries, note: act.note || '', deload: !!act.deload };
     if (entries.some((e) => e.sets.length)) {
       log.report = computeReport(log, prev, newPRs);
       log.report.summary = summarize(log.report, log);
@@ -3524,12 +3657,13 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
       S.core.uniFirst = S.core.uniFirst || {};
       entries.forEach((e) => { if (e.uni && e.first) S.core.uniFirst[e.exId] = e.first; });
       m.logs.push(log);
-      UI.view = 'feel'; UI.reportId = log.id; UI.feel = { logId: log.id, i: 0, a: {}, where: [], fresh: true };
-    } else { toast('Aucune série validée : rien n\'a été enregistré.'); UI.view = null; }
+      if (auto) { UI.view = null; toast(`${log.title} enregistrée toute seule : tu avais oublié de la terminer`, { ms: 6000 }); }
+      else { UI.view = 'feel'; UI.reportId = log.id; UI.feel = { logId: log.id, i: 0, a: {}, where: [], fresh: true }; }
+    } else { toast(auto ? 'Séance oubliée sans série validée : fermée sans rien enregistrer' : 'Aucune série validée : rien n\'a été enregistré.'); UI.view = null; }
     S.core.active = null; UI.confirm = null;
     persist(['core', mk(date)]);
     if (T.state !== 'idle') resetTimer();
-    wake(false); UI.tab = 'train'; render(); window.scrollTo(0, 0);
+    wake(false); if (!auto) UI.tab = 'train'; render(); window.scrollTo(0, 0);
   }
   const bestE1 = (entry) => Math.max(0, ...entry.sets.flatMap(setDoneParts).map((x) => e1rm(num(x.w), num(x.r))));
   const entryVolume = (entry) => entry.sets.reduce((a, s) => a + setDoneParts(s).reduce((b, x) => b + (num(x.w) || 0) * (num(x.r) || 0), 0), 0);
@@ -3715,7 +3849,20 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     return k && MUSCLES[k] ? MUSCLES[k].label : '';
   }
   const rpeWord = (v) => (v <= 2 ? 'très facile' : v <= 3 ? 'modérée' : v <= 4 ? 'assez dure' : v <= 6 ? 'dure' : v <= 8 ? 'très dure' : 'à fond');
-  const logMinutes = (log) => (log.endedAt && log.startedAt ? Math.max(1, Math.round((log.endedAt - log.startedAt) / 60000)) : null);
+  /* Durée réelle : si la séance est restée ouverte (oubli du bouton Terminer), on s'arrête 5 min après la dernière série. */
+  function lastActivity(entries) {
+    let mx = 0;
+    const see = (x) => { if (x && x.at && x.at > mx) mx = x.at; };
+    (entries || []).forEach((e) => { (e.sets || []).forEach((st) => { see(st); see(st.L); see(st.R); }); (e.warm || []).forEach(see); });
+    return mx;
+  }
+  function logSpan(log) {
+    if (!log.endedAt || !log.startedAt) return null;
+    let end = log.endedAt; const last = lastActivity(log.entries);
+    if (end - log.startedAt > 3 * 36e5 && last > log.startedAt) end = Math.min(end, last + 5 * 60000);
+    return Math.max(60000, end - log.startedAt);
+  }
+  const logMinutes = (log) => { const ms = logSpan(log); return ms ? Math.round(ms / 60000) : null; };
   function feelText(f, log) {
     const s = []; const lvl = (v, w) => w[v - 1];
     const a = [];
@@ -3832,7 +3979,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     logs.forEach((l) => {
       const m = monthKey(l.date);
       if (m !== curM) { curM = m; const n = logs.filter((x) => monthKey(x.date) === m).length; html += `<div class="eyebrow" style="padding-top:12px">${esc(parseISO(`${m}-01`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }))} · ${n} séance${n > 1 ? 's' : ''}</div>`; }
-      const d = dayById(l.dayId); const dur = l.endedAt && l.startedAt ? hm((l.endedAt - l.startedAt) / 60000) : '';
+      const d = dayById(l.dayId); const dur = logMinutes(l) ? hm(logMinutes(l)) : '';
       const sets = l.entries.reduce((a, e) => a + e.sets.length, 0); const vol = l.entries.reduce((a, e) => a + entryVolume(e), 0);
       /* Le score est déjà dans le cercle : on garde le verdict sans le répéter. */
       const line = l.report ? (l.report.summary || summarize(l.report, l)).replace(/ : \d+\/100\./, '.') : 'Séance enregistrée avant les bilans automatiques.';
@@ -3913,7 +4060,11 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
       const rest = linear ? restAfter(act, steps, i) : (st.k === 'warm' ? 75 : restFor(ex));
       if (rest > 0 && S.core.settings.autoRest) { act.rest = { dur: rest, t0: Date.now(), ss: (linear && ssStep(act, steps, i)) || undefined, key: act.at }; startTimer(rest); }
       else if (hadRest && T.state !== 'idle') resetTimer();
-      okBurst();
+      const fxp = st.k === 'set' && e.type === 'wr' ? findEx(e.exId) : null;
+      const wNow = fxp ? Math.max(num(data.w) || 0, num(data.L && data.L.w) || 0, num(data.R && data.R.w) || 0) : 0;
+      act.prSeen = act.prSeen || {};
+      if (fxp && wNow > 0 && fxp.ex.pr != null && wNow > fxp.ex.pr && !(act.prSeen[e.exId] >= wNow) && !act.deload) { act.prSeen[e.exId] = wNow; prMoment(e.name, wNow, fxp.ex.pr); }
+      else okBurst();
       persist(['core']); render(); window.scrollTo(0, 0);
     },
     stepBack: () => {
@@ -4167,7 +4318,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     }
     const hasData = allLogs().length > 0;
     if (hasData && (!S.core.lastBackup || daysBetween(S.core.lastBackup, t) >= 7)) out.push(alertRow('green', 'save', 'Sauvegarde de la semaine', `${S.core.lastBackup ? `Dernière : ${esc(fmtDate(S.core.lastBackup, { day: 'numeric', month: 'long' }))}` : 'Jamais faite'}. Tes données ne vivent que sur ce téléphone.`, `<button class="btn sm primary" data-act="backupNow">${ic('save')} Enregistrer dans Fichiers / iCloud</button>`));
-    return out.join('');
+    return out;
   }
   function deloadNotice() { return isDeload(today()) ? '<div class="notice"><b>Semaine légère :</b> les séries sont divisées par deux, garde les mêmes charges.</div>' : ''; }
 
@@ -4246,7 +4397,9 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   });
 
   /* ===================== Effets : validation, fin de repos, record ===================== */
+  let OK_QUIET = false;
   function okBurst() {
+    if (OK_QUIET) return;
     HAPTIC.success();
     const el = document.createElement('div'); el.className = 'okburst'; el.setAttribute('aria-hidden', 'true');
     el.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -4848,8 +5001,8 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     const to = `translateX(${i * 100}%)`;
     if (indAt == null || REDUCED || !ind.animate) { ind.style.transform = to; indAt = i; return; }
     if (indAt === i) return;
-    const from = `translateX(${indAt * 100}%)`; const mid = `translateX(${((indAt + i) / 2) * 100}%) scaleX(${1 + 0.32 * Math.abs(i - indAt)}) scaleY(.86)`;
-    ind.animate([{ transform: from }, { transform: mid, offset: 0.45 }, { transform: `${to} scaleX(.94) scaleY(1.06)`, offset: 0.78 }, { transform: to }], { duration: 560, easing: 'cubic-bezier(.3,.9,.3,1)' });
+    const from = getComputedStyle(ind).transform;
+    ind.animate([{ transform: from === 'none' ? `translateX(${indAt * 100}%)` : from }, { transform: to }], { duration: 420, easing: 'cubic-bezier(.32,.72,0,1)' });
     ind.style.transform = to; indAt = i;
   }
   /* Chiffres qui défilent jusqu'à leur valeur. */
@@ -4872,6 +5025,7 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   /* Les blocs sous la ligne de flottaison montent quand on y arrive. */
   let revealObs = null;
   function armReveal(root) {
+    return; /* v2 : tout est visible au repos, pas d'apparition au défilement */
     if (REDUCED || !window.IntersectionObserver) return;
     if (!revealObs) revealObs = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.remove('reveal-wait'); en.target.classList.add('reveal-in'); revealObs.unobserve(en.target); } }), { rootMargin: '0px 0px -6% 0px' });
     const h = window.innerHeight;
@@ -4879,18 +5033,23 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
   }
   /* Feuille : on la tire vers le bas pour la fermer. */
   (function sheetDrag() {
-    const sh = $('#sheet'); if (!sh) return; let y0 = null; let dy = 0; let t0 = 0;
-    sh.addEventListener('touchstart', (e) => { if (sh.scrollTop > 0 || !e.touches[0]) return; y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); }, { passive: true });
+    const sh = $('#sheet'); if (!sh) return; let y0 = null; let dy = 0; let hist = [];
+    sh.addEventListener('touchstart', (e) => { if (sh.scrollTop > 0 || !e.touches[0]) return; y0 = e.touches[0].clientY; dy = 0; hist = [{ y: y0, t: performance.now() }]; }, { passive: true });
     sh.addEventListener('touchmove', (e) => {
-      if (y0 == null) return; dy = e.touches[0].clientY - y0;
-      if (dy <= 0) { sh.classList.remove('dragging'); sh.style.transform = ''; return; }
-      sh.classList.add('dragging'); sh.style.transform = `translateY(${dy < 120 ? dy : 120 + (dy - 120) * 0.6}px)`;
-      const sc = $('#scrim'); if (sc) sc.style.opacity = String(Math.max(0, 1 - dy / 400));
+      if (y0 == null) return; const y = e.touches[0].clientY; dy = y - y0;
+      hist.push({ y, t: performance.now() }); if (hist.length > 5) hist.shift();
+      /* vers le haut : résistance progressive ; vers le bas : suit le doigt 1:1 */
+      const off = dy >= 0 ? dy : -(Math.abs(dy) * 40) / (40 + Math.abs(dy));
+      sh.classList.add('dragging'); sh.style.transform = `translateY(${off}px)`;
+      const sc = $('#scrim'); if (sc) sc.style.opacity = String(Math.max(0, 1 - Math.max(0, dy) / 420));
     }, { passive: true });
     sh.addEventListener('touchend', () => {
-      if (y0 == null) return; const fast = dy > 60 && Date.now() - t0 < 260; y0 = null;
-      sh.classList.remove('dragging'); sh.style.transform = ''; const sc = $('#scrim'); if (sc) sc.style.opacity = '';
-      if (dy > 140 || fast) closeSheet();
+      if (y0 == null) return; y0 = null;
+      const a = hist[0]; const z = hist[hist.length - 1]; const v = a && z && z.t > a.t ? ((z.y - a.y) / (z.t - a.t)) * 1000 : 0;
+      const projected = dy + (v / 1000) * 0.998 / (1 - 0.998);
+      sh.classList.remove('dragging'); const sc = $('#scrim'); if (sc) sc.style.opacity = '';
+      if (dy > 0 && (projected > sh.offsetHeight * 0.45 || v > 900)) { sh.style.transform = ''; closeSheet(); }
+      else sh.style.transform = '';
     });
   }());
   /* Retour haptique. Android : navigator.vibrate. iPhone (iOS 18+) : Safari n'a pas d'API de vibration, mais basculer
@@ -4921,11 +5080,86 @@ const REF_LIFTS = ['p-incline', 'j-squat', 'd-sdt', 'd-tractions', 'e-smith'];
     HAPTIC.tick();
   }, true);
 
+  /* ===================== Fiabilité et sensations (refonte Sport net) ===================== */
+  /* Record pendant la séance : on le fête tout de suite, sans attendre le bilan. */
+  function prMoment(name, w, prev) {
+    confetti(); flashGo();
+    const el = document.createElement('div'); el.className = 'pr-flash'; el.setAttribute('role', 'status');
+    el.innerHTML = `<span class="pr-k">Nouveau record</span><b>${esc(fmt(w, 2))} kg</b><span class="pr-n">${esc(shortEx(name))}${prev ? ` · avant ${esc(fmt(prev, 2))} kg` : ''}</span>`;
+    document.body.appendChild(el); setTimeout(() => el.remove(), 2400);
+  }
+  /* Bouton Valider : il se change en coche avant de passer à la suite. */
+  let morphing = false;
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-act="stepDone"]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    if (morphing) return;
+    if (REDUCED) { ACT.stepDone(b); return; }
+    morphing = true; b.classList.add('morph');
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    HAPTIC.success(); OK_QUIET = true;
+    setTimeout(() => { morphing = false; try { ACT.stepDone(b); } finally { OK_QUIET = false; } }, 230);
+  }, true);
+  /* Annuler : on garde une copie des données juste avant l'action, et on la remet si on touche Annuler. */
+  function snapState() { return JSON.stringify({ core: S.core, months: S.months }); }
+  function restoreState(snap) {
+    const o = JSON.parse(snap); S.core = o.core; S.months = o.months;
+    persist(['core'].concat(Object.keys(S.months).map((k) => 'm:' + k)));
+    const a = S.core.active;
+    if (a && a.rest && a.rest.t0) { const left = Math.round(a.rest.dur - (Date.now() - a.rest.t0) / 1000); if (left > 0) startTimer(left); else if (T.state !== 'idle') resetTimer(); }
+    else if (T.state !== 'idle') resetTimer();
+    if (a) wake(true);
+    if (UI.sheet) closeSheet();
+    UI.confirm = null; if (!a && UI.view !== 'report') UI.view = null;
+    render(); HAPTIC.tick(); toast('Annulé');
+  }
+  const UNDOABLE = { stepDone: 'Série validée', deleteLog: 'Séance supprimée', cancelSession: 'Séance abandonnée', movePick: '', moveReset: '', pauseAdd: '', pauseDel: '', missSkip: 'Séance ignorée', deleteBody: 'Pesée supprimée' };
+  Object.keys(UNDOABLE).forEach((k) => {
+    const fn = ACT[k]; if (typeof fn !== 'function') return;
+    ACT[k] = (el, ev) => {
+      if ((k === 'deleteLog' || k === 'cancelSession') && !(el && el.dataset && el.dataset.sure)) return fn(el, ev);
+      const before = snapState(); const n0 = toastN; const shown = () => ($('#toast span') || {}).textContent || '';
+      const r = fn(el, ev);
+      if (snapState() === before) return r;
+      const msg = toastN !== n0 && shown() ? shown() : (UNDOABLE[k] || 'Fait');
+      toast(msg, { undo: () => restoreState(before) });
+      return r;
+    };
+  });
+  /* Séance oubliée : plus de 3 h sans rien toucher, on l'enregistre telle quelle (fin = dernière série + 5 min). */
+  function autoClose() {
+    const a = S.core.active; if (!a) return;
+    const last = Math.max(lastActivity(a.entries), a.startedAt || 0);
+    if (Date.now() - last > 3 * 36e5) finishSession({ auto: true });
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') autoClose(); });
+  setInterval(autoClose, 60000);
+  /* Hors ligne : on le dit clairement, et on rassure sur la sauvegarde. */
+  const refreshSub = () => { const el = $('#topSub'); if (el) el.innerHTML = subLine(); };
+  window.addEventListener('offline', () => { refreshSub(); toast('Hors ligne : tout reste enregistré sur ce téléphone'); });
+  window.addEventListener('online', () => { refreshSub(); toast('De nouveau en ligne'); if (Remote.ready) scheduleSync(); });
+  /* Jambes : la séance la plus facile à sauter. Alerte au-delà de 9 jours sans jambes. */
+  const isLegLog = (l) => /^jambes/.test(l.dayId || '') || (l.entries || []).some((e) => ['quadris', 'ischios'].includes(e.muscle) && (e.sets || []).length);
+  function legsRow() {
+    const t = today(); const legs = allLogs().filter(isLegLog);
+    const last = legs.length ? legs[legs.length - 1].date : null;
+    if (!last || last === t || pauseOn(t) || S.core.active) return '';
+    const gap = daysBetween(last, t); if (gap < 9) return '';
+    const ld = P().find((d) => /^jambes/.test(d.id)) || dayById('jambes'); if (!ld) return '';
+    const nx = nextLegs(t);
+    return alertRow('orange', 'flame', `${gap} jours sans jambes`, `Dernière séance le ${esc(fmtDate(last, { weekday: 'long', day: 'numeric', month: 'long' }))}.${nx ? ` Prochaine prévue ${esc(nx)}.` : ''}`, `<button class="btn sm primary" data-act="startSession" data-day="${ld.id}">${ic('play')} Jambes aujourd'hui</button>`);
+  }
+  function nextLegs(t) {
+    for (let n = 1; n <= 10; n++) { const di = addDays(t, n); const sd = sessionDayFor(di); if (sd && /^jambes/.test(sd.id)) return fmtDate(di, { weekday: 'long', day: 'numeric' }); }
+    return '';
+  }
+
   /* ===================== Démarrage ===================== */
   applyTheme();
   ensureCycle();
   retargetV13();
   goalsV14();
+  autoClose();
   render();
   if (FIX_SAVE) { FIX_SAVE = false; persist(['core']); }
   const topEl = $('.top');
