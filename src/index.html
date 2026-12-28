@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Carnet Charles</title>
+<meta name="description" content="Séances, repos, records et objectifs.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Carnet">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-onde.png">
+<link rel="icon" type="image/png" href="icons/icon-192-onde.png">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* STYLE */</style>
+</head>
+<body>
+<div id="app" data-view="jour">
+  <main class="screen" id="jour">
+    <div id="head" data-m="week">
+      <div class="hl hweek"><div class="bar"><b id="month"></b><button class="ico" data-a="menu" aria-label="Réglages"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></div>
+        <div id="rail"><div id="strip"><i id="sel"></i></div></div></div>
+      <div class="hl hrun"><div class="bar"><span><b id="rtitle"></b><span class="n" id="rtime"></span></span><button class="ico" data-a="runmenu" aria-label="Options de la séance"><svg viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/></svg></button></div>
+        <div id="rwave"></div></div>
+    </div>
+    <div id="pager"></div>
+  </main>
+  <main class="screen" id="progres" inert></main>
+  <div id="fade"></div>
+  <div id="dock">
+    <div id="isl">
+      <div class="rest" id="rest" inert><i class="fill"></i><b class="rt" role="timer" aria-label="Repos restant"></b><div class="rr"><button data-a="less" aria-label="15 secondes de moins">−15</button><button data-a="more" aria-label="15 secondes de plus">+15</button><button data-a="skip">Passer</button></div><button class="un" data-a="undo">Annuler la série</button><span class="nx"></span></div>
+      <button id="go" data-a="go"><span class="k"></span><span class="v"></span><span class="tick"><svg viewBox="0 0 24 24"><path d="M4.5 12.8l5 5L19.5 7"/></svg></span></button>
+    </div>
+    <button class="nav" data-a="nav" aria-label="Voir mes progrès"><svg class="a" viewBox="0 0 24 24"><path d="M4 17l5-6 4 3 7-8"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M5 10v4M9.5 6v12M14 8.5v7M18.5 5v14" stroke-width="2.6"/></svg></button>
+  </div>
+  <div id="wipe" aria-live="polite"><b></b><p></p><span></span></div>
+  <div id="scrim" data-a="close"></div>
+  <div id="sheet" role="dialog" aria-modal="true" inert><div class="gr"></div><div id="sbody"></div></div>
+  <div id="toast" role="status"></div>
+</div>
+<script>/* SCRIPT */</script>
+</body>
+</html>

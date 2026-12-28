@@ -1,0 +1,258 @@
+/* Mises à jour du programme déjà enregistré, version par version. Ne jamais modifier une migration publiée : en ajouter une. */
+import { EX } from '../data/program.js';
+
+/* v4 : semaine rééquilibrée pour tenir dans les créneaux. On déplace et on désactive, on ne supprime rien :
+     charges, variantes, PR et exercices ajoutés restent ; tout se réactive d'un geste dans Séance › Modifier. */
+export function rebalanceV4(prog) {
+  const at = (id) => {
+    for (const d of prog) {
+      const i = (d.exercises || []).findIndex((e) => e.id === id);
+      if (i >= 0) return { d, i, e: d.exercises[i] };
+    }
+    return null;
+  };
+  const pecs2 = prog.find((d) => d.id === 'pecs2');
+  const dips = at('p-dips');
+  if (dips && dips.d.id === 'push' && pecs2) {
+    dips.d.exercises.splice(dips.i, 1);
+    const j = pecs2.exercises.findIndex((e) => e.id === 'v-incl');
+    pecs2.exercises.splice(j >= 0 ? j + 1 : 0, 0, dips.e);
+  }
+  if (pecs2 && pecs2.title === 'Pecs volume + épaules + bras') pecs2.title = 'Pecs volume + bras';
+  ['p-decline', 'e-smith', 'c-planche'].forEach((id) => {
+    const x = at(id);
+    if (x) x.e.enabled = false;
+  });
+  const fentes = at('j2-fentes');
+  if (fentes && fentes.e.sets === 3) fentes.e.sets = 2;
+  const walk = at('w-jeu');
+  if (walk && walk.e.minutes === 30)
+    Object.assign(walk.e, { minutes: 20, reps: '20 min', name: String(walk.e.name).replace('30 min', '20 min') });
+}
+
+/* v5 : moins de fatigue d'un jour à l'autre. Même règle qu'en v4 : on déplace et on désactive, on ne supprime rien,
+     et on ne touche à un texte ou à un nombre de séries que s'il est encore celui d'origine. */
+export function rebalanceV5(prog) {
+  const at = (id) => {
+    for (const d of prog) {
+      const i = (d.exercises || []).findIndex((e) => e.id === id);
+      if (i >= 0) return { d, i, e: d.exercises[i] };
+    }
+    return null;
+  };
+  const day = (id) => prog.find((d) => d.id === id);
+  const move = (id, from, to, after) => {
+    const x = at(id),
+      dest = day(to);
+    if (!x || x.d.id !== from || !dest) return;
+    x.d.exercises.splice(x.i, 1);
+    let j = dest.exercises.findIndex((e) => e.id === after);
+    if (j < 0) {
+      j = dest.exercises.findIndex((e) => e.muscle === 'cardio' && e.minutes != null && /^w-/.test(e.id));
+      j = j < 0 ? dest.exercises.length : j;
+    } else j += 1;
+    dest.exercises.splice(j, 0, x.e);
+  };
+  /* Biceps : lundi + jeudi au lieu de jeudi puis vendredi. Triceps : groupés le vendredi. */
+  move('e-curlm', 'pecs2', 'push', 'e-lat');
+  move('d-ext', 'push', 'pecs2', 'd-overhead');
+  const curlm = at('e-curlm');
+  if (curlm && curlm.e.tip === "Tension continue : ne redescends pas jusqu'au relâchement complet.")
+    curlm.e.tip +=
+      ' Placé le lundi pour que les biceps aient 72 h avant le jeudi, au lieu de travailler jeudi puis vendredi.';
+  /* Abdos : lundi, jeudi, samedi plutôt que jeudi, vendredi, samedi d'affilée. */
+  const eabs = at('e-abs');
+  if (eabs && eabs.e.enabled !== false) {
+    eabs.e.enabled = false;
+    if (eabs.e.tip === 'Enroule le bassin vers le haut, ne balance pas les jambes.')
+      eabs.e.tip =
+        "Désactivé : avec lui, les abdos travaillaient jeudi, vendredi et samedi d'affilée. Ils passent à lundi, jeudi et samedi, avec une série de plus le lundi et le samedi. Réactive-le si tu préfères. " +
+        eabs.e.tip;
+  }
+  ['a-abs', 'p-crunch'].forEach((id) => {
+    const x = at(id);
+    if (x && x.e.sets === 3) x.e.sets = 4;
+  });
+  const push = day('push'),
+    pull = day('pull'),
+    pecs2 = day('pecs2');
+  if (push && push.title === 'Pecs force + épaules + triceps') push.title = 'Pecs force + épaules + biceps';
+  if (pecs2 && pecs2.title === 'Pecs volume + bras') pecs2.title = 'Pecs volume + triceps';
+  if (
+    pecs2 &&
+    pecs2.warmup ===
+      "Relevés de jambes en échauffement global, rotations à l'élastique, curl marteau léger, puis 2 séries légères de développé haltères."
+  )
+    pecs2.warmup =
+      "5 min de vélo ou de rameur léger, rotations à l'élastique, curl marteau léger, puis 2 séries légères de développé haltères.";
+  if (
+    pull &&
+    pull.note === 'Dos en entretien : peu de séries mais lourdes et propres. Séance plus courte, donc 30 min de marche.'
+  )
+    pull.note =
+      "Dos en entretien : peu de séries mais lourdes et propres. Tes lombaires ont travaillé la veille au semi soulevé de terre : au tirage horizontal, buste calé, pas d'élan.";
+  const planche = at('c-planche');
+  if (planche && typeof planche.e.tip === 'string')
+    planche.e.tip = planche.e.tip.replace(
+      'tes abdos ont déjà 12 séries sur 4 jours.',
+      'tes abdos ont déjà 11 séries sur 3 jours.',
+    );
+}
+
+/* v6 : abdos retirés à ta demande et déroulé des séances optimisé. Même règle : on désactive et on déplace, on ne supprime rien,
+     et on ne touche à un texte que s'il est encore celui d'origine. */
+export function rebalanceV6(prog) {
+  const at = (id) => {
+    for (const d of prog) {
+      const i = (d.exercises || []).findIndex((e) => e.id === id);
+      if (i >= 0) return { d, i, e: d.exercises[i] };
+    }
+    return null;
+  };
+  const day = (id) => prog.find((d) => d.id === id);
+  /* Place un exercice juste avant la marche de sa séance (ou à la fin s'il n'y en a pas). */
+  const beforeWalk = (x) => {
+    const ex = x.d.exercises;
+    ex.splice(x.i, 1);
+    const j = ex.findIndex((e) => e.muscle === 'cardio' && e.minutes != null && /^w-/.test(e.id));
+    ex.splice(j < 0 ? ex.length : j, 0, x.e);
+  };
+  /* Abdos : désactivés, rangés après la muscu. Rien n'est supprimé : réactive-les dans Séance › Modifier. */
+  const OFF = 'Désactivé à ta demande : abdos retirés du programme. Réactive-le si tu veux les reprendre. ';
+  const absTips = {
+    'a-abs':
+      'Échauffement global : les abdos en séries longues montent la température du corps plus vite que le cardio (Méthode 3). Décolle le bassin, ne lance pas les cuisses.',
+    'd-abs':
+      'Angle « rotation » de tes abdos. Coude vers le genou opposé à mi-chemin, tiens 2 s, ne repose pas la tête.',
+    'p-crunch': "Souffle en t'enroulant, tête penchée en avant, regarde tes abdos. Ne tire pas avec les bras.",
+  };
+  Object.keys(absTips).forEach((id) => {
+    const x = at(id);
+    if (!x || x.e.enabled === false) return;
+    x.e.enabled = false;
+    if (x.e.tip === absTips[id]) x.e.tip = OFF + x.e.tip;
+  });
+  /* Ceux qui ouvraient la séance (lundi, jeudi, vendredi) sont rangés juste avant la marche, sauf si tu les avais déplacés. */
+  ['a-abs', 'd-abs', 'e-abs'].forEach((id) => {
+    const x = at(id);
+    if (x && x.e.enabled === false && x.i === 0) beforeWalk(x);
+  });
+  const eabs = at('e-abs');
+  if (eabs && typeof eabs.e.tip === 'string')
+    eabs.e.tip = eabs.e.tip.replace(
+      "Désactivé : avec lui, les abdos travaillaient jeudi, vendredi et samedi d'affilée. Ils passent à lundi, jeudi et samedi, avec une série de plus le lundi et le samedi. Réactive-le si tu préfères. ",
+      OFF,
+    );
+  const planche = at('c-planche');
+  if (planche && typeof planche.e.tip === 'string')
+    planche.e.tip = planche.e.tip.replace(
+      'Désactivé pour tenir dans le créneau : tes abdos ont déjà 11 séries sur 3 jours. Réactive-le si tu as du temps. ',
+      OFF,
+    );
+  /* Lundi : le développé convergent (polyarticulaire) passe avant le vis-à-vis (isolation), et les deux exercices à la poulie se suivent. */
+  const push = day('push');
+  if (push) {
+    const ids = push.exercises.map((e) => e.id);
+    const xo = ids.indexOf('p-xover');
+    const cv = ids.indexOf('p-conv');
+    if (xo >= 0 && cv === xo + 1) {
+      const t = push.exercises[xo];
+      push.exercises[xo] = push.exercises[cv];
+      push.exercises[cv] = t;
+    }
+  }
+  /* Supersets antagonistes : quadriceps / ischios le mercredi, fléchisseurs / extenseurs d'avant-bras le vendredi. */
+  [
+    ['j-legext', 'j-legcurl'],
+    ['e-poignet', 'e-extpoignet'],
+  ].forEach(([a, b]) => {
+    const x = at(a),
+      y = at(b);
+    if (x && y && x.d === y.d && y.i === x.i + 1 && x.e.ss == null) x.e.ss = true;
+  });
+  /* Échauffement global sans abdos : vélo ou rameur, comme le vendredi. */
+  const pull = day('pull'),
+    j2 = day('jambes2');
+  if (
+    push &&
+    push.warmup ===
+      "Relevés de bassin en échauffement global, rotations externes à l'élastique, curl marteau léger (tendon du long biceps), puis 2 séries de montée sur l'incliné. Ceinture sur l'incliné : elle rigidifie la cage thoracique."
+  )
+    push.warmup =
+      "5 min de vélo ou de rameur léger, rotations externes à l'élastique, curl marteau léger (tendon du long biceps), puis 2 séries de montée sur l'incliné. Ceinture sur l'incliné : elle rigidifie la cage thoracique.";
+  if (
+    pull &&
+    pull.warmup ===
+      "Crunchs avec rotation en échauffement global, rotations externes à l'élastique, 2 séries légères de tirage."
+  )
+    pull.warmup = "5 min de rameur léger, rotations externes à l'élastique, 2 séries légères de tirage.";
+  if (j2 && j2.title === 'Jambes volume + fessiers + abdos') j2.title = 'Jambes volume + fessiers';
+}
+
+/* v7 : plus de superset, la salle est trop pleine pour garder deux postes à la fois. Les exercices restent à leur place,
+     chacun avec son repos normal ; l'option reste dans Modifier › exercice. */
+export function rebalanceV7(prog) {
+  prog.forEach((d) =>
+    (d.exercises || []).forEach((e) => {
+      if (e.ss === true) e.ss = false;
+      if (e.id === 'e-poignet' && e.tip === "Enchaîne avec l'extension de poignet en superset.")
+        e.tip = "Avant-bras posés sur le banc, seuls les poignets bougent. L'extension de poignet vient juste après.";
+    }),
+  );
+}
+
+/* v8 : abdos supprimés à ta demande, cette fois pour de bon (plus désactivés : retirés du programme).
+     La marge du lundi et du vendredi va au haut des pecs, ton point faible : une série de plus au vis-à-vis
+     et au développé incliné haltères, soit 24 séries de pecs par semaine, le haut de la zone. */
+export function rebalanceV8(prog) {
+  const DIPS_OLD = 'Déplacés du lundi au vendredi : le lundi passe à 10 séries de pecs';
+  prog.forEach((d) => {
+    if (!Array.isArray(d.exercises)) return;
+    d.exercises = d.exercises.filter((e) => e.muscle !== 'abdos');
+    d.exercises.forEach((e) => {
+      if ((e.id === 'p-xover' || e.id === 'v-incl') && e.sets === 3) e.sets = 4;
+      if (e.id === 'p-dips' && typeof e.tip === 'string')
+        e.tip = e.tip.replace(DIPS_OLD, 'Déplacés du lundi au vendredi : le lundi garde 11 séries de pecs');
+      if (e.id === 'e-smith' && typeof e.tip === 'string')
+        e.tip = e.tip.replace(
+          'travaille déjà sur tes 22 séries de développés',
+          'travaille déjà sur tous tes développés',
+        );
+    });
+  });
+}
+
+/* v9 : pec fly. C'est l'exercice « Écartés machine » : on lui donne son nom courant. Désactivé, on le réactive ;
+     supprimé, on le remet après les autres exercices de pecs. Renvoie ce qui a été fait, pour le dire sur l'accueil. */
+export function rebalanceV9(prog) {
+  const NAME = 'Pec fly (écartés machine)';
+  for (const d of prog) {
+    const e = (d.exercises || []).find((x) => x.id === 'p-ecartes');
+    if (!e) continue;
+    const renamed = e.name === 'Écartés machine';
+    if (renamed) e.name = NAME;
+    if (e.enabled === false) {
+      e.enabled = true;
+      return 'on';
+    }
+    return renamed ? 'name' : 'own';
+  }
+  if (prog.some((d) => (d.exercises || []).some((e) => /pec\s*-?\s*(fly|deck)|butterfly/i.test(e.name || ''))))
+    return 'own';
+  const day =
+    prog.find((d) => d.id === 'pecs2') || prog.find((d) => (d.exercises || []).some((e) => e.muscle === 'pecs'));
+  if (!day || !Array.isArray(day.exercises)) return null;
+  let j = -1;
+  day.exercises.forEach((e, i) => {
+    if (e.muscle === 'pecs' && e.enabled !== false) j = i;
+  });
+  day.exercises.splice(
+    j + 1,
+    0,
+    EX('p-ecartes', NAME, 'pecs', 3, '12-15', 'wr', null, {
+      rest: 60,
+      tip: 'Le pec fly, aussi appelé pec deck ou butterfly. Croise presque les bras et tiens 2 s la contraction, retour contrôlé sans étirement extrême.',
+    }),
+  );
+  return 'add';
+}

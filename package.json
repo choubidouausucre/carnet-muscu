@@ -1,0 +1,12 @@
+{
+  "name": "carnet-muscu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test-build": "node build.mjs --test"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
