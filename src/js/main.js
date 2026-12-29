@@ -22,7 +22,7 @@ import {
 import { redrawStory, story } from './ui/story.js';
 import { renderProgress } from './ui/progress.js';
 import { ACTIONS } from './ui/actions.js';
-import { addMissedBackSession, planHolidays } from './ui/oneOff.js';
+import { addMissedBackSession, alignAgenda, planHolidays } from './ui/oneOff.js';
 import { watchUpdates } from './ui/update.js';
 
 let resizeTimer = 0;
@@ -176,6 +176,8 @@ goalsV15();
 addMissedBackSession();
 
 planHolidays();
+
+alignAgenda();
 
 boot();
 

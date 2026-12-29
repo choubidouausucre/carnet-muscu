@@ -102,3 +102,28 @@ export function planHolidays() {
   });
   persist(['core']);
 }
+
+/* Aligne l'appli sur les séances déplacées dans l'agenda le 29 décembre : dos mercredi 30, jambes jeudi 31, pecs volume samedi 16 janvier.
+   Un jour déjà déplacé à la main dans l'appli n'est pas touché. */
+export function alignAgenda() {
+  const state = core();
+  if (state.plan3012) {
+    return;
+  }
+  state.plan3012 = today();
+  const shift = (state.shift = state.shift || {});
+  const free = (date) => shift[date] === undefined;
+  const now = today();
+  if (now <= '2026-12-31' && free('2026-12-30') && !shift['2026-12-31']) {
+    if (shift['2026-12-28'] === 'pull') {
+      shift['2026-12-28'] = '';
+    }
+    shift['2026-12-30'] = 'pull';
+    shift['2026-12-31'] = 'jambes';
+  }
+  if (now <= '2027-01-14' && free('2027-01-14') && free('2027-01-16')) {
+    shift['2027-01-14'] = '';
+    shift['2027-01-16'] = 'pecs2';
+  }
+  persist(['core']);
+}
