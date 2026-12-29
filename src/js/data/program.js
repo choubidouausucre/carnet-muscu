@@ -4,7 +4,7 @@ export const MUSCLES = {
   pecs: { label: 'Pectoraux', plate: 'red', target: [18, 24], prio: true },
   dos: { label: 'Dos', plate: 'blue', target: [8, 12] },
   triceps: { label: 'Triceps', plate: 'blue', target: [6, 10] },
-  epaules: { label: 'Épaules', plate: 'green', target: [8, 12] },
+  epaules: { label: 'Épaules', plate: 'green', target: [12, 18] },
   biceps: { label: 'Biceps', plate: 'green', target: [8, 12] },
   avantbras: { label: 'Avant-bras', plate: 'green', target: [4, 8] },
   quadris: { label: 'Quadriceps', plate: 'yellow', target: [10, 14] },
@@ -12,6 +12,7 @@ export const MUSCLES = {
   adducteurs: { label: 'Adducteurs', plate: 'yellow', target: [3, 6] },
   fessiers: { label: 'Fessiers', plate: 'yellow', target: [3, 6] },
   mollets: { label: 'Mollets', plate: 'yellow', target: [4, 8] },
+  abdos: { label: 'Abdos', plate: 'orange', target: [4, 8] },
   cardio: { label: 'Cardio / marche inclinée', plate: 'orange', target: null },
 };
 
@@ -24,7 +25,7 @@ export function EX(id, name, muscle, sets, reps, type, pr, extra) {
   );
 }
 
-/* Objectif : recomposition jusqu'à 74 kg sec + progression des charges.
+/* Objectif : sec avec les abdos visibles pour l'été 2027, puis progression des charges.
    Calé sur l'emploi du temps : cours Efrei jusqu'à 17 h 10, créneaux salle de 1 h 30 (lun, mer, jeu 19 h ; sam 14 h),
    vendredi 18 h 30 avant le live de 21 h ; mardi soir = tournage, dimanche = repos.
    Chaque séance : ~60 min de muscu (chauffe et changements de poste compris) + 20 min de marche inclinée, pour tenir dans 1 h 30.
@@ -38,6 +39,9 @@ export function EX(id, name, muscle, sets, reps, type, pr, extra) {
         une série de plus au vis-à-vis poulie basse et au développé incliné haltères (pecs 11 / 1 / 12 = 24 séries).
    v9 : le pec fly (écartés machine) porte son nom courant ; réactivé ou remis s'il manquait.
    v12 : dos le vendredi, pecs volume le jeudi (un jour entre jambes et dos) ; exercice principal de chaque séance marqué key.
+   v13 : objectif été 2027. Abdos de retour (crunch à la poulie lundi et vendredi), élévations latérales aussi le vendredi,
+        presse en exercice principal des jambes à la place du squat, marche après les jambes à 20 min.
+   Un même exercice peut figurer dans deux séances : même id, donc une seule charge, un seul historique et un seul record.
    rest = repos conseillé en secondes, inc = palier de progression en kg, minutes/speed = cardio. */
 const WALK = (id, minutes, tip) =>
   EX(id, `Marche inclinée · ${minutes} min · inclinaison 12 · 5 km/h`, 'cardio', 1, `${minutes} min`, 'time', null, {

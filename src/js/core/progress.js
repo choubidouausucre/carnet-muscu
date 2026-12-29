@@ -144,6 +144,44 @@ export function goalsV14() {
   persist(['core']);
 }
 
+/* Une fois : objectifs réalisables pour l'été 2027. 71 kg sec remplace 74, la presse sur 10 reps remplace le squat. */
+export function goalsV15() {
+  if ((S.core.goalsV || 0) >= 15) return;
+  const goals = S.core.goals;
+  const weight = latestWeight();
+  const swap = (test, goal) => {
+    const at = goals.findIndex(test);
+    if (at >= 0) goals[at] = goal;
+    else goals.push(goal);
+  };
+  swap((g) => g.type === 'poids', {
+    id: 'g1',
+    type: 'poids',
+    label: '71 kg sec, abdos visibles',
+    target: 71,
+    start: weight > 71 ? weight : null,
+    unit: 'kg',
+    deadline: '2027-05-31',
+    lower: true,
+    suggested: true,
+  });
+  swap((g) => g.type === 'pr' && (g.exId === 'j-squat' || g.exId === 'j2-presse'), {
+    id: 'g7',
+    type: 'pr',
+    exId: 'j2-presse',
+    label: 'Presse, sur 10 reps',
+    target: 200,
+    reps: 10,
+    start: 150,
+    unit: 'kg',
+    deadline: '2027-06-30',
+    suggested: true,
+  });
+  S.core.goalsV = 15;
+  S.core.updatedAt = Date.now();
+  persist(['core']);
+}
+
 export const SIDE_LABEL = { L: 'gauche', R: 'droit' };
 
 function lastWorkWeight(exId) {
@@ -222,10 +260,13 @@ export function firstSideFor(exId) {
 export function plateaus() {
   const logs = allLogs().filter((l) => !l.deload);
   const out = [];
+  const seen = new Set();
   P().forEach((d) =>
     d.exercises.forEach((ex0) => {
       if (!ex0.enabled || ex0.type !== 'wr') return;
       const ex = effEx(ex0);
+      if (seen.has(ex.id)) return;
+      seen.add(ex.id);
       const h = [];
       logs.forEach((l) => {
         const e = l.entries.find((x) => x.exId === ex.id);

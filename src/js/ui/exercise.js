@@ -2,7 +2,7 @@
 import { MUSCLES } from '../data/program.js';
 import { EXALT } from '../data/exercises.js';
 import { esc, fmt, shortEx } from '../core/utils.js';
-import { dayById, effEx, findEx } from '../core/program.js';
+import { dayById, effEx, exInDay, findEx } from '../core/program.js';
 import { shortTitle } from '../core/schedule.js';
 import { bestSetLabel, exHistory } from '../core/logs.js';
 import { targetWeight } from '../core/progress.js';
@@ -12,8 +12,8 @@ import { lineChart } from './chart.js';
 import { core, fmtKg, plainText, shortDate } from './format.js';
 import { refresh } from './days.js';
 
-export function openExercise(id) {
-  const found = findEx(id);
+export function openExercise(id, dayId) {
+  const found = exInDay(id, dayId);
   if (!found) {
     return;
   }
@@ -33,9 +33,9 @@ export function openExercise(id) {
   );
   openSheet(
     `<h2>${esc(shortEx(view.name))}</h2><p class="meta">${esc((MUSCLES[view.muscle] || {}).label || '')}${view.pr ? `, record ${fmtKg(view.pr)} kg` : ''}</p>${view.type === 'wr' ? '<div class="hc"></div>' : ''}
-    <div class="rows"><button role="switch" aria-checked="${!!ex.enabled}" data-a="exon" data-x="${id}"><span>Dans ma séance</span><i class="sw"></i></button>${view.type === 'time' ? '' : `<div><span>Séries</span><span class="stp"><button data-a="exsets" data-x="${id}" data-v="-1" aria-label="Une série de moins">−</button><b>${ex.sets}</b><button data-a="exsets" data-x="${id}" data-v="1" aria-label="Une série de plus">+</button></span></div>`}</div>
+    <div class="rows"><button role="switch" aria-checked="${!!ex.enabled}" data-a="exon" data-x="${id}" data-d="${found.day.id}"><span>Dans ma séance</span><i class="sw"></i></button>${view.type === 'time' ? '' : `<div><span>Séries</span><span class="stp"><button data-a="exsets" data-x="${id}" data-d="${found.day.id}" data-v="-1" aria-label="Une série de moins">−</button><b>${ex.sets}</b><button data-a="exsets" data-x="${id}" data-d="${found.day.id}" data-v="1" aria-label="Une série de plus">+</button></span></div>`}</div>
     ${view.type === 'wr' ? `<label class="fld">Charge de la prochaine fois (kg)<input id="exw" inputmode="decimal" enterkeyhint="done" data-x="${esc(view.id)}" value="${next.w != null || targetWeight(view) != null ? fmt(targetWeight(view), 2) : ''}"></label>` : ''}
-    ${versions.length > 1 ? `<div><b>Version</b><div class="rows">${versions.map((version) => `<button data-a="exuse" data-x="${id}" data-v="${version.i == null ? '' : version.i}" aria-pressed="${(ex.use == null ? null : ex.use) === version.i}"><span>${esc(shortEx(version.n))}</span></button>`).join('')}</div></div>` : ''}${adviceHTML(view, ex)}`,
+    ${versions.length > 1 ? `<div><b>Version</b><div class="rows">${versions.map((version) => `<button data-a="exuse" data-x="${id}" data-d="${found.day.id}" data-v="${version.i == null ? '' : version.i}" aria-pressed="${(ex.use == null ? null : ex.use) === version.i}"><span>${esc(shortEx(version.n))}</span></button>`).join('')}</div></div>` : ''}${adviceHTML(view, ex)}`,
     refresh,
   );
   drawStrength(view.id);
@@ -94,7 +94,7 @@ export function openAddExercise(dayId) {
       .filter((ex) => !ex.enabled)
       .map(
         (ex) =>
-          `<button data-a="exadd" data-x="${ex.id}"><span>${esc(shortEx(ex.name))}<small>${esc((MUSCLES[ex.muscle] || {}).label || '')}, ${ex.sets} × ${esc(ex.reps)}</small></span><span class="txt">Ajouter</span></button>`,
+          `<button data-a="exadd" data-x="${ex.id}" data-d="${day.id}"><span>${esc(shortEx(ex.name))}<small>${esc((MUSCLES[ex.muscle] || {}).label || '')}, ${ex.sets} × ${esc(ex.reps)}</small></span><span class="txt">Ajouter</span></button>`,
       )
       .join('')}</div>`,
   );

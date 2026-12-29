@@ -2,7 +2,7 @@
 import { num, today } from './core/utils.js';
 import { getS, normalizeCore, normalizeMonth, persist, saveLocal, setS, setToast } from './core/state.js';
 import { ensureCycle } from './core/schedule.js';
-import { goalsV14, retargetV13 } from './core/progress.js';
+import { goalsV14, goalsV15, retargetV13 } from './core/progress.js';
 import { $ } from './ui/dom.js';
 import { initHaptics } from './ui/haptics.js';
 import { closeSheet, initSheet, isSheetOpen } from './ui/sheet.js';
@@ -91,6 +91,8 @@ document.addEventListener('change', async (ev) => {
         core: normalizeCore(data.core),
         months,
       });
+      goalsV14();
+      goalsV15();
       persist(['core']);
       closeSheet();
       boot();
@@ -168,6 +170,8 @@ ensureCycle();
 retargetV13();
 
 goalsV14();
+
+goalsV15();
 
 addMissedBackSession();
 

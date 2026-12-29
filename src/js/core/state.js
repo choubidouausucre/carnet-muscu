@@ -2,7 +2,7 @@
 import { DEFAULT_PROGRAM } from '../data/program.js';
 import { EXMETA } from '../data/exercises.js';
 import { addDays, clone, mondayOf, monthKey, today } from './utils.js';
-import { rebalanceV4, rebalanceV5, rebalanceV6, rebalanceV7, rebalanceV8, rebalanceV9 } from './migrations.js';
+import { rebalanceV4, rebalanceV5, rebalanceV6, rebalanceV7, rebalanceV8, rebalanceV9, rebalanceV13 } from './migrations.js';
 
 const LS_KEY = 'carnet-charles-v1';
 
@@ -378,6 +378,12 @@ export function normalizeCore(c) {
       out.rebalance = { v: 12, date: t0, keep };
     }
     out.programVersion = 12;
+    out.updatedAt = Date.now();
+  }
+  if ((out.programVersion || 1) < 13) {
+    rebalanceV13(out.program);
+    out.rebalance = { v: 13, date: today() };
+    out.programVersion = 13;
     out.updatedAt = Date.now();
   }
 

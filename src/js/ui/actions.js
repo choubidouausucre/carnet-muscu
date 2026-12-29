@@ -1,7 +1,7 @@
 /* Ce que fait chaque bouton : l'attribut data-a du HTML donne le nom de l'action. */
 import { clamp, clone, fmt, shortEx, today } from '../core/utils.js';
 import { backupText, getS, mk, month, persist, setS } from '../core/state.js';
-import { findEx } from '../core/program.js';
+import { exInDay, findEx } from '../core/program.js';
 import { deleteLogData } from '../core/logs.js';
 import { buildSteps, makeEntry, stepKey } from '../core/steps.js';
 import { $, $$ } from './dom.js';
@@ -84,11 +84,11 @@ export const ACTIONS = {
   weigh: openWeigh,
   move: (el) => openMove(el.dataset.d),
   moveto: (el) => moveSession(el.dataset.f, el.dataset.t),
-  ex: (el) => openExercise(el.dataset.x),
+  ex: (el) => openExercise(el.dataset.x, el.dataset.d),
   hist: (el) => openHistory(el.dataset.x),
   addex: (el) => openAddExercise(el.dataset.d),
   exadd: (el) => {
-    const ex = findEx(el.dataset.x).ex;
+    const ex = exInDay(el.dataset.x, el.dataset.d).ex;
     ex.enabled = true;
     persist(['core']);
     closeSheet();
@@ -100,25 +100,25 @@ export const ACTIONS = {
     });
   },
   exon: (el) => {
-    const ex = findEx(el.dataset.x).ex;
+    const ex = exInDay(el.dataset.x, el.dataset.d).ex;
     ex.enabled = !ex.enabled;
     el.setAttribute('aria-checked', ex.enabled);
     persist(['core']);
     haptic();
   },
   exsets: (el) => {
-    const ex = findEx(el.dataset.x).ex;
+    const ex = exInDay(el.dataset.x, el.dataset.d).ex;
     ex.sets = clamp(ex.sets + +el.dataset.v, 1, 10);
     $('b', el.parentNode).textContent = ex.sets;
     persist(['core']);
     haptic();
   },
   exuse: (el) => {
-    const ex = findEx(el.dataset.x).ex;
+    const ex = exInDay(el.dataset.x, el.dataset.d).ex;
     ex.use = el.dataset.v === '' ? null : +el.dataset.v;
     persist(['core']);
     haptic();
-    openExercise(el.dataset.x);
+    openExercise(el.dataset.x, el.dataset.d);
   },
   jump: (el) => {
     closeSheet();

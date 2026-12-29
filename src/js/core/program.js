@@ -15,6 +15,13 @@ export function findEx(id) {
   return null;
 }
 
+/* Ligne d'une séance précise : un exercice présent deux fois dans la semaine s'y règle sans toucher à l'autre jour. */
+export function exInDay(id, dayId) {
+  const d = dayId && dayById(dayId);
+  const e = d && d.exercises.find((x) => x.id === id);
+  return e ? { day: d, ex: e } : findEx(id);
+}
+
 const altKey = (base, i) => `${base}@${i}`;
 
 /* Une variante se comporte comme un exercice à part entière (historique, PR) tout en héritant muscles et consignes de l'original. */

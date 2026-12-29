@@ -72,11 +72,11 @@ function dayNotes() {
     .join('');
 }
 
-function exerciseRow(ex) {
+function exerciseRow(ex, day) {
   const view = effEx(ex);
   const w = view.type === 'wr' ? targetWeight(view) : null;
   const next = core().next[view.id];
-  return `<li><button data-a="ex" data-x="${esc(ex.id)}"><span class="nm">${esc(shortEx(view.name))}</span><span class="w">${view.type === 'time' ? `${view.minutes || ''}<small>min</small>` : `${fmtKg(w)}<small>kg</small>`}</span><span class="s">${view.type === 'time' ? 'cardio' : `${view.sets} × ${esc(view.reps)}${view.perSide ? ' par côté' : ''}`}</span>${next && next.r && view.type === 'wr' ? `<span class="d2">vise ${next.r}</span>` : ''}</button></li>`;
+  return `<li><button data-a="ex" data-x="${esc(ex.id)}" data-d="${day.id}"><span class="nm">${esc(shortEx(view.name))}</span><span class="w">${view.type === 'time' ? `${view.minutes || ''}<small>min</small>` : `${fmtKg(w)}<small>kg</small>`}</span><span class="s">${view.type === 'time' ? 'cardio' : `${view.sets} × ${esc(view.reps)}${view.perSide ? ' par côté' : ''}`}</span>${next && next.r && view.type === 'wr' ? `<span class="d2">vise ${next.r}</span>` : ''}</button></li>`;
 }
 
 const pastButton = (date) =>
@@ -122,7 +122,7 @@ export function renderPlanned(page, date) {
   page.innerHTML = `<div class="in"><h1>${esc(shortTitle(day))}</h1><p class="meta">${longDate(date)}${isShifted(date) ? ', déplacée' : ''}${date < now ? ', pas faite' : ''}</p>${notes}${waveHTML(wave)}<p class="cap">${caption}</p>
     <ol class="exs">${day.exercises
       .filter((ex) => ex.enabled)
-      .map(exerciseRow)
+      .map((ex) => exerciseRow(ex, day))
       .join('')}</ol>
     <div class="acts">${date < now ? pastButton(date) : ''}${date >= now ? `<button class="txt" data-a="move" data-d="${date}">Déplacer</button>` : ''}${hidden ? `<button class="txt" data-a="addex" data-d="${day.id}">Ajouter un exercice (${hidden})</button>` : ''}</div></div>`;
   bindWave(page, wave, caption);

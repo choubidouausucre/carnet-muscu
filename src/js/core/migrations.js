@@ -256,3 +256,69 @@ export function rebalanceV9(prog) {
   );
   return 'add';
 }
+
+/* v13 : objectif été 2027. Seuls le programme et les textes changent : charges, records et historique restent tels quels. */
+export function rebalanceV13(prog) {
+  const day = (id) => prog.find((d) => d.id === id && Array.isArray(d.exercises));
+  const push = day('push');
+  const pull = day('pull');
+  const legs = day('jambes');
+  /* Après le dernier exercice de muscu, donc avant la marche. */
+  const addLast = (d, ex) => {
+    if (d.exercises.some((e) => e.id === ex.id)) return;
+    let at = d.exercises.length;
+    while (at > 0 && d.exercises[at - 1].type === 'time') at--;
+    d.exercises.splice(at, 0, ex);
+  };
+  const crunch = () =>
+    EX('a-crunch', 'Crunch à la poulie', 'abdos', 3, '10-15', 'wr', null, {
+      rest: 60,
+      tip: "Commence léger pour trouver le mouvement : c'est le buste qui s'enroule, pas les bras qui tirent.",
+    });
+  if (push) addLast(push, crunch());
+  if (pull) {
+    /* Copie de la ligne du lundi : même id, donc même charge et même historique. */
+    const lat = push && push.exercises.find((e) => e.id === 'e-lat');
+    if (lat && !pull.exercises.some((e) => e.id === 'e-lat')) {
+      const copy = Object.assign({}, lat, {
+        sets: 3,
+        reps: '12-15',
+        enabled: true,
+        ss: false,
+        tip: "Deuxième passage de la semaine : c'est le côté de l'épaule qui élargit la silhouette. La poulie garde la tension en bas.",
+      });
+      const at = pull.exercises.findIndex((e) => e.id === 'e-y');
+      if (at >= 0) pull.exercises.splice(at + 1, 0, copy);
+      else addLast(pull, copy);
+    }
+    addLast(pull, crunch());
+    if (/semi soulevé de terre du mercredi/.test(pull.note || ''))
+      pull.note =
+        "Dos en entretien : peu de séries mais lourdes et propres. Au tirage horizontal, buste calé, pas d'élan. On finit par les épaules, les bras et les abdos.";
+  }
+  if (legs) {
+    legs.exercises.forEach((e) => {
+      /* Douloureux : ils restent dans la liste, désactivés, avec leur historique. */
+      if (e.id === 'j-squat' || e.id === 'd-sdt') {
+        e.enabled = false;
+        delete e.key;
+      }
+      if (e.id === 'j2-presse') {
+        e.enabled = true;
+        e.key = true;
+      }
+      if (e.id === 'j-legext' && /^Après le squat/.test(e.tip || ''))
+        e.tip = e.tip.replace('Après le squat', 'Après la presse');
+      if (e.id === 'w-mer' && e.minutes === 15) {
+        e.minutes = 20;
+        e.reps = '20 min';
+        e.name = e.name.replace('15 min', '20 min');
+      }
+    });
+    if (/squat/.test(legs.warmup || ''))
+      legs.warmup = 'Vélo 5 min, mobilité hanches et chevilles, puis des séries de montée à la presse.';
+    if (/squat/.test(legs.note || ''))
+      legs.note =
+        'Ta seule séance jambes de la semaine. La presse est ton exercice principal : elle passe en premier et doit monter régulièrement.';
+  }
+}

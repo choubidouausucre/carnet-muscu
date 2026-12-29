@@ -49,6 +49,17 @@ export const EXMETA = {
     ],
     ['delavier2'],
   ),
+  'a-crunch': M(
+    'Grand droit, obliques',
+    'poulie',
+    false,
+    [
+      'À genoux face à la poulie haute, corde tenue de chaque côté de la tête',
+      'Enroule le buste, coudes vers les cuisses, hanches fixes',
+      'Souffle en descendant, remonte en 2 s',
+    ],
+    ['pratique'],
+  ),
   'e-lat': M(
     'Deltoïde moyen',
     'poulie',
@@ -298,6 +309,7 @@ export const EXMETA = {
 /* Variantes par exercice : [nom, matériel, polyarticulaire]. Servent à remplacer un exercice si la machine est prise
    et à la rotation proposée à chaque nouveau cycle. Chaque variante garde son propre historique et son propre PR. */
 export const EXALT = {
+  'a-crunch': [['Crunch machine', 'machine', false]],
   'p-incline': [
     ['Développé incliné haltères (30°)', 'halteres', true],
     ['Développé incliné machine', 'machine', true],

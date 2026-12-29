@@ -1,8 +1,8 @@
 /* Poids, objectifs et séries par muscle. */
-import { addDays, clamp, daysBetween, mondayOf, parseISO, today } from './utils.js';
+import { addDays, clamp, daysBetween, mondayOf, num, parseISO, today } from './utils.js';
 import { S } from './state.js';
 import { findEx, P } from './program.js';
-import { allLogs, exHistory } from './logs.js';
+import { allLogs, exHistory, setDoneParts } from './logs.js';
 
 export const allBody = () =>
   Object.values(S.months)
@@ -26,13 +26,28 @@ function sessionsThisWeek(muscle) {
   ).length;
 }
 
+/* Charge d'un objectif : le record, ou, si l'objectif fixe des reps (« 200 kg × 10 »), la plus lourde tenue sur ce nombre de reps. */
+const topAtReps = (entry, reps) =>
+  Math.max(
+    0,
+    ...entry.sets
+      .flatMap(setDoneParts)
+      .filter((x) => (num(x.r) || 0) >= reps)
+      .map((x) => num(x.w) || 0),
+  );
+
+function goalLoad(g) {
+  const fx = findEx(g.exId);
+  if (!fx) return null;
+  if (!g.reps) return fx.ex.pr;
+  return Math.max(0, ...exHistory(g.exId).map((h) => topAtReps(h.entry, g.reps))) || null;
+}
+
 export function goalProgress(g) {
   let cur = null;
   if (g.type === 'poids') cur = latestWeight();
-  else if (g.type === 'pr') {
-    const fx = findEx(g.exId);
-    cur = fx ? fx.ex.pr : null;
-  } else if (g.type === 'mesure') cur = latestMeasure(g.field);
+  else if (g.type === 'pr') cur = goalLoad(g);
+  else if (g.type === 'mesure') cur = latestMeasure(g.field);
   let target = g.target;
   let start = g.start;
   if (g.type === 'mesure' && g.lower && target == null) {
@@ -81,21 +96,20 @@ export function etaText(g) {
       .map((x) => ({ x: x.date, y: x.weight }));
     cur = latestWeight();
   } else {
-    const fx = findEx(g.exId);
-    if (!fx) return '';
+    if (!findEx(g.exId)) return '';
     pts = exHistory(g.exId)
-      .filter((x) => x.top && x.date >= since)
-      .map((x) => ({ x: x.date, y: x.top }));
-    cur = fx.ex.pr;
+      .map((x) => ({ x: x.date, y: g.reps ? topAtReps(x.entry, g.reps) : x.top }))
+      .filter((x) => x.y && x.x >= since);
+    cur = goalLoad(g);
   }
   if (cur == null) return '';
-  if (cur >= g.target) return 'objectif atteint';
+  if (g.lower ? cur <= g.target : cur >= g.target) return 'objectif atteint';
   const s = trendPerDay(pts);
   if (s == null)
     return g.type === 'poids'
       ? 'encore quelques pesées pour estimer une date'
       : 'encore quelques séances pour estimer une date';
-  if (s <= 0.0005) return 'pas de hausse nette ces dernières semaines';
+  if ((g.lower ? -s : s) <= 0.0005) return `pas de ${g.lower ? 'baisse' : 'hausse'} nette ces dernières semaines`;
   const days = Math.ceil((g.target - cur) / s);
   if (days > 1100) return 'à ce rythme, dans plus de 3 ans';
   const eta = addDays(today(), days);
