@@ -41,6 +41,7 @@ export function EX(id, name, muscle, sets, reps, type, pr, extra) {
    v12 : dos le vendredi, pecs volume le jeudi (un jour entre jambes et dos) ; exercice principal de chaque séance marqué key.
    v13 : objectif été 2027. Abdos de retour (crunch à la poulie lundi et vendredi), élévations latérales aussi le vendredi,
         presse en exercice principal des jambes à la place du squat, marche après les jambes à 20 min.
+   v14 : presse à 4 séries.
    Un même exercice peut figurer dans deux séances : même id, donc une seule charge, un seul historique et un seul record.
    rest = repos conseillé en secondes, inc = palier de progression en kg, minutes/speed = cardio. */
 const WALK = (id, minutes, tip) =>

@@ -322,3 +322,10 @@ export function rebalanceV13(prog) {
         'Ta seule séance jambes de la semaine. La presse est ton exercice principal : elle passe en premier et doit monter régulièrement.';
   }
 }
+
+/* v14 : la presse, exercice principal des jambes, passe de 2 à 4 séries. Un autre réglage choisi dans l'appli est gardé. */
+export function rebalanceV14(prog) {
+  const legs = prog.find((d) => d.id === 'jambes');
+  const press = legs && (legs.exercises || []).find((e) => e.id === 'j2-presse');
+  if (press && press.sets === 2) press.sets = 4;
+}
