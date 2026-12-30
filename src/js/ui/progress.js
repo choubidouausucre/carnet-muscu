@@ -6,14 +6,14 @@ import { findEx } from '../core/program.js';
 import { shortTitle } from '../core/schedule.js';
 import { entryVolume } from '../core/logs.js';
 import { plateaus } from '../core/progress.js';
-import { allBody, doneSetsSince, etaText, goalProgress, weeklyPlannedSets } from '../core/goals.js';
+import { allBody, doneSetsSince, etaText, weeklyPlannedSets } from '../core/goals.js';
 import { $, $$ } from './dom.js';
 import { lineChart } from './chart.js';
 import { core, fmtKg, NBSP, shortDate } from './format.js';
 import { scrubWave } from './wave.js';
 import { goToDate, logCache } from './days.js';
 import { setView } from './dock.js';
-import { strengthPoints } from './exercise.js';
+import { goalHTML, strengthPoints } from './exercise.js';
 
 let strengthEx = null;
 
@@ -22,7 +22,7 @@ export function renderProgress() {
   const now = today();
   const logs = logCache;
   const volume = logs.reduce((sum, log) => sum + log.entries.reduce((s, entry) => s + entryVolume(entry), 0), 0);
-  const goals = core().goals.filter((goal) => goal.type === 'pr' || goal.type === 'poids');
+  const goals = core().goals.filter((goal) => (goal.type === 'pr' && !goal.minor) || goal.type === 'poids');
   const goalIds = goals.filter((goal) => goal.exId).map((goal) => goal.exId);
   const counts = {};
   logs.forEach((log) =>
@@ -60,14 +60,13 @@ export function renderProgress() {
         : ''
     }
     ${tracked.length ? `<section class="blk" style="margin-top:28px"><h2>Force</h2><div class="hs">${tracked.map((id) => `<button data-a="sel" data-x="${esc(id)}" aria-pressed="${id === strengthEx}">${esc(shortEx(findEx(id).ex.name).replace(/^Développé /, 'Dév. '))}</button>`).join('')}</div><div class="read" id="fr"><b></b><span></span></div><div class="chart" id="fc"></div></section>` : ''}
-    <section class="blk"><h2>Objectifs de juin 2027</h2><p class="hint">Atteint quand la charge et les reps y sont. Haltères : charge par haltère.</p>${goals
+    <section class="blk"><h2>Objectifs de juin 2027</h2><p class="hint">Atteint quand la charge et les reps y sont. Haltères : charge par haltère. Les autres exercices ont le leur sur leur fiche.</p>${goals
       .map((goal) => {
-        const progress = goalProgress(goal);
         const eta =
           goal.type === 'poids' && body.length && daysBetween(body[body.length - 1].date, now) > 14
             ? 'pèse-toi pour avoir une estimation à jour'
             : etaText(goal);
-        return `<div class="goal"><div><span>${esc(goal.label)}</span><span class="n">${progress.cur == null ? '—' : fmt(progress.cur, 1)}<small> / ${fmt(progress.target, 1)} kg${goal.reps ? ` × ${goal.reps}` : ''}</small></span></div><span class="trk"><i style="transform:scaleX(${(progress.pct || 0).toFixed(3)})"></i></span><p>${esc(cap(eta || 'pas encore de date'))}</p></div>`;
+        return goalHTML(goal, goal.label, eta);
       })
       .join('')}</section>
     ${

@@ -1,16 +1,27 @@
 /* Fiche et historique d'un exercice. */
 import { MUSCLES } from '../data/program.js';
 import { EXALT } from '../data/exercises.js';
-import { esc, fmt, shortEx } from '../core/utils.js';
+import { cap, esc, fmt, shortEx } from '../core/utils.js';
 import { dayById, effEx, exInDay, findEx } from '../core/program.js';
 import { shortTitle } from '../core/schedule.js';
 import { bestSetLabel, exHistory } from '../core/logs.js';
+import { etaText, goalOf, goalProgress } from '../core/goals.js';
 import { targetWeight } from '../core/progress.js';
 import { $ } from './dom.js';
 import { openSheet } from './sheet.js';
 import { lineChart } from './chart.js';
 import { core, fmtKg, plainText, shortDate } from './format.js';
 import { refresh } from './days.js';
+
+export function goalHTML(goal, label, eta) {
+  const { cur, target, pct } = goalProgress(goal);
+  return `<div class="goal"><div><span>${esc(label)}</span><span class="n">${cur == null ? '—' : fmt(cur, 1)}<small> / ${fmt(target, 1)} ${esc(goal.unit || 'kg')}${goal.reps ? ` × ${goal.reps}` : ''}</small></span></div><span class="trk"><i style="transform:scaleX(${(pct || 0).toFixed(3)})"></i></span><p>${esc(cap(eta || (goal.reps && cur == null ? `pas encore de série de ${goal.reps} reps` : 'pas encore de date')))}</p></div>`;
+}
+
+const sheetGoal = (exId) => {
+  const goal = goalOf(exId);
+  return goal ? goalHTML(goal, 'Juin 2027', etaText(goal)) : '';
+};
 
 export function openExercise(id, dayId) {
   const found = exInDay(id, dayId);
@@ -32,7 +43,7 @@ export function openExercise(id, dayId) {
     })),
   );
   openSheet(
-    `<h2>${esc(shortEx(view.name))}</h2><p class="meta">${esc((MUSCLES[view.muscle] || {}).label || '')}${view.pr ? `, record ${fmtKg(view.pr)} kg` : ''}</p>${view.type === 'wr' ? '<div class="hc"></div>' : ''}
+    `<h2>${esc(shortEx(view.name))}</h2><p class="meta">${esc((MUSCLES[view.muscle] || {}).label || '')}${view.pr ? `, record ${fmtKg(view.pr)} kg` : ''}</p>${view.type === 'wr' ? '<div class="hc"></div>' : ''}${sheetGoal(view.id)}
     <div class="rows"><button role="switch" aria-checked="${!!ex.enabled}" data-a="exon" data-x="${id}" data-d="${found.day.id}"><span>Dans ma séance</span><i class="sw"></i></button>${view.type === 'time' ? '' : `<div><span>Séries</span><span class="stp"><button data-a="exsets" data-x="${id}" data-d="${found.day.id}" data-v="-1" aria-label="Une série de moins">−</button><b>${ex.sets}</b><button data-a="exsets" data-x="${id}" data-d="${found.day.id}" data-v="1" aria-label="Une série de plus">+</button></span></div>`}</div>
     ${view.type === 'wr' ? `<label class="fld">Charge de la prochaine fois (kg)<input id="exw" inputmode="decimal" enterkeyhint="done" data-x="${esc(view.id)}" value="${next.w != null || targetWeight(view) != null ? fmt(targetWeight(view), 2) : ''}"></label>` : ''}
     ${versions.length > 1 ? `<div><b>Version</b><div class="rows">${versions.map((version) => `<button data-a="exuse" data-x="${id}" data-d="${found.day.id}" data-v="${version.i == null ? '' : version.i}" aria-pressed="${(ex.use == null ? null : ex.use) === version.i}"><span>${esc(shortEx(version.n))}</span></button>`).join('')}</div></div>` : ''}${adviceHTML(view, ex)}`,
@@ -81,7 +92,7 @@ export function openHistory(id) {
   const found = findEx(id);
   if (found) {
     openSheet(
-      `<h2>${esc(shortEx(found.ex.name))}</h2><p class="meta">${found.ex.pr ? `Record ${fmtKg(found.ex.pr)} kg` : 'Historique'}</p><div class="hc"></div><button class="big alt" data-a="ex" data-x="${esc(baseId)}"><span>Régler cet exercice</span></button>`,
+      `<h2>${esc(shortEx(found.ex.name))}</h2><p class="meta">${found.ex.pr ? `Record ${fmtKg(found.ex.pr)} kg` : 'Historique'}</p><div class="hc"></div>${sheetGoal(id)}<button class="big alt" data-a="ex" data-x="${esc(baseId)}"><span>Régler cet exercice</span></button>`,
     );
     drawStrength(id);
   }
