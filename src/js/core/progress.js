@@ -182,31 +182,54 @@ export function goalsV15() {
   persist(['core']);
 }
 
-/* Une fois : objectifs de juin 2027 avec charge et reps. Départ de la barre : environ 75 % de la cible, comme les premiers. */
-export function goalsV16() {
-  if ((S.core.goalsV || 0) >= 16) return;
-  const lifts = [
-    ['g2', 'p-incline', 'Incliné barre ou Smith', 80, 3, 60],
-    ['g9', 'v-incl', 'Incliné haltères', 38, 8, 28, ['p-incline@0']],
-    ['g7', 'j2-presse', 'Presse', 200, 10, 150],
-    ['g10', 'd-tractions', 'Tirage vertical', 80, 8, 60],
-    ['g11', 'd-horizontal', 'Tirage horizontal', 72.5, 10, 55],
-    ['g12', 'e-smith', 'Militaire Smith', 57.5, 8, 42.5],
-    ['g13', 'e-marteau', 'Curl marteau', 26, 10, 20],
-  ].map(([id, exId, label, target, reps, start, also]) =>
+/* Une fois : un objectif de juin 2027 (charge et reps) par exercice. Les principaux sont dans Progrès ;
+   les autres (minor) seulement sur la fiche de l'exercice. Ils partent du 16 novembre : avant, certaines machines
+   n'avaient pas la même échelle (dips 70 kg à la machine, mollets 110 kg). */
+export function goalsV17() {
+  if ((S.core.goalsV || 0) >= 17) return;
+  const main = [
+    ['p-incline', 'Incliné barre ou Smith', 80, 4, { start: 60 }],
+    ['v-incl', 'Incliné haltères', 38, 8, { start: 28, also: ['p-incline@0'] }],
+    ['j2-presse', 'Presse', 220, 10, { start: 150 }],
+    ['d-tractions', 'Tirage vertical', 85, 8, { start: 60 }],
+    ['d-horizontal', 'Tirage horizontal', 75, 10, { start: 55 }],
+    ['e-smith', 'Militaire Smith', 60, 8, { start: 40, stage: { target: 55, text: "D'abord 55 kg, dès février" } }],
+  ];
+  const minor = [
+    ['p-conv', 'Machine convergente', 47.5, 10],
+    ['p-xover', 'Vis-à-vis bas vers haut', 20, 12],
+    ['e-lat', 'Élévation latérale', 10, 12],
+    ['e-curlm', 'Curl machine', 40, 10],
+    ['j-legext', 'Leg extension', 95, 12],
+    ['j-legcurl', 'Leg curl assis', 60, 10],
+    ['j-mollets', 'Mollets debout', 65, 12],
+    ['p-dips', 'Dips', 10, 10, { start: 0, unit: 'kg de lest' }],
+    ['p-ecartes', 'Pec fly', 37.5, 12],
+    ['v-xover', 'Vis-à-vis croisé', 17.5, 15],
+    ['e-front', 'Élévation frontale', 17.5, 15],
+    ['d-overhead', 'Triceps au-dessus de la tête', 25, 10],
+    ['d-ext', 'Triceps à la poulie', 40, 12],
+    ['d-pullover', 'Pull-over', 40, 12],
+    ['e-oiseau', 'Face pull', 42.5, 15],
+    ['e-oiseaum', 'Oiseau à la machine', 20, 15, { also: ['e-oiseau@1'], since: '' }],
+    ['e-pupitre', 'Curl pupitre', 46, 10],
+    ['e-marteau', 'Curl marteau', 24, 12],
+  ];
+  const goal = ([exId, label, target, reps, extra], base) =>
     Object.assign(
-      { id, type: 'pr', exId, label, target, reps, start, unit: 'kg', deadline: '2027-06-30', suggested: true },
-      also ? { also } : {},
-    ),
-  );
-  const ids = lifts.map((g) => g.exId);
-  const kept = S.core.goals.filter((g) => !(g.type === 'pr' && ids.includes(g.exId)));
-  const weight = kept.filter((g) => g.type === 'poids');
-  S.core.goals = weight.concat(
+      { id: `juin-${exId}`, type: 'pr', exId, label, target, reps, unit: 'kg', deadline: '2027-06-30', suggested: true },
+      base,
+      extra,
+    );
+  const lifts = main
+    .map((g) => goal(g))
+    .concat(minor.map((g) => goal(g, { start: g[2] * 0.6, since: '2026-11-16', minor: true })));
+  const kept = S.core.goals.filter((g) => !(g.type === 'pr' && lifts.some((l) => l.exId === g.exId)));
+  S.core.goals = kept.filter((g) => g.type === 'poids').concat(
     lifts,
     kept.filter((g) => g.type !== 'poids'),
   );
-  S.core.goalsV = 16;
+  S.core.goalsV = 17;
   S.core.updatedAt = Date.now();
   persist(['core']);
 }

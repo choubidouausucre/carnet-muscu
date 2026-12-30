@@ -2,7 +2,7 @@
 import { num, today } from './core/utils.js';
 import { getS, normalizeCore, normalizeMonth, persist, saveLocal, setS, setToast } from './core/state.js';
 import { ensureCycle } from './core/schedule.js';
-import { goalsV14, goalsV15, goalsV16, retargetV13 } from './core/progress.js';
+import { goalsV14, goalsV15, goalsV17, retargetV13 } from './core/progress.js';
 import { $ } from './ui/dom.js';
 import { initHaptics } from './ui/haptics.js';
 import { closeSheet, initSheet, isSheetOpen } from './ui/sheet.js';
@@ -93,7 +93,7 @@ document.addEventListener('change', async (ev) => {
       });
       goalsV14();
       goalsV15();
-      goalsV16();
+      goalsV17();
       persist(['core']);
       closeSheet();
       boot();
@@ -174,7 +174,7 @@ goalsV14();
 
 goalsV15();
 
-goalsV16();
+goalsV17();
 
 addMissedBackSession();
 

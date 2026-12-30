@@ -27,20 +27,22 @@ function sessionsThisWeek(muscle) {
 }
 
 /* Charge d'un objectif : le record, ou, si l'objectif fixe des reps (« 200 kg × 10 »), la plus lourde tenue sur ce nombre de reps. */
-const topAtReps = (entry, reps) =>
-  Math.max(
-    0,
-    ...entry.sets
-      .flatMap(setDoneParts)
-      .filter((x) => (num(x.r) || 0) >= reps)
-      .map((x) => num(x.w) || 0),
-  );
+const topAtReps = (entry, reps) => {
+  const loads = entry.sets
+    .flatMap(setDoneParts)
+    .filter((x) => (num(x.r) || 0) >= reps && num(x.w) != null)
+    .map((x) => num(x.w));
+  return loads.length ? Math.max(...loads) : null;
+};
 
 function goalLoad(g) {
   const fx = findEx(g.exId);
   if (!fx) return null;
   if (!g.reps) return fx.ex.pr;
-  return Math.max(0, ...goalHistory(g).map((h) => topAtReps(h.entry, g.reps))) || null;
+  const loads = goalHistory(g)
+    .map((h) => topAtReps(h.entry, g.reps))
+    .filter((w) => w != null);
+  return loads.length ? Math.max(...loads) : null;
 }
 
 /* Séances qui comptent pour l'objectif : l'exercice, plus ses jumeaux (g.also), comme l'incliné haltères fait un autre jour. */
@@ -48,6 +50,7 @@ const goalHistory = (g) =>
   [g.exId]
     .concat(g.also || [])
     .flatMap(exHistory)
+    .filter((h) => !g.since || h.date >= g.since)
     .sort((a, b) => a.date.localeCompare(b.date));
 
 export function goalProgress(g) {
@@ -106,11 +109,12 @@ export function etaText(g) {
     if (!findEx(g.exId)) return '';
     pts = goalHistory(g)
       .map((x) => ({ x: x.date, y: g.reps ? topAtReps(x.entry, g.reps) : x.top }))
-      .filter((x) => x.y && x.x >= since);
+      .filter((x) => x.y != null && x.x >= since);
     cur = goalLoad(g);
   }
   if (cur == null) return '';
   if (g.lower ? cur <= g.target : cur >= g.target) return 'objectif atteint';
+  if (g.stage && cur < g.stage.target) return g.stage.text;
   const s = trendPerDay(pts);
   if (s == null)
     return g.type === 'poids'
@@ -122,6 +126,10 @@ export function etaText(g) {
   const eta = addDays(today(), days);
   return `à ce rythme : vers ${parseISO(eta).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}${g.deadline && eta > g.deadline ? " (après l'échéance)" : ''}`;
 }
+
+/* Objectif affiché sur la fiche d'un exercice (ou de sa variante). */
+export const goalOf = (exId) =>
+  S.core.goals.find((g) => g.type === 'pr' && (g.exId === exId || (g.also || []).includes(exId)));
 
 export function weeklyPlannedSets() {
   const out = {};
