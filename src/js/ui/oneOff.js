@@ -3,7 +3,7 @@ import { clone, today, uid } from '../core/utils.js';
 import { mk, month, persist } from '../core/state.js';
 import { dayById } from '../core/program.js';
 import { tmplDayFor } from '../core/schedule.js';
-import { allLogs } from '../core/logs.js';
+import { allLogs, logsOn } from '../core/logs.js';
 import { toast } from './toast.js';
 import { core } from './format.js';
 import { goToDate } from './days.js';
@@ -124,6 +124,22 @@ export function alignAgenda() {
   if (now <= '2027-01-14' && free('2027-01-14') && free('2027-01-16')) {
     shift['2027-01-14'] = '';
     shift['2027-01-16'] = 'pecs2';
+  }
+  persist(['core']);
+}
+
+/* Dos décalé au jeudi 31 décembre, jambes sautées cette semaine-là (demande de Charles du 30).
+   Ne touche à rien si les deux jours ne sont plus ceux posés par alignAgenda. */
+export function moveBackTo31() {
+  const state = core();
+  if (state.plan3112) {
+    return;
+  }
+  state.plan3112 = today();
+  const shift = (state.shift = state.shift || {});
+  if (shift['2026-12-30'] === 'pull' && shift['2026-12-31'] === 'jambes' && !logsOn('2026-12-30').length) {
+    shift['2026-12-30'] = '';
+    shift['2026-12-31'] = 'pull';
   }
   persist(['core']);
 }
