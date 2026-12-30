@@ -2,7 +2,7 @@
 import { DEFAULT_PROGRAM } from '../data/program.js';
 import { EXMETA } from '../data/exercises.js';
 import { addDays, clone, mondayOf, monthKey, today } from './utils.js';
-import { rebalanceV4, rebalanceV5, rebalanceV6, rebalanceV7, rebalanceV8, rebalanceV9, rebalanceV13, rebalanceV14 } from './migrations.js';
+import { rebalanceV4, rebalanceV5, rebalanceV6, rebalanceV7, rebalanceV8, rebalanceV9, rebalanceV13, rebalanceV14, rebalanceV15 } from './migrations.js';
 
 const LS_KEY = 'carnet-charles-v1';
 
@@ -390,6 +390,16 @@ export function normalizeCore(c) {
     rebalanceV14(out.program);
     out.rebalance = { v: 14, date: today() };
     out.programVersion = 14;
+    out.updatedAt = Date.now();
+  }
+  if ((out.programVersion || 1) < 15) {
+    if (rebalanceV15(out.program)) {
+      /* L'oiseau à la machine était déjà fait comme variante du face pull : on repart de cette charge. */
+      const old = out.next['e-oiseau@1'];
+      if (old && !out.next['e-oiseaum']) out.next['e-oiseaum'] = clone(old);
+    }
+    out.rebalance = { v: 15, date: today() };
+    out.programVersion = 15;
     out.updatedAt = Date.now();
   }
 

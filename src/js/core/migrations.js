@@ -329,3 +329,32 @@ export function rebalanceV14(prog) {
   const press = legs && (legs.exercises || []).find((e) => e.id === 'j2-presse');
   if (press && press.sets === 2) press.sets = 4;
 }
+
+/* v15 : arrière d'épaule, avant-bras et mollets renforcés. Renvoie vrai si l'oiseau à la machine vient d'être ajouté. */
+export function rebalanceV15(prog) {
+  const day = (id) => prog.find((d) => d.id === id && Array.isArray(d.exercises));
+  const legs = day('jambes');
+  const calves = legs && legs.exercises.find((e) => e.id === 'j-mollets');
+  if (calves && calves.sets === 3) calves.sets = 4;
+  const pull = day('pull');
+  if (!pull) return false;
+  const list = pull.exercises;
+  const at = (id) => list.findIndex((e) => e.id === id);
+  /* Curl marteau avant le curl pupitre, avec plus de repos. */
+  if (at('e-marteau') >= 0 && at('e-pupitre') >= 0 && at('e-marteau') > at('e-pupitre')) {
+    const [hammer] = list.splice(at('e-marteau'), 1);
+    list.splice(at('e-pupitre'), 0, hammer);
+    if (hammer.rest === 60) hammer.rest = 90;
+  }
+  if (at('e-oiseaum') >= 0) return false;
+  const lat = at('e-lat');
+  list.splice(
+    lat >= 0 ? lat + 1 : at('e-y') + 1,
+    0,
+    EX('e-oiseaum', 'Oiseau à la machine', 'epaules', 3, '12-15', 'wr', null, {
+      rest: 60,
+      tip: "Juste après les latérales : c'est l'arrière de l'épaule, ton point à remplir. Léger et propre, sans tirer avec le dos.",
+    }),
+  );
+  return true;
+}
