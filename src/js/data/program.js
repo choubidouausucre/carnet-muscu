@@ -4,7 +4,7 @@ export const MUSCLES = {
   pecs: { label: 'Pectoraux', plate: 'red', target: [18, 24], prio: true },
   dos: { label: 'Dos', plate: 'blue', target: [8, 12] },
   triceps: { label: 'Triceps', plate: 'blue', target: [6, 10] },
-  epaules: { label: 'Épaules', plate: 'green', target: [12, 18] },
+  epaules: { label: 'Épaules', plate: 'green', target: [14, 20] },
   biceps: { label: 'Biceps', plate: 'green', target: [8, 12] },
   avantbras: { label: 'Avant-bras', plate: 'green', target: [4, 8] },
   quadris: { label: 'Quadriceps', plate: 'yellow', target: [10, 14] },
@@ -41,6 +41,8 @@ export function EX(id, name, muscle, sets, reps, type, pr, extra) {
    v12 : dos le vendredi, pecs volume le jeudi (un jour entre jambes et dos) ; exercice principal de chaque séance marqué key.
    v13 : objectif été 2027. Abdos de retour (crunch à la poulie lundi et vendredi), élévations latérales aussi le vendredi,
         presse en exercice principal des jambes à la place du squat, marche après les jambes à 20 min.
+   v14 : presse à 4 séries.
+   v15 : oiseau à la machine après les latérales du vendredi, curl marteau avant le pupitre, mollets à 4 séries.
    Un même exercice peut figurer dans deux séances : même id, donc une seule charge, un seul historique et un seul record.
    rest = repos conseillé en secondes, inc = palier de progression en kg, minutes/speed = cardio. */
 const WALK = (id, minutes, tip) =>

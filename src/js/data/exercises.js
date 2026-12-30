@@ -60,6 +60,13 @@ export const EXMETA = {
     ],
     ['pratique'],
   ),
+  'e-oiseaum': M(
+    'Deltoïde postérieur, trapèzes moyens',
+    'machine',
+    false,
+    ['Poitrine contre le dossier, bras presque tendus', "Ouvre jusqu'à l'alignement des épaules, tiens 1 s", 'Retour contrôlé en 2 s'],
+    ['pratique'],
+  ),
   'e-lat': M(
     'Deltoïde moyen',
     'poulie',
@@ -309,6 +316,10 @@ export const EXMETA = {
 /* Variantes par exercice : [nom, matériel, polyarticulaire]. Servent à remplacer un exercice si la machine est prise
    et à la rotation proposée à chaque nouveau cycle. Chaque variante garde son propre historique et son propre PR. */
 export const EXALT = {
+  'e-oiseaum': [
+    ['Oiseau haltères buste penché', 'halteres', false],
+    ['Oiseau à la poulie', 'poulie', false],
+  ],
   'a-crunch': [['Crunch machine', 'machine', false]],
   'p-incline': [
     ['Développé incliné haltères (30°)', 'halteres', true],
