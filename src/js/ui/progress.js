@@ -60,14 +60,14 @@ export function renderProgress() {
         : ''
     }
     ${tracked.length ? `<section class="blk" style="margin-top:28px"><h2>Force</h2><div class="hs">${tracked.map((id) => `<button data-a="sel" data-x="${esc(id)}" aria-pressed="${id === strengthEx}">${esc(shortEx(findEx(id).ex.name).replace(/^Développé /, 'Dév. '))}</button>`).join('')}</div><div class="read" id="fr"><b></b><span></span></div><div class="chart" id="fc"></div></section>` : ''}
-    <section class="blk"><h2>Objectifs</h2>${goals
+    <section class="blk"><h2>Objectifs de juin 2027</h2><p class="hint">Atteint quand la charge et les reps y sont. Haltères : charge par haltère.</p>${goals
       .map((goal) => {
         const progress = goalProgress(goal);
         const eta =
           goal.type === 'poids' && body.length && daysBetween(body[body.length - 1].date, now) > 14
             ? 'pèse-toi pour avoir une estimation à jour'
             : etaText(goal);
-        return `<div class="goal"><div><span>${esc(goal.label)}</span><span class="n">${progress.cur == null ? '—' : fmt(progress.cur, 1)}<small> / ${fmt(progress.target, 1)} kg</small></span></div><span class="trk"><i style="transform:scaleX(${(progress.pct || 0).toFixed(3)})"></i></span><p>${esc(cap(eta || 'pas encore de date'))}</p></div>`;
+        return `<div class="goal"><div><span>${esc(goal.label)}</span><span class="n">${progress.cur == null ? '—' : fmt(progress.cur, 1)}<small> / ${fmt(progress.target, 1)} kg${goal.reps ? ` × ${goal.reps}` : ''}</small></span></div><span class="trk"><i style="transform:scaleX(${(progress.pct || 0).toFixed(3)})"></i></span><p>${esc(cap(eta || 'pas encore de date'))}</p></div>`;
       })
       .join('')}</section>
     ${

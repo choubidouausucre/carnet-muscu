@@ -1233,6 +1233,9 @@ h2 {
 .goal + .goal {
   border-top: 1px solid var(--tint2);
 }
+.goal .n {
+  white-space: nowrap;
+}
 .goal div {
   display: flex;
   justify-content: space-between;

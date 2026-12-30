@@ -40,8 +40,15 @@ function goalLoad(g) {
   const fx = findEx(g.exId);
   if (!fx) return null;
   if (!g.reps) return fx.ex.pr;
-  return Math.max(0, ...exHistory(g.exId).map((h) => topAtReps(h.entry, g.reps))) || null;
+  return Math.max(0, ...goalHistory(g).map((h) => topAtReps(h.entry, g.reps))) || null;
 }
+
+/* Séances qui comptent pour l'objectif : l'exercice, plus ses jumeaux (g.also), comme l'incliné haltères fait un autre jour. */
+const goalHistory = (g) =>
+  [g.exId]
+    .concat(g.also || [])
+    .flatMap(exHistory)
+    .sort((a, b) => a.date.localeCompare(b.date));
 
 export function goalProgress(g) {
   let cur = null;
@@ -97,7 +104,7 @@ export function etaText(g) {
     cur = latestWeight();
   } else {
     if (!findEx(g.exId)) return '';
-    pts = exHistory(g.exId)
+    pts = goalHistory(g)
       .map((x) => ({ x: x.date, y: g.reps ? topAtReps(x.entry, g.reps) : x.top }))
       .filter((x) => x.y && x.x >= since);
     cur = goalLoad(g);
