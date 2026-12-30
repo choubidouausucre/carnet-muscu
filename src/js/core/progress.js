@@ -182,6 +182,35 @@ export function goalsV15() {
   persist(['core']);
 }
 
+/* Une fois : objectifs de juin 2027 avec charge et reps. Départ de la barre : environ 75 % de la cible, comme les premiers. */
+export function goalsV16() {
+  if ((S.core.goalsV || 0) >= 16) return;
+  const lifts = [
+    ['g2', 'p-incline', 'Incliné barre ou Smith', 80, 3, 60],
+    ['g9', 'v-incl', 'Incliné haltères', 38, 8, 28, ['p-incline@0']],
+    ['g7', 'j2-presse', 'Presse', 200, 10, 150],
+    ['g10', 'd-tractions', 'Tirage vertical', 80, 8, 60],
+    ['g11', 'd-horizontal', 'Tirage horizontal', 72.5, 10, 55],
+    ['g12', 'e-smith', 'Militaire Smith', 57.5, 8, 42.5],
+    ['g13', 'e-marteau', 'Curl marteau', 26, 10, 20],
+  ].map(([id, exId, label, target, reps, start, also]) =>
+    Object.assign(
+      { id, type: 'pr', exId, label, target, reps, start, unit: 'kg', deadline: '2027-06-30', suggested: true },
+      also ? { also } : {},
+    ),
+  );
+  const ids = lifts.map((g) => g.exId);
+  const kept = S.core.goals.filter((g) => !(g.type === 'pr' && ids.includes(g.exId)));
+  const weight = kept.filter((g) => g.type === 'poids');
+  S.core.goals = weight.concat(
+    lifts,
+    kept.filter((g) => g.type !== 'poids'),
+  );
+  S.core.goalsV = 16;
+  S.core.updatedAt = Date.now();
+  persist(['core']);
+}
+
 export const SIDE_LABEL = { L: 'gauche', R: 'droit' };
 
 function lastWorkWeight(exId) {
