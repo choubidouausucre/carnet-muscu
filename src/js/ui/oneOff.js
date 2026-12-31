@@ -159,3 +159,20 @@ export function moveBackTo0101() {
   }
   persist(['core']);
 }
+
+/* Salle fermée le 1er janvier : dos le samedi 2 à la place de pecs volume, sauté cette semaine-là (choix de Charles du 31).
+   Ne touche à rien si une des deux séances est faite ou déjà déplacée à la main. */
+export function moveBackTo0201() {
+  const state = core();
+  if (state.plan0201) {
+    return;
+  }
+  state.plan0201 = today();
+  const shift = (state.shift = state.shift || {});
+  const done = logsOn('2027-01-01').length || logsOn('2027-01-02').length;
+  if (shift['2027-01-01'] === 'pull' && shift['2027-01-02'] === 'pecs2' && !done) {
+    shift['2027-01-01'] = '';
+    shift['2027-01-02'] = 'pull';
+  }
+  persist(['core']);
+}
