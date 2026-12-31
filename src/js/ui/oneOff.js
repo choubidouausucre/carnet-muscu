@@ -176,3 +176,20 @@ export function moveBackTo0201() {
   }
   persist(['core']);
 }
+
+/* Semaine du 4 janvier décalée (demande de Charles du 31) : pecs volume lundi, pecs force mercredi, jambes jeudi, dos vendredi comme d'habitude.
+   Ne touche à rien si un de ces jours est déjà déplacé à la main ou fait. */
+export function shiftWeek0401() {
+  const state = core();
+  if (state.plan0401) {
+    return;
+  }
+  state.plan0401 = today();
+  const shift = (state.shift = state.shift || {});
+  const week = { '2027-01-04': 'pecs2', '2027-01-06': 'push', '2027-01-07': 'jambes' };
+  const free = (date) => shift[date] === undefined && !logsOn(date).length;
+  if (today() <= '2027-01-04' && Object.keys(week).every(free)) {
+    Object.assign(shift, week);
+  }
+  persist(['core']);
+}
