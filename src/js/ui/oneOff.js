@@ -143,3 +143,19 @@ export function moveBackTo31() {
   }
   persist(['core']);
 }
+
+/* Dos encore décalé, du jeudi 31 décembre au vendredi 1er janvier (demande de Charles du 31).
+   Ne touche à rien si la séance est faite ou déjà déplacée à la main. */
+export function moveBackTo0101() {
+  const state = core();
+  if (state.plan0101) {
+    return;
+  }
+  state.plan0101 = today();
+  const shift = (state.shift = state.shift || {});
+  if (shift['2026-12-31'] === 'pull' && !shift['2027-01-01'] && !logsOn('2026-12-31').length) {
+    shift['2026-12-31'] = '';
+    shift['2027-01-01'] = 'pull';
+  }
+  persist(['core']);
+}
